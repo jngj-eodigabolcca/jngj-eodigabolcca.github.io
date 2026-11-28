@@ -55,7 +55,7 @@
     "url": "http://www.donggumc.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "축제",
       "지역 행사",
@@ -119,7 +119,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "공연",
       "지역 공연",
@@ -159,7 +159,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "축제",
       "광주"
@@ -193,7 +193,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-11-28"
+    "verified": "2026-11-29"
   },
   {
     "id": "gma-939",
@@ -223,7 +223,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-11-28"
+    "verified": "2026-11-29"
   },
   {
     "detailAt": "2026-11-25",
@@ -251,7 +251,7 @@
     "url": "https://www.sorokdo.go.kr/museum/board/boardView.do?seq=6171&board_id=033&menu_cd=04_01&bn=newsView&depth=nn",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "행사",
       "교육·체험",
@@ -283,7 +283,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "공연",
       "지역 공연",
@@ -317,7 +317,7 @@
     "url": "https://naju.museum.go.kr/prog/spclexht/B/kor/sub02_02_01/view.do?spclExhtId=SPCLEXHT_00000000046",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -325,35 +325,35 @@
     ]
   },
   {
-    "detailAt": "2026-11-27",
-    "id": "culture-394071",
-    "apiId": "394071",
-    "category": "공연",
-    "subtype": "기타",
+    "detailAt": "2026-11-29",
+    "id": "culture-402291",
+    "apiId": "402291",
+    "category": "음악",
+    "subtype": "음악/콘서트",
     "title": "[대관공연] 캔들라이트 콘서트(8-12월)",
     "venue": "국립아시아문화전당 극장2",
     "venueId": "acc",
     "district": "동구",
     "address": "전남광주통합특별시 동구 문화전당로 38 국립아시아문화전당",
-    "date": "2026-08-01 ~ 2026-12-25",
+    "date": "2026-08-01 ~ 2026-12-26",
     "time": "시간은 공식 원문에서 확인",
-    "price": "A구역 50,000원 B구역 40,000원 C구역 30,500원",
+    "price": "A구역 50,000원 / B구역 40,000원 / C구역 30,500원",
     "contact": "080-352-8774",
     "description": "",
     "status": "진행중",
     "start": "2026-08-01",
-    "end": "2026-12-25",
-    "image": "https://www.culture.go.kr/upload/rdf/26/08/rdf_202608192124639913.jpg",
+    "end": "2026-12-26",
+    "image": "https://www.culture.go.kr/upload/rdf/26/10/rdf_2026101421172279332.jpg",
     "lat": 35.14704938925195,
     "lng": 126.92005723156174,
     "source": "한국문화정보원 문화정보",
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000009776",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
-      "공연",
-      "기타",
+      "음악",
+      "음악/콘서트",
       "광주"
     ]
   },
@@ -454,7 +454,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000009927",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "광주",
@@ -533,7 +533,7 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=76",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남"
@@ -565,43 +565,10 @@
     "url": "http://deyoungmuseum.co.kr/",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "광주",
-      "무료"
-    ]
-  },
-  {
-    "detailAt": "2026-11-23",
-    "id": "culture-401602",
-    "apiId": "401602",
-    "category": "전시",
-    "subtype": "전시",
-    "title": "파노라마 워크 준공 기념전 《PANORAMA WALK : THE INFINITE LIGHT》",
-    "venue": "포스코미술관 광양",
-    "venueId": null,
-    "district": "광양시",
-    "address": "전남광주통합특별시 광양시 금호로 187-7 Park1538광양",
-    "date": "2026-10-06 ~ 2026-11-28",
-    "time": "시간은 공식 원문에서 확인",
-    "price": "무료",
-    "contact": "포스코미술관 광양 061-790-1538",
-    "description": "",
-    "status": "진행중",
-    "start": "2026-10-06",
-    "end": "2026-11-28",
-    "image": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202610/0b65fcf44e144821b034cf177dfa26c7.png",
-    "lat": 34.9425815129148,
-    "lng": 127.721939879768,
-    "source": "한국문화정보원 문화정보",
-    "url": "https://park1538.posco.com:8243/S91/S91G10/web/user/kor/artmuseum/KP-K32-01.do",
-    "origin": "auto",
-    "api": "culture",
-    "verified": "2026-11-28",
-    "tags": [
-      "전시",
-      "전남",
       "무료"
     ]
   },
@@ -632,7 +599,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-11-28"
+    "verified": "2026-11-29"
   },
   {
     "category": "행사",
@@ -695,7 +662,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-11-28"
+    "verified": "2026-11-29"
   },
   {
     "detailAt": "2026-11-28",
@@ -778,7 +745,7 @@
     "aliases": "첫 홈경기 개막 한국도로공사 페퍼스 배구"
   },
   {
-    "detailAt": "2026-11-21",
+    "detailAt": "2026-11-29",
     "id": "culture-407979",
     "apiId": "407979",
     "category": "전시",
@@ -803,7 +770,7 @@
     "url": "https://www.muan.go.kr/museum/exhibition/project/schedule?idx=15207625&category_1=%EC%A0%84%EC%8B%9C&mode=view",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -811,7 +778,7 @@
     ]
   },
   {
-    "detailAt": "2026-11-21",
+    "detailAt": "2026-11-29",
     "id": "culture-407980",
     "apiId": "407980",
     "category": "전시",
@@ -836,7 +803,7 @@
     "url": "https://www.muan.go.kr/museum/exhibition/project/schedule?idx=15207617&category_1=%EC%A0%84%EC%8B%9C&mode=view",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -901,7 +868,7 @@
     "url": "https://blog.naver.com/kr_gallery/224479171425",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -934,7 +901,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0204&action=Read&bnkey=EM_0000010284",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "광주",
@@ -1048,38 +1015,6 @@
     "image": ""
   },
   {
-    "detailAt": "2026-11-25",
-    "id": "kopis-PF300799",
-    "apiId": "PF300799",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "러커스 더 스쿨 [여수]",
-    "venue": "GS칼텍스 예울마루",
-    "venueId": null,
-    "district": "여수시",
-    "address": "전남광주통합특별시 여수시 예울마루로 100 (시전동)",
-    "date": "2026-11-26 ~ 2026-11-28",
-    "time": "목요일(11:00,14:30), 금요일(11:00,19:30), 토요일(14:00,17:00)",
-    "price": "전석 50,000원",
-    "age": "만 7세 이상",
-    "cast": "유동하, 이석구, 김민정, 안혜란, 이우복, 양익환, 김채린 등",
-    "runtime": "1시간 15분",
-    "status": "공연중",
-    "start": "2026-11-26",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF300799_260914_124419.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/64425",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "전남"
-    ]
-  },
-  {
     "detailAt": "2026-11-28",
     "id": "kopis-PF305130",
     "apiId": "PF305130",
@@ -1108,38 +1043,6 @@
     "tags": [
       "공연",
       "뮤지컬",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-11-28",
-    "id": "kopis-PF304473",
-    "apiId": "PF304473",
-    "category": "공연",
-    "subtype": "연극",
-    "title": "제27회 전남광주통합특별시립극단 정기공연: 햄릿",
-    "venue": "전남광주통합특별시 예술의전당 (구. 광주예술의전당)",
-    "venueId": "artcenter",
-    "district": "북구",
-    "address": "전남광주통합특별시 북구 북문대로 60 (운암동)",
-    "date": "2026-11-26 ~ 2026-11-28",
-    "time": "목요일(19:30), 금요일(14:00,19:30), 토요일(16:00,19:30)",
-    "price": "R석 20,000원, S석 10,000원",
-    "age": "만 7세 이상",
-    "cast": "이승학, 최진영, 윤미란, 한중곤, 이명덕, 이지은, 이영환 등",
-    "runtime": "2시간",
-    "status": "공연중",
-    "start": "2026-11-26",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304473_261026_143302.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://booking.naver.com/booking/12/bizes/1762662",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "연극",
       "광주"
     ]
   },
@@ -1199,36 +1102,12 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
       "무료"
     ]
-  },
-  {
-    "status": "예정",
-    "verified": "2026-11-23",
-    "source": "디어마이전남광주 '이주의 문화행사' (2026.11.23 확인)",
-    "url": "https://dmgj.kr/",
-    "id": "extra-mp-wando-modak-camp-2026",
-    "category": "축제",
-    "subtype": "체험축제",
-    "title": "완도 〈모닥 방학 캠프〉 페스티벌",
-    "venue": "완도군 군외면 일원",
-    "district": "완도군",
-    "address": "전남 완도군 군외면 청해진북로 609",
-    "date": "11.27(금) ~ 11.28(토)",
-    "start": "2026-11-27",
-    "end": "2026-11-28",
-    "time": "27일(금) 16:00 ~ 28일(토) 15:30",
-    "price": "유료",
-    "verify": "1박 2일 캠프형 축제",
-    "tags": [
-      "축제",
-      "캠프"
-    ],
-    "origin": "manual"
   },
   {
     "status": "예정",
@@ -1256,191 +1135,6 @@
       "크리스마스"
     ],
     "origin": "manual"
-  },
-  {
-    "status": "예정",
-    "verified": "2026-11-23",
-    "source": "디어마이전남광주 '이주의 문화행사' (2026.11.23 확인)",
-    "url": "https://dmgj.kr/",
-    "id": "extra-gj-gcc-gwangjubyeolgok-2026",
-    "category": "음악",
-    "subtype": "국악",
-    "title": "AI와 함께하는 국악콘서트 〈新광주별곡〉",
-    "venue": "광주실감콘텐츠큐브(GCC) MX스튜디오",
-    "district": "남구",
-    "address": "광주 남구 송암로24번가길 46",
-    "date": "11.28(토)",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "time": "토요일(17:00)",
-    "price": "관람 문의",
-    "contact": "010-4665-7680",
-    "verify": "AI 영상·사운드와 국악의 이머시브 공연",
-    "tags": [
-      "공연",
-      "국악"
-    ],
-    "origin": "manual"
-  },
-  {
-    "detailAt": "2026-11-21",
-    "id": "kopis-PF303827",
-    "apiId": "PF303827",
-    "category": "음악",
-    "subtype": "한국음악(국악)",
-    "title": "국립남도국악원 토요상설: 국악이 좋다, 국립남도국악원 국악연주단: 국악의 향연",
-    "venue": "국립남도국악원",
-    "venueId": "mp-gugak",
-    "district": "진도군",
-    "address": "전남광주통합특별시 진도군 임회면 진도대로 3818",
-    "date": "2026-11-28 ~ 2026-11-28",
-    "time": "토요일(15:00)",
-    "price": "전석무료",
-    "age": "전체 관람가",
-    "cast": "황규선, 배주민, 김주원 등",
-    "runtime": "1시간 20분",
-    "status": "공연중",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303827_261019_163348.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://jindo.gugak.go.kr/site/performinfo/performInfoDetail.do?menuCd=B0100&searchMainPerformance_id=39570",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "한국음악(국악)",
-      "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-11-28",
-    "id": "kopis-PF303646",
-    "apiId": "PF303646",
-    "category": "공연",
-    "subtype": "복합",
-    "title": "도란도란 이야기보따리 [목포]",
-    "venue": "목포시민문화체육센터",
-    "venueId": null,
-    "district": "목포시",
-    "address": "전남광주통합특별시 목포시 부주로 312 (옥암동)",
-    "date": "2026-11-28 ~ 2026-11-28",
-    "time": "토요일(11:30,14:30)",
-    "price": "전석무료",
-    "age": "48개월 이상",
-    "cast": "한선옥, 김점숙, 김명자, 유영임, 송준헌, 박종유, 강유정 등",
-    "runtime": "1시간",
-    "status": "공연중",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303646_261016_153053.png",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=1&p_idx=14111",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "복합",
-      "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-11-28",
-    "id": "kopis-PF304734",
-    "apiId": "PF304734",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "미씽 크리스마스: 크리스마스가 실종됐다! [광주]",
-    "venue": "광산문화예술회관",
-    "venueId": null,
-    "district": "광산구",
-    "address": "전남광주통합특별시 광산구 광산로68번길 13 (송정동)",
-    "date": "2026-11-28 ~ 2026-11-28",
-    "time": "토요일(17:00)",
-    "price": "전석 10,000원",
-    "age": "만 5세 이상",
-    "cast": "김주효, 한재연, 김숙영, 김지영, 박수연, 윤혜정, 이상화 등",
-    "runtime": "1시간",
-    "status": "공연중",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304734_261028_150003.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/66530",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-11-25",
-    "id": "kopis-PF304938",
-    "apiId": "PF304938",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "서빛마루문예회관 명작콘서트, Musical On Stage: 썬탠보이 (11월)",
-    "venue": "서빛마루문화예술회관",
-    "venueId": null,
-    "district": "서구",
-    "address": "전남광주통합특별시 서구 풍암공원로 30 (풍암동)",
-    "date": "2026-11-28 ~ 2026-11-28",
-    "time": "토요일(15:00,19:00)",
-    "price": "무등급석 10,000원, 휠체어석 5,000원",
-    "age": "만 6세 이상",
-    "cast": "김우주, 김단아, 강동현, 박성은, 고주혜, 임찬영, 고기화 등",
-    "runtime": "1시간 30분",
-    "status": "공연중",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304938_261030_135300.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/66605",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-11-25",
-    "id": "kopis-PF301456",
-    "apiId": "PF301456",
-    "category": "음악",
-    "subtype": "대중음악",
-    "title": "소향 X 김기태 THE GREATEST: 전율 [목포]",
-    "venue": "목포시민문화체육센터",
-    "venueId": null,
-    "district": "목포시",
-    "address": "전남광주통합특별시 목포시 부주로 312 (옥암동)",
-    "date": "2026-11-28 ~ 2026-11-28",
-    "time": "토요일(18:00)",
-    "price": "VIP석 143,000원, R석 121,000원, S석 99,000원, A석 77,000원",
-    "age": "만 7세 이상",
-    "cast": "김소향, 김기태",
-    "runtime": "2시간",
-    "status": "공연중",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301456_260921_150307.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/65712",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "대중음악",
-      "전남"
-    ]
   },
   {
     "detailAt": "2026-11-28",
@@ -1473,38 +1167,6 @@
       "한국음악(국악)",
       "광주"
     ]
-  },
-  {
-    "id": "perf-28bcca06",
-    "category": "공연",
-    "subtype": "댄스 공연",
-    "title": "스트릿 월드 파이터 : 디렉터스 워 [ON THE STAGE] Tour - 광주",
-    "venue": "광주여대 유니버시아드체육관",
-    "district": "광산구",
-    "address": "광주 광산구 광주여대길 6",
-    "date": "11.28 — 11.28",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "time": "14:00·19:00",
-    "price": "R 154,000원 / S 132,000원",
-    "status": "예정",
-    "origin": "manual",
-    "verified": "2026-10-05",
-    "verify": "Mnet 댄스 서바이벌 '스트릿 월드 파이터' 출연 크루들의 투어 광주 공연으로, 10월 7일 오후 5시 티켓이 열려요.",
-    "source": "NOL티켓",
-    "url": "https://nol.yanolja.com/ticket/products/26014035",
-    "tags": [
-      "공연",
-      "댄스 공연"
-    ],
-    "ticket": {
-      "status": "예매예정",
-      "note": "10월 7일(수) 17:00 티켓 오픈",
-      "checked": "2026-10-05",
-      "link": "https://nol.yanolja.com/ticket/products/26014035",
-      "linkName": "NOL티켓"
-    },
-    "venueId": "universiade"
   },
   {
     "id": "gj-yangnim-xmas-2026",
@@ -1547,32 +1209,6 @@
     }
   },
   {
-    "status": "예정",
-    "verified": "2026-11-23",
-    "source": "디어마이전남광주 '이주의 문화행사' (2026.11.23 확인)",
-    "url": "https://dmgj.kr/",
-    "id": "extra-mp-yeonggwang-kimgu-2026",
-    "category": "음악",
-    "subtype": "음악극",
-    "title": "영광군 꿈키움드림오케스트라와 함께하는 위인음악극 〈백범 김구〉",
-    "venue": "영광예술의전당 대공연장",
-    "district": "영광군",
-    "address": "전라남도 영광군 영광읍 천년로13길 2-34",
-    "date": "11.28(토)",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "time": "토요일(17:00)",
-    "price": "전석 무료",
-    "verify": "김구 탄생 150주년 기념 음악극",
-    "tags": [
-      "공연",
-      "음악",
-      "무료",
-      "가족"
-    ],
-    "origin": "manual"
-  },
-  {
     "id": "std-2c53519d572d",
     "category": "축제",
     "subtype": "지역 행사",
@@ -1596,171 +1232,13 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "축제",
       "지역 행사",
       "전남",
       "무료"
     ]
-  },
-  {
-    "status": "예정",
-    "verified": "2026-11-23",
-    "source": "디어마이전남광주 '이주의 문화행사' (2026.11.23 확인)",
-    "url": "https://dmgj.kr/",
-    "id": "extra-gj-wolbong-seonbi-2026-1128",
-    "category": "행사",
-    "subtype": "교육·체험",
-    "title": "월봉서원 〈선비의 하루〉",
-    "venue": "월봉서원",
-    "venueId": "wolbong",
-    "district": "광산구",
-    "address": "광주 광산구 광산동 너브실마을",
-    "date": "11.28(토)",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "time": "토요일(10:00, 14:00) · 2회",
-    "price": "무료",
-    "verify": "조선 선비의 하루를 체험하는 월봉서원 대표 프로그램 · 신청 방법은 포스터 QR·광산구 안내 확인",
-    "tags": [
-      "체험",
-      "가족",
-      "무료",
-      "전통"
-    ],
-    "origin": "manual"
-  },
-  {
-    "category": "공연",
-    "subtype": "국악",
-    "title": "전통문화관 토요상설공연 (11/28)",
-    "venue": "광주전통문화관",
-    "venueId": "traditional-culture",
-    "district": "동구",
-    "address": "광주 동구 의재로 222",
-    "lat": 35.1329,
-    "lng": 126.9695,
-    "time": "13:00 전통 체험(민속놀이·한복) · 15:00 서석당 공연 (약 1시간)",
-    "description": "무등산 들머리 광주전통문화관에서 매주 토요일 열리는 무료 프로그램이에요. 오후 1시부터 민속놀이·한복 입기 등 전통 체험, 3시부터 서석당에서 국악·전통춤 공연이 이어져요. 나이 제한 없이 누구나 볼 수 있어요.",
-    "child": "민속놀이·한복 체험 (나이 제한 없음)",
-    "parking": "무료 주차",
-    "price": "무료",
-    "verify": "매주 토요일 정기 프로그램 · 그날 공연 여부·출연진은 누리집 확인",
-    "source": "광주문화재단 전통문화관",
-    "url": "http://www.gtcc.or.kr/",
-    "contact": "062-670-8550",
-    "tags": [
-      "공연",
-      "국악",
-      "무료",
-      "전통체험"
-    ],
-    "ticket": {
-      "status": "무료",
-      "note": "현장 등록 · 연령 제한 없음",
-      "checked": "2026-11-28"
-    },
-    "id": "gtcc-saturday-2026-11-28",
-    "date": "11.28 — 11.28",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "status": "예정",
-    "origin": "manual",
-    "recurring": "gtcc-saturday",
-    "verified": "2026-11-28"
-  },
-  {
-    "detailAt": "2026-11-21",
-    "id": "kopis-PF305962",
-    "apiId": "PF305962",
-    "category": "음악",
-    "subtype": "서양음악(클래식)",
-    "title": "제47회 목포소년소녀합창단 정기연주회 [목포]",
-    "venue": "목포문화예술회관",
-    "venueId": null,
-    "district": "목포시",
-    "address": "전남광주통합특별시 목포시 남농로 102 (용해동)",
-    "date": "2026-11-28 ~ 2026-11-28",
-    "time": "토요일(16:00)",
-    "price": "전석무료",
-    "age": "만 6세 이상",
-    "cast": "박해리, 김범수 등",
-    "runtime": "",
-    "status": "공연중",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305962_261110_133333.png",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/66802",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "서양음악(클래식)",
-      "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-11-28",
-    "id": "kopis-PF306927",
-    "apiId": "PF306927",
-    "category": "음악",
-    "subtype": "한국음악(국악)",
-    "title": "제968회 전남도립국악단 토요가무악희 시즌3, 그린국악: 특별초청공연, 국가무형유산 제58호 줄타기 보존회",
-    "venue": "남도소리울림터",
-    "venueId": null,
-    "district": "무안군",
-    "address": "전남광주통합특별시 무안군 삼향읍 남악로 222",
-    "date": "2026-11-28 ~ 2026-11-28",
-    "time": "토요일(16:00)",
-    "price": "전석 10,000원",
-    "age": "6세 이상",
-    "cast": "",
-    "runtime": "1시간 10분",
-    "status": "공연중",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306927_261119_102703.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/67072",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-11-28",
-    "tags": [
-      "공연",
-      "한국음악(국악)",
-      "전남"
-    ]
-  },
-  {
-    "status": "예정",
-    "verified": "2026-11-23",
-    "source": "디어마이전남광주 '이주의 문화행사' (2026.11.23 확인)",
-    "url": "https://dmgj.kr/",
-    "id": "extra-gj-ojakgyo-2026",
-    "category": "공연",
-    "subtype": "마당극",
-    "title": "창작마당극 〈오작교 아리랑〉",
-    "venue": "빛고을국악전수관 공연장",
-    "venueId": "gugak",
-    "district": "서구",
-    "address": "광주 서구 풍금로 182",
-    "date": "11.28(토)",
-    "start": "2026-11-28",
-    "end": "2026-11-28",
-    "time": "토요일(14:00)",
-    "price": "무료 · 네이버 사전예약 / 현장 선착순",
-    "contact": "062-350-4557",
-    "verify": "풍물·버나돌리기로 펼치는 가족 마당극 (전국풍류자랑 순회공연)",
-    "tags": [
-      "공연",
-      "마당극",
-      "가족",
-      "무료"
-    ],
-    "origin": "manual"
   },
   {
     "detailAt": "2026-11-26",
@@ -1947,7 +1425,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "공연",
       "지역 공연",
@@ -2013,7 +1491,7 @@
     "url": "https://blog.naver.com/kr_gallery/224491012868",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -2308,7 +1786,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -2435,7 +1913,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -2498,7 +1976,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "공연",
       "지역 공연",
@@ -2818,7 +2296,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "공연",
       "지역 공연",
@@ -3297,7 +2775,7 @@
     "url": "https://www.jangseong.go.kr/home/www/openinfo/openinfo_15/openinfo_15_01",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "공연",
       "지역 공연",
@@ -3455,7 +2933,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -3710,7 +3188,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -3809,7 +3287,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-11-28"
+    "verified": "2026-11-29"
   },
   {
     "id": "std-b08d82411466",
@@ -3835,7 +3313,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "축제",
       "지역 행사",
@@ -4059,7 +3537,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -4382,7 +3860,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "축제",
       "지역 행사",
@@ -4414,7 +3892,7 @@
     "url": "https://www.jangseong.go.kr/home/www/openinfo/openinfo_15/openinfo_15_01",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "축제",
       "지역 행사",
@@ -4606,7 +4084,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "전시",
       "전남",
@@ -4639,7 +4117,7 @@
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000010330",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "음악",
       "음악/콘서트",
@@ -5383,7 +4861,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": "kdj",
-    "verified": "2026-11-28",
+    "verified": "2026-11-29",
     "tags": [
       "축제",
       "광주"
