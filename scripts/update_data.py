@@ -666,6 +666,7 @@ def _culture_once(op, params):
 # 페이지 변수 이름 표기가 서비스마다 달라서, 되는 방식을 찾으면 기억해 둔다
 CULTURE_PAGING = [("PageNo", "numOfrows"), ("pageNo", "numOfRows"), ("cPage", "rows")]
 _CULTURE_STYLE = {}
+CULTURE_PAGING_NOTE = ""
 
 
 def culture_xml(kind, **params):
@@ -738,13 +739,55 @@ def culture_events():
                 log(f"  문화정보원 지역별 조회 안 됨 → 기간별 조회 사용 ({scrub(str(e))[:120]})")
         return culture_xml("period", **{"from": frm, "to": to, "cPage": str(page), "rows": "100", "serviceTp": tp})
 
+    def raw_listing(tp, page):
+        """쪽 넘기기 방식을 바꿔 볼 때 쓰는 조회 (실패해도 지역별→기간별로 바꾸지 않음)"""
+        if use_area[0]:
+            recs = []
+            for sd in CULTURE_SIDO:
+                recs += culture_xml("area", **{"sido": sd, "from": frm, "to": to, "cPage": str(page), "rows": "100", "serviceTp": tp})
+            return recs
+        return culture_xml("period", **{"from": frm, "to": to, "cPage": str(page), "rows": "100", "serviceTp": tp})
+
+    def keyset(recs):
+        return {(r.get("seq") or r.get("id") or "") + "|" + str(r.get("title") or "") for r in recs}
+
+    # 2026-12-01: 2쪽이 1쪽과 똑같이 오면 쪽 넘기기 변수를 API가 무시하는 것 → 매번 첫 쪽(약 100건)만 읽고 끝나서
+    #   전남미술관 같은 전시가 빠졌다(11월 내내 '5쪽 읽음'). 이럴 땐 다른 변수 표기로 바꿔 다시 읽는다.
+    paging_tried = {"area": set(), "period": set()}
+    global CULTURE_PAGING_NOTE
     pages_read = 0
     for tp, tp_name in CULTURE_TYPES.items():
+        first_keys = set()
         for page in range(1, 41):
             pages_read += 1
             if time.time() > deadline:
                 log("  문화정보원: 시간 예산 도달 → 여기까지만"); break
             recs = listing(tp, page)
+            ks = keyset(recs)
+            if page == 1:
+                first_keys = ks
+            elif page == 2 and ks and ks == first_keys:
+                kind = "area" if use_area[0] else "period"
+                cur = _CULTURE_STYLE.get(kind)
+                if cur:
+                    paging_tried[kind].add(cur)
+                for st in [x for x in CULTURE_PAGING if x not in paging_tried[kind]]:
+                    paging_tried[kind].add(st)
+                    _CULTURE_STYLE[kind] = st
+                    try:
+                        r1, r2 = raw_listing(tp, 1), raw_listing(tp, 2)
+                    except Exception as e:
+                        log(f"  문화정보원 쪽 넘기기 {st[0]}/{st[1]} 안 됨 ({scrub(str(e))[:80]})")
+                        continue
+                    if r2 and keyset(r2) != keyset(r1):
+                        log(f"  문화정보원: 2쪽이 1쪽과 같아서 쪽 넘기기를 {st[0]}/{st[1]} 방식으로 바꿈")
+                        CULTURE_PAGING_NOTE = f"쪽 넘기기 {st[0]}/{st[1]}"
+                        recs = r1 + r2
+                        break
+                else:
+                    if cur:
+                        _CULTURE_STYLE[kind] = cur          # 다 안 되면 원래 방식 그대로
+                    CULTURE_PAGING_NOTE = "쪽 넘기기 안 됨(첫 쪽만)"
             new_on_page = 0
             for r in recs:
                 rs = (r.get("seq") or r.get("id") or "") + "|" + str(r.get("title") or "")
@@ -818,7 +861,7 @@ def culture_events():
             if not recs or new_on_page == 0:
                 break            # 더 받을 게 없음 (한 쪽에 몇 개씩 주든 상관없이)
         log(f"  문화정보원 {tp_name}: 지금까지 광주·전남 {len(out)}건")
-    CULTURE_MODE = f"{'지역별' if use_area[0] else '기간별'} 조회 · {pages_read}쪽 읽음"
+    CULTURE_MODE = f"{'지역별' if use_area[0] else '기간별'} 조회 · {pages_read}쪽 읽음" + (f" · {CULTURE_PAGING_NOTE}" if CULTURE_PAGING_NOTE else "")
     return out
 
 
