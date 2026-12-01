@@ -5518,6 +5518,21 @@ html body #nowShow .nowSeg.segTight button:not(#_):not(#__){flex-direction:colum
 html body #nowShow .nowSeg.segTight button span:not(#_){white-space:nowrap;letter-spacing:-.3px}
 html body #nowShow .nowSegNote:not(#_){margin:-8px 2px 10px;font-size:12.5px;color:var(--muted,#6b7486);font-weight:650}
 </style>
+
+<style id="patch-20261201">
+/* ── #2026-12-01 자료·사진을 못 불러왔을 때 화면 다듬기 ── */
+html body .hero .heroStats button strong.numEmpty{font-size:12px!important;font-weight:700!important;color:var(--muted,#7a8580)!important;-webkit-text-fill-color:currentColor;background:none!important;letter-spacing:0!important}
+.heroFresh.dataWarning.dataSoft,.autoLive.dataWarning.dataSoft{background:rgba(255,255,255,.7)!important;color:#5d6a64!important;border-color:rgba(29,75,57,.12)!important}
+.heroFresh.dataWarning.dataSoft:before{background:#9aa8a1!important}
+:root[data-theme="dark"] .heroFresh.dataWarning.dataSoft{background:rgba(32,32,32,.74)!important;color:#a5b8ae!important;border-color:rgba(255,255,255,.08)!important}
+.heroPhotoFallback.show{display:flex!important;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding-bottom:30%}
+.heroPhotoFallback.show:before{content:"";flex:none;width:64px;height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Ccircle cx='46' cy='13' r='6' fill='%23f3b664'/%3E%3Cpath d='M2 44 22 18l12 15 8-9 20 20z' fill='%2387a99a'/%3E%3Cpath d='M2 44 22 18l7 9-9 17z' fill='%23a9c3b7'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.9}
+.heroPhotoFallback.show:after{content:"사진은 인터넷이 연결되면 보여드려요";font-size:13px;font-weight:700;color:#5d6a64}
+:root[data-theme="dark"] .heroPhotoFallback.show:after{color:#a5b8ae}
+@media (max-width:640px){.heroPhotoFallback.show{padding-bottom:22%}.heroPhotoFallback.show:before{width:52px;height:39px}.heroPhotoFallback.show:after{font-size:12px}}
+:root[data-theme="dark"] html body .hero .heroStats button strong.numEmpty,html:root[data-theme="dark"] body .hero .heroStats button strong.numEmpty{color:#a5b8ae!important}
+.photoCard.noPhotos .slidePause,.photoCard.noPhotos #dots,.photoCard.noPhotos #slideName,.photoCard.noPhotos #slideDesc{display:none!important}
+</style>
 </head>
 <body data-tab="home" data-screen="home">
 <a class="skipLink" href="#mainContent">본문 바로가기</a>
@@ -6368,7 +6383,7 @@ function updateLibTile() {
     n = LIBS.filter(x => (g === "전체" || x.district === g) && isMainLib(x)).filter(l => { const st = libToday(l); return (st.open !== false || st.later) && !st.done }).length;
     d = (g === "전체" ? "" : g + " · ") + "공공 · 오늘 운영";
   } catch (e) {}
-  el.textContent = LIBS.length ? n : "—";
+  setTileNum(el, LIBS.length ? n : null);
   const de = document.getElementById("libDesc"); if (de) de.textContent = d;
 }
 /* 홈 '먹을 곳' 칸: 눌렀을 때 나오는 '먹을 곳' 화면 머리글(N곳)과 같은 기준 — 그 화면에서 고른 구 기준 맛집 수 (2026-11-06)
@@ -6377,12 +6392,14 @@ function updateFoodTile() {
   const el = document.getElementById("foodNum"); if (!el) return;
   const g = FOOD_GU !== "전체" && FOOD.some(f => f.district === FOOD_GU) ? FOOD_GU : "전체";
   const n = FOOD.filter(r => g === "전체" || r.district === g).length;
-  el.textContent = FOOD.length ? n : "—";
+  setTileNum(el, FOOD.length ? n : null);
   const de = document.getElementById("foodDesc"); if (de) de.textContent = (g === "전체" ? "" : g + " · ") + "나들이 길 한 끼";
 }
+/* 2026-12-01: 자료가 없을 때 숫자 칸에 줄표(—) 대신 '준비 중' — 고장처럼 보이지 않게 */
+function setTileNum(el, n) { if (!el) return; const empty = n == null; el.textContent = empty ? "준비 중" : n; el.classList.toggle("numEmpty", empty); }
 function renderAll() {
   // 자료를 못 불러와 0이면 고장처럼 보이지 않게 — 로 표시
-  $("#eventNum").textContent = EVENTS.length || "—"; $("#placeNum").textContent = VENUES.length || "—"; updateLibTile(); updateFoodTile();
+  setTileNum($("#eventNum"), EVENTS.length || null); setTileNum($("#placeNum"), VENUES.length || null); updateLibTile(); updateFoodTile();
   renderRegionBar(); renderHomeBar(); renderQuick(); renderOriginBars();
   renderMeta(); try { renderNoticeBoard() } catch (e) {} renderNowStart(); renderNowShow(); renderToday(); renderEvents(); renderPlaces(); renderKids(); renderStages(); renderPopShows(); renderDailyBrief(); renderDeadlineRush(); renderDecisionWeather(); renderVenueTab("galleries"); renderVenueTab("museums"); renderFood(); renderBakeries(); renderMarkets(); renderStays(); renderCinemas(); renderCafes(); renderLocal(); renderWeekend(); try { if (typeof renderSeason === "function") renderSeason() } catch (e) {} renderFavs(); renderGallery();
 }
@@ -6490,6 +6507,32 @@ async function load() {
   const looseT = t => String(t || "").replace(/특별전|기획전|[^0-9a-z가-힣]/gi, "");
   const seenTitles = new Set((E0 || []).map(e => looseT(e.title)));
   E0 = [...E0, ...GMA_NOW.filter(e => !E0.some(x => x.id === e.id) && !seenTitles.has(looseT(e.title)))];
+  // 2026-12-01: 12월 첫 주 광주권 공연·전시·체험 (사용자가 받은 행사 안내 목록 기준) — 자동 수집에 같은 일정이 있으면 그쪽(포스터 사진 포함)을 쓴다
+  const DEC1_2026 = [
+    ["gj-santa-bremen-2026", "크리스마스 씽어롱 뮤지컬 〈산타클로스와 브레멘음악대〉", "공연", "가족 뮤지컬", "2026-12-05", "2026-12-06", "12.5(토) ~ 12.6(일)", "11:00 · 14:00 · 16:00",
+      "빛고을시민문화관 공연장", "남구", "40,000원 (상시할인 22,000원)", "070-7807-0701", "온 가족이 함께 노래하는 크리스마스 뮤지컬", ["공연", "가족", "아이", "크리스마스", "유료", "실내"]],
+    ["gj-nabi-dream-2026", "가족극 〈나비의 꿈〉", "공연", "가족극", "2026-12-06", "2026-12-07", "12.6(일) ~ 12.7(월)", "6일(일) 11:00 · 14:00 · 16:00 / 7일(월) 평일 회차",
+      "광주교육대학교 풍향문화관 공연장", "북구", "할인가 5,000원", "062-514-4328", "방정환 동화 원작의 우정 이야기 · 45분 · 24개월 이상", ["공연", "가족", "아이", "어린이", "유료", "실내"]],
+    ["nmg-first-visit-2-2026", "국립광주박물관 〈첫 방문 프로젝트 2〉", "행사", "교육·체험", "2026-12-05", "2026-12-05", "12.5(토)", "10:00 ~ 17:00",
+      "국립광주박물관 일원 (도자문화관 출발)", "북구", "무료", "062-570-7800", "박물관에 처음 오는 시민을 위한 방문 프로그램", ["체험", "교육", "무료", "실내"], { venueId: "nmg" }],
+    ["jangseong-gaya-goje-2026", "가야금병창 〈고제(古制), 소리를 잇다〉", "공연", "국악", "2026-12-05", "2026-12-05", "12.5(토)", "15:00 (60분)",
+      "장성문화예술회관 소극장", "장성군", "전석 무료 · 전체관람가", "010-5776-0912", "고제 단가·심청가·춘향가를 가야금병창으로", ["공연", "국악", "무료", "실내"]],
+    ["namgu-merry-media-xmas-2026", "아시아 문화교류 ODA 성과공유회 〈메리 미디어 크리스마스〉", "축제", "미디어아트·체험", "2026-12-04", "2026-12-04", "12.4(금)", "10:00 ~ 16:00 (오픈식 11:00)",
+      "남구 희재루·빛고을아트스페이스 일원", "남구", "무료 (모든 프로그램 무료 체험)", "", "아시아 청년예술가들이 함께하는 미디어아트 산책·만들기 체험·전시", ["축제", "체험", "크리스마스", "무료"]],
+    ["gac-kimdanbi-wolha-2026", "예술의전당 기획전시 김단비 〈월하소요(月下逍遙)〉", "전시", "기획전", "2026-12-03", "2026-12-31", "12.3(목) ~ 12.31(목)", "10:00 ~ 18:00",
+      "광주예술의전당 갤러리", "북구", "무료", "062-613-8357", "이상향 '별유천지(別有天地)'를 그린 회화 30여 점", ["전시", "회화", "무료", "실내"]],
+    ["acc-donghaeng-photo-2026", "ACC-지역 연계 사진전 〈동행: 마음으로 보는 풍경〉", "전시", "사진전", "2026-12-04", "2026-12-13", "12.4(금) ~ 12.13(일)", "10:00 ~ 18:00 (수·토 ~20:00)",
+      "국립아시아문화전당", "동구", "무료", "1899-5566", "시각장애인 사진동호회 '상상클럽' 사진전 · 휠체어 출입 가능", ["전시", "사진", "무료", "실내"], { venueId: "acc", accessibility: "휠체어 출입 가능" }],
+    ["acc-shahnameh-2026", "ACC 아시아 이야기 지도 〈샤나메의 길〉", "전시", "상설전시", "2026-12-01", "", "12.1(화) 개막 · 상설", "관람시간은 ACC 안내 확인",
+      "국립아시아문화전당 아시아문화박물관 아시아이야기지도(B3)", "동구", "무료", "1899-5566", "페르시아 대서사시 『샤나메』를 만나는 전시 · 휠체어 출입 가능", ["전시", "무료", "실내"], { venueId: "acc", accessibility: "휠체어 출입 가능" }],
+    ["seogu-gugak-wonderland-2026", "국악잇다 〈연희 원더랜드〉", "공연", "국악·전통연희", "2026-12-03", "2026-12-03", "12.3(목)", "19:00",
+      "빛고을국악전수관 공연장", "서구", "무료 (네이버 사전예약 · 현장 선착순)", "062-350-4557", "장애·비장애 예술인이 함께하는 전통연희 무대", ["공연", "국악", "무료", "실내"], { reservation: "네이버 사전예약 · 현장 선착순" }],
+  ].map(([id, title, category, subtype, start, end, date, time, venue, district, price, contact, verify, tags, o = {}]) => ({
+    id, title, category, subtype, start, end, date, time, venue, district, address: "", price, discount: /무료/.test(price) ? "무료" : "",
+    group: "", child: /아이|어린이|가족/.test(tags.join(" ")) ? "가족 관람" : "", pet: "", stroller: "", nursing: "", parking: "", accessibility: "", reservation: "",
+    contact, status: start <= todayISO() ? "진행중" : "예정", verified: "2026-12-01", verify: verify + " · 방문 전 공식 안내 확인", source: "광주권 행사 안내 목록", url: "",
+    tags, origin: "manual", image: "", ticket: { status: /무료/.test(price) ? "무료" : "확인필요", note: price, checked: "2026-12-01" }, ...o }));
+  { const seen2 = new Set(E0.map(e => looseT(e.title))); E0 = [...E0, ...DEC1_2026.filter(e => !E0.some(x => x.id === e.id) && !seen2.has(looseT(e.title)))]; }
   // 숙소: 메뉴엔 없음. 'KTX 1박 2일'·'숙소' 같은 요청에서만 코스에 들어감
   // 동네 강좌·도서관 (없으면 빈 목록 — 자동 수집이 처음 돈 뒤부터 채워짐)
   const [P0, L0, PET0, PX0] = await Promise.all([getJSON("programs"), getJSON("libraries"), getJSON("pet_public", null), getJSON("programs_extra", null)]);
@@ -6637,7 +6680,7 @@ function renderGallery() {
 }
 function renderMeta() {
   renderHeroPics();
-  if (!META) { $("#updated").textContent = "일정 데이터: 앱에 포함된 기본 데이터"; const hu=$("#heroUpdated"); if(hu){hu.textContent="최신 서버 자료 확인 불가 · 기본 데이터 사용"; hu.classList.add("dataWarning")} const autoBadge=document.querySelector(".autoLive"); if(autoBadge){autoBadge.textContent="자료 갱신 확인 필요";autoBadge.classList.add("dataWarning")} return }
+  if (!META) { $("#updated").textContent = "일정 데이터: 앱에 포함된 기본 데이터"; const hu=$("#heroUpdated"); if(hu){hu.textContent="앱에 담긴 자료로 보여드려요"; hu.classList.add("dataWarning","dataSoft"); hu.title="최신 자료를 잠시 못 불러와서 앱에 담긴 자료로 보여드려요. 방문·예매 전에는 공식 기관에서 한 번 더 확인해 주세요."} const autoBadge=document.querySelector(".autoLive"); if(autoBadge){autoBadge.textContent="자료 갱신 확인 필요";autoBadge.classList.add("dataWarning")} return }
   // 자동 수집 시각(meta)과 일정별 직접 확인일 중 더 최근 것을 보여줌
   const lastVerified = EVENTS.reduce((m, e) => (e.verified || "") > m ? e.verified : m, "");
   const metaDay = String(META.updated_at || "").slice(0, 10);
@@ -6652,8 +6695,8 @@ function renderMeta() {
   const remoteMetaOk = DATA_HEALTH.remoteOk.has("meta");
   const stale = ageHours == null || ageHours > 36 || ageHours < -2;
   const degraded = !remoteMetaOk || stale;
-  const message = !remoteMetaOk ? "자료 서버 연결 확인 필요 · 기본 자료 표시 중" : stale ? "자료 갱신 지연 가능 · 마지막 수집 시각 확인 필요" : `공식정보 확인 · ${heroWhen}`;
-  if (hu) { hu.textContent = message; hu.classList.toggle("dataWarning", degraded); hu.title = degraded ? "기존 자료는 계속 볼 수 있습니다. 방문·예매 전 공식 기관에서 최종 확인해 주세요." : "마지막 서버 데이터 수집 시각"; }
+  const message = !remoteMetaOk ? "앱에 담긴 자료로 보여드려요" : stale ? "자료 갱신 지연 가능 · 마지막 수집 시각 확인 필요" : `공식정보 확인 · ${heroWhen}`;
+  if (hu) { hu.textContent = message; hu.classList.toggle("dataWarning", degraded); hu.classList.toggle("dataSoft", !remoteMetaOk); hu.title = degraded ? "기존 자료는 계속 볼 수 있습니다. 방문·예매 전 공식 기관에서 최종 확인해 주세요." : "마지막 서버 데이터 수집 시각"; }
   const autoBadge = document.querySelector(".autoLive");
   if (autoBadge) { autoBadge.textContent = degraded ? "자료 갱신 확인 필요" : "자동 갱신 데이터"; autoBadge.classList.toggle("dataWarning", degraded); }
   const existing = document.getElementById("dataHealthNotice"); if (existing) existing.remove();
@@ -7171,6 +7214,7 @@ window.heroImgFail = img => {
   img.dataset.step = "3";
   img.style.display = "none";
   img.nextElementSibling?.classList.add("show");
+  img.closest(".photoCard")?.classList.add("noPhotos");   // 2026-12-01: 사진이 모두 안 열리면 사진용 버튼·이름표 숨김
 };
 function imgWithFallback(u, alt="", cls=""){
   if (!u) return `<div class="ph emptyPhoto" title="공공데이터·누리집 원래 자료에 사진이 없어요"><span>📷</span><small>원래 자료에 사진이 없어요</small></div>`;
@@ -9073,7 +9117,7 @@ function kidsEvRow(x) {
 function renderKidsQuick() {
   const el = document.getElementById("kidsQuickSub"); if (!el) return;
   const ev = EVENTS.filter(isKidsEvent).length, pl = VENUES.filter(isKidsPlace).length;
-  el.innerHTML = `<i class="kqLink" onclick="event.stopPropagation();kidsEventsAll()" title="아이와 볼 행사로 바로 가기">🎈 행사 <em>${ev || "—"}</em><span class="kqArr"> ›</span></i><i class="kqLink" onclick="event.stopPropagation();showKids('전체');kidsScrollToPlaces()" title="아이와 갈 곳으로 바로 가기">📍 갈 곳 <em>${pl ? pl + "곳" : "—"}</em><span class="kqArr"> ›</span></i>${KIDSCAFES.length ? `<i class="kqLink kqKc" onclick="event.stopPropagation();showKids(KC_SUB)" title="키즈카페·실내놀이터로 바로 가기">🧸 키즈카페 <em>${KIDSCAFES.length}</em><span class="kqArr"> ›</span></i>` : ""}`;   // 2026-11-11: 행사·갈 곳을 눌러 그 칸으로 바로 · 2026-11-16: 키즈카페 칸 추가
+  el.innerHTML = `<i class="kqLink" onclick="event.stopPropagation();kidsEventsAll()" title="아이와 볼 행사로 바로 가기">🎈 행사${ev ? ` <em>${ev}</em>` : ""}<span class="kqArr"> ›</span></i><i class="kqLink" onclick="event.stopPropagation();showKids('전체');kidsScrollToPlaces()" title="아이와 갈 곳으로 바로 가기">📍 갈 곳${pl ? ` <em>${pl}곳</em>` : ""}<span class="kqArr"> ›</span></i>${KIDSCAFES.length ? `<i class="kqLink kqKc" onclick="event.stopPropagation();showKids(KC_SUB)" title="키즈카페·실내놀이터로 바로 가기">🧸 키즈카페 <em>${KIDSCAFES.length}</em><span class="kqArr"> ›</span></i>` : ""}`;   // 2026-11-11: 행사·갈 곳을 눌러 그 칸으로 바로 · 2026-11-16: 키즈카페 칸 추가
   el.classList.toggle("kq3", !!KIDSCAFES.length);
 }
 function renderKids() {
