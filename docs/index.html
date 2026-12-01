@@ -41,6 +41,7 @@
       홈 순서(메뉴→오늘 뭐하지→오늘 열리는 것→놓치면 끝나요→지금만) · 동네 고르기 한 줄 · 크리밍 말귀 넓히기(creamNormalize·creamAsk).
       오른쪽 '더 보기'·하단 '빠른메뉴' 손잡이는 화면에서만 뺐고 버튼·동작은 남아 있음(전체 메뉴가 그대로 눌러 씀). 메뉴 목록은 이 블록의 M·GLANCE·GROUPS 한곳에서 고침
       '오늘 뭐하지?' 안 추천 입구 4개(지금 바로·조건 골라·크리밍한테·하루 코스)를 탭으로 합침(decideTab) · 동네 고르기 한 줄은 '지금 바로' 아래로 · 지금만 되는 것은 3개 + 'N개 더 보기'
+  · 2026-12-01 1.0.17 자료·사진을 못 불러올 때 '준비 중'·차분한 배지·사진 안내 · 12월 첫 주 광주권 행사·전남미술관 전시 등 11건 직접 추가 · 나들이 '전남도립미술관' 이름을 '전남미술관'으로(옛 이름도 검색됨) · 일정 화면 '더 자세히 보기'(광주권)에 VISIT 전남광주
   · 2026-11-27 1.0.16 전체 메뉴 '나들이' 묶음에 🎪 축제 (누르면 일정 화면에서 축제만, 축제 달력은 그 화면 위)
   · 2026-11-23 1.0.15 전체 메뉴 '나들이' 묶음에 🌤 오늘 날씨 (찾기에서만 보이던 '그 밖에' 칸은 없앰)
   · 2026-11-21 1.0.14 '오늘 열리는 것' 날짜 탭(4개면 두 줄 단추): 오늘·내일이 토·일이면 '이번 주말' 빼고 안내 한 줄, 모레~7일 안 평일 휴일은 '휴일' 탭(nowTabs) · 없는 탭을 부르면 오늘/내일로
@@ -6509,8 +6510,6 @@ async function load() {
   E0 = [...E0, ...GMA_NOW.filter(e => !E0.some(x => x.id === e.id) && !seenTitles.has(looseT(e.title)))];
   // 2026-12-01: 12월 첫 주 광주권 공연·전시·체험 (사용자가 받은 행사 안내 목록 기준) — 자동 수집에 같은 일정이 있으면 그쪽(포스터 사진 포함)을 쓴다
   const DEC1_2026 = [
-    ["gj-santa-bremen-2026", "크리스마스 씽어롱 뮤지컬 〈산타클로스와 브레멘음악대〉", "공연", "가족 뮤지컬", "2026-12-05", "2026-12-06", "12.5(토) ~ 12.6(일)", "11:00 · 14:00 · 16:00",
-      "빛고을시민문화관 공연장", "남구", "40,000원 (상시할인 22,000원)", "070-7807-0701", "온 가족이 함께 노래하는 크리스마스 뮤지컬", ["공연", "가족", "아이", "크리스마스", "유료", "실내"]],
     ["gj-nabi-dream-2026", "가족극 〈나비의 꿈〉", "공연", "가족극", "2026-12-06", "2026-12-07", "12.6(일) ~ 12.7(월)", "6일(일) 11:00 · 14:00 · 16:00 / 7일(월) 평일 회차",
       "광주교육대학교 풍향문화관 공연장", "북구", "할인가 5,000원", "062-514-4328", "방정환 동화 원작의 우정 이야기 · 45분 · 24개월 이상", ["공연", "가족", "아이", "어린이", "유료", "실내"]],
     ["nmg-first-visit-2-2026", "국립광주박물관 〈첫 방문 프로젝트 2〉", "행사", "교육·체험", "2026-12-05", "2026-12-05", "12.5(토)", "10:00 ~ 17:00",
@@ -6527,17 +6526,17 @@ async function load() {
       "국립아시아문화전당 아시아문화박물관 아시아이야기지도(B3)", "동구", "무료", "1899-5566", "페르시아 대서사시 『샤나메』를 만나는 전시 · 휠체어 출입 가능", ["전시", "무료", "실내"], { venueId: "acc", accessibility: "휠체어 출입 가능" }],
     ["seogu-gugak-wonderland-2026", "국악잇다 〈연희 원더랜드〉", "공연", "국악·전통연희", "2026-12-03", "2026-12-03", "12.3(목)", "19:00",
       "빛고을국악전수관 공연장", "서구", "무료 (네이버 사전예약 · 현장 선착순)", "062-350-4557", "장애·비장애 예술인이 함께하는 전통연희 무대", ["공연", "국악", "무료", "실내"], { reservation: "네이버 사전예약 · 현장 선착순" }],
-    ["gj-opera-boheme-2026", "시립오페라단 제23회 정기공연 〈라 보엠〉", "공연", "오페라", "2026-12-04", "2026-12-05", "12.4(금) ~ 12.5(토)", "4일(금) 19:30 · 5일(토) 15:00 (125분)",
-      "광주예술의전당 대극장", "북구", "V석 10만원 ~ B석 2만원", "062-613-8247", "파리 젊은 예술가들의 사랑을 그린 푸치니 오페라", ["공연", "오페라", "클래식", "유료", "실내"]],
-    ["mp-gugak-40th-2026", "시립국악단 창단 40주년 기획공연 〈다시, 너머, 잇다〉", "공연", "국악", "2026-12-04", "2026-12-05", "12.4(금) ~ 12.5(토)", "4일(금) 19:30 · 5일(토) 16:00 (120분)",
-      "남도소리울림터 공연장", "무안군", "일반 1만원 · 6세 이상", "061-981-6923", "창단 40주년을 맞은 시립국악단의 기념 무대", ["공연", "국악", "유료", "실내"]],
     ["gma-eco-classic-2026-12", "에코클래식 시리즈 〈자연의 부재〉", "공연", "클래식", "2026-12-05", "2026-12-05", "12.5(토)", "15:00",
       "광주시립미술관 로비", "북구", "전석 무료", "010-5663-0704", "피아졸라 '사계' 등 해설이 있는 현악 앙상블", ["공연", "클래식", "음악", "무료", "실내"], { venueId: "gma" }],
+    ["jnma-son-fautrier-2026", "전남미술관 국제전 〈손상기, 장 포트리에: 회색과 장밋빛〉", "전시", "국제전", "2026-11-24", "2027-03-14", "11.24(화) ~ 27.3.14(일)", "10:00 ~ 18:00 · 월요일 휴관",
+      "전남미술관", "광양시", "성인 1,000원 · 매주 수요일 무료", "061-760-3242", "한·불 두 작가가 인간과 사회를 바라본 시선과 회화", ["전시", "회화", "미술관", "유료", "실내"], { venueId: "ys-jeonnam-art", address: "광양시 광양읍 순광로 660" }],
+    ["jnma-bae-unseong-2026", "전남미술관 〈배운성: 이방인의 초상〉", "전시", "기획전", "2026-11-10", "2027-02-28", "11.10 ~ 27.2.28(일)", "10:00 ~ 18:00 · 월요일 휴관",
+      "전남미술관", "광양시", "성인 1,000원 · 매주 수요일 무료", "061-760-3242", "근대 화가 배운성의 예술 여정과 삶을 조명", ["전시", "회화", "미술관", "유료", "실내"], { venueId: "ys-jeonnam-art", address: "광양시 광양읍 순광로 660" }],
   ].map(([id, title, category, subtype, start, end, date, time, venue, district, price, contact, verify, tags, o = {}]) => ({
-    id, title, category, subtype, start, end, date, time, venue, district, address: "", price, discount: /무료/.test(price) ? "무료" : "",
+    id, title, category, subtype, start, end, date, time, venue, district, address: "", price, discount: /무료/.test(price) && !/\d원/.test(price) ? "무료" : /수요일 무료/.test(price) ? "매주 수요일 무료" : "",
     group: "", child: /아이|어린이|가족/.test(tags.join(" ")) ? "가족 관람" : "", pet: "", stroller: "", nursing: "", parking: "", accessibility: "", reservation: "",
-    contact, status: start <= todayISO() ? "진행중" : "예정", verified: "2026-12-01", verify: verify + " · 방문 전 공식 안내 확인", source: "광주권 행사 안내 목록", url: "",
-    tags, origin: "manual", image: "", ticket: { status: /무료/.test(price) ? "무료" : "확인필요", note: price, checked: "2026-12-01" }, ...o }));
+    contact, status: start <= todayISO() ? "진행중" : "예정", verified: "2026-12-01", verify: verify + " · 방문 전 공식 안내 확인", source: "행사 안내 목록", url: "",
+    tags, origin: "manual", image: "", ticket: { status: /무료/.test(price) && !/\d원/.test(price) ? "무료" : "확인필요", note: price, checked: "2026-12-01" }, ...o }));
   { const seen2 = new Set(E0.map(e => looseT(e.title))); E0 = [...E0, ...DEC1_2026.filter(e => !E0.some(x => x.id === e.id) && !seen2.has(looseT(e.title)))]; }
   // 숙소: 메뉴엔 없음. 'KTX 1박 2일'·'숙소' 같은 요청에서만 코스에 들어감
   // 동네 강좌·도서관 (없으면 빈 목록 — 자동 수집이 처음 돈 뒤부터 채워짐)
@@ -6553,7 +6552,7 @@ async function load() {
   try { const H0 = await getJSON("holidays", null); if (H0 && typeof H0 === "object" && !Array.isArray(H0)) Object.assign(HOLIDAYS, H0) } catch { }
   E0 = dedupeEvents((E0 || []).filter(e => e.id !== "soop-home-opener-2026").map(fixEntities));
   // 장소 사진 바로잡기: 서버 자료(venues.json)가 옛 사진이어도 아래 값을 우선 (엉뚱한 '인근 대표 이미지' 금지)
-  const VENUE_FIX = { "citizen-forest": { address: "광주 북구 추암로 190", image: "https://tong.visitkorea.or.kr/cms/resource/03/3514703_image2_1.jpg", imageCredit: "한국관광공사" }, "jeungsimsa": { address: "광주 동구 증심사길 177", image: './jeungsimsa.webp', imageCredit: "한국관광공사(대체 사진)" }, "trail-jungmeori": { image: "https://tong.visitkorea.or.kr/cms/resource/82/2716382_image2_1.jpg", imageCredit: "한국관광공사" } };
+  const VENUE_FIX = { "ys-jeonnam-art": { name: "전남미술관", aliases: ["전남도립미술관", "도립미술관", "전남미술관", "광양 미술관"] }, "citizen-forest": { address: "광주 북구 추암로 190", image: "https://tong.visitkorea.or.kr/cms/resource/03/3514703_image2_1.jpg", imageCredit: "한국관광공사" }, "jeungsimsa": { address: "광주 동구 증심사길 177", image: './jeungsimsa.webp', imageCredit: "한국관광공사(대체 사진)" }, "trail-jungmeori": { image: "https://tong.visitkorea.or.kr/cms/resource/82/2716382_image2_1.jpg", imageCredit: "한국관광공사" } };
   V0 = (V0 || []).map(v => VENUE_FIX[v.id] ? { ...v, ...VENUE_FIX[v.id] } : v)
     .map(v => /인근|대체|다른 장소/.test(v.imageCredit || "") ? { ...v, image: "", imageCredit: "" } : v);
   // 이름으로 사진 바로잡기 (2026-11-09): 서버 사진이 외부에서 막히거나 '인근 대표 이미지'로 지워진 곳은 한국관광공사 공식 사진으로
@@ -11045,6 +11044,7 @@ function libraryAI(s) {
 /* 2026-11-19 더 깊은 공식 서비스로 이어주기 — 경쟁이 아니라 관문: 공연·전시는 디어마이광주, 의료는 E-Gen, 재난·쉼터는 안전디딤돌 */
 const MORE_SRC = {
   dmg: ["🎭 디어마이광주", "광주문화재단 · 공연·전시·축제·체험 한눈에, 예매까지", "https://dmgj.kr/"],
+  visit: ["🧭 VISIT 전남광주", "전남광주통합특별시 공식 관광 누리집 · 여행·축제 소식", "https://tour.jeonnam-gwangju.go.kr/"],
   gjcf: ["🎨 광주문화재단", "축제·문화예술 행사·공모 소식", "https://www.gjcf.or.kr/"],
   acc: ["🏛 국립아시아문화전당(ACC)", "전시·공연·어린이문화원 프로그램", "https://www.acc.go.kr/"],
   yeosu: ["⚓ 여수관광문화", "여수시 공식 관광 누리집 · 섬·바다·축제", "https://www.yeosu.go.kr/tour"],
@@ -11059,7 +11059,7 @@ const MORE_SRC = {
 function moreSourcesHtml(where) {
   // 2026-11-20: 권역별 공식 관광·문화 누리집 (주소는 관광공사 자료·기관 안내로 확인한 것만)
   // 한 화면에 2개까지만 — 그 지역을 가장 잘 아는 공식 누리집만 (전국 단위·겹치는 곳은 뺌)
-  const R = { gj: { events: ["dmg"], places: ["omae", "namdo"] },
+  const R = { gj: { events: ["dmg", "visit"], places: ["omae", "namdo"] },
               ys: { events: ["namdo"], places: ["yeosu", "sc"] },
               mp: { events: ["namdo"], places: ["mokpo", "namdo"] } }[REGION] || {};
   const keys = where === "med" ? ["egen"] : where === "shelter" ? ["safe"] : (R[where] || []);
@@ -12538,7 +12538,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0.16 (2026.11.27)"; // 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.0.17 (2026.12.01)"; // 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
@@ -12782,7 +12782,7 @@ initNav();
   <h3>공식 사이트 모음 — 더 자세히 보고 싶을 때</h3>
   <ol class="manualSteps officialLinks">
    <li><b>여행·축제</b> — <a href="https://tour.gwangju.go.kr/" target="_blank" rel="noopener noreferrer">오매광주(광주 관광)</a> · <a href="https://www.namdokorea.com/" target="_blank" rel="noopener noreferrer">남도여행길잡이(전남 관광)</a> · <a href="https://www.yeosu.go.kr/tour" target="_blank" rel="noopener noreferrer">여수관광문화</a> · <a href="https://www.suncheon.go.kr/tour/" target="_blank" rel="noopener noreferrer">순천여행</a> · <a href="https://www.mokpo.go.kr/tour" target="_blank" rel="noopener noreferrer">목포 문화관광</a> · <a href="https://korean.visitkorea.or.kr/" target="_blank" rel="noopener noreferrer">대한민국 구석구석(한국관광공사)</a> · <a href="https://korean.visitkorea.or.kr/kfes/list/wntyFstvlList.do" target="_blank" rel="noopener noreferrer">전국 축제 일정</a></li>
-   <li><b>광주 문화예술</b> — <a href="https://dmgj.kr/" target="_blank" rel="noopener noreferrer">디어마이광주(광주문화재단)</a></li>
+   <li><b>광주 문화예술</b> — <a href="https://dmgj.kr/" target="_blank" rel="noopener noreferrer">디어마이광주(광주문화재단)</a> · <a href="https://tour.jeonnam-gwangju.go.kr/" target="_blank" rel="noopener noreferrer">VISIT 전남광주(통합특별시 관광)</a></li>
    <li><b>건강·안전</b> — <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener noreferrer">응급의료포털 E-Gen</a> · <a href="https://www.pharm114.or.kr" target="_blank" rel="noopener noreferrer">휴일지킴이약국</a> · <a href="https://mois.go.kr/frt/sub/a06/b11/safetyStep/screen.do" target="_blank" rel="noopener noreferrer">안전디딤돌 앱</a></li>
    <li><b>공연·전시</b> — <a href="https://www.kopis.or.kr/" target="_blank" rel="noopener noreferrer">공연예술통합전산망(KOPIS)</a> · <a href="https://www.culture.go.kr/" target="_blank" rel="noopener noreferrer">문화포털</a> · <a href="https://www.acc.go.kr/" target="_blank" rel="noopener noreferrer">국립아시아문화전당</a></li>
    <li><b>동네 강좌</b> — <a href="https://www.lifelongedu.go.kr/" target="_blank" rel="noopener noreferrer">늘배움(국가평생학습포털)</a> · <a href="https://edu.gwangsan.go.kr/index.cs" target="_blank" rel="noopener noreferrer">광산 배우랑께</a> · <a href="https://lms.schc.go.kr/" target="_blank" rel="noopener noreferrer">순천 평생교육포털</a></li>
