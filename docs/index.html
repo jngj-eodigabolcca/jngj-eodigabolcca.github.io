@@ -6529,15 +6529,15 @@ async function load() {
     ["gma-eco-classic-2026-12", "에코클래식 시리즈 〈자연의 부재〉", "공연", "클래식", "2026-12-05", "2026-12-05", "12.5(토)", "15:00",
       "광주시립미술관 로비", "북구", "전석 무료", "010-5663-0704", "피아졸라 '사계' 등 해설이 있는 현악 앙상블", ["공연", "클래식", "음악", "무료", "실내"], { venueId: "gma" }],
     ["jnma-son-fautrier-2026", "전남미술관 국제전 〈손상기, 장 포트리에: 회색과 장밋빛〉", "전시", "국제전", "2026-11-24", "2027-03-14", "11.24(화) ~ 27.3.14(일)", "10:00 ~ 18:00 · 월요일 휴관",
-      "전남미술관", "광양시", "성인 1,000원 · 매주 수요일 무료", "061-760-3242", "한·불 두 작가가 인간과 사회를 바라본 시선과 회화", ["전시", "회화", "미술관", "유료", "실내"], { venueId: "ys-jeonnam-art", address: "광양시 광양읍 순광로 660" }],
+      "전남미술관", "광양시", "성인 1,000원 · 매주 수요일 무료", "061-760-3242", "한·불 두 작가가 인간과 사회를 바라본 시선과 회화", ["전시", "회화", "미술관", "유료", "실내"], { venueId: "ys-jeonnam-art", address: "광양시 광양읍 순광로 660", skipIf: /손상기|포트리에/ }],
     ["jnma-bae-unseong-2026", "전남미술관 〈배운성: 이방인의 초상〉", "전시", "기획전", "2026-11-10", "2027-02-28", "11.10 ~ 27.2.28(일)", "10:00 ~ 18:00 · 월요일 휴관",
-      "전남미술관", "광양시", "성인 1,000원 · 매주 수요일 무료", "061-760-3242", "근대 화가 배운성의 예술 여정과 삶을 조명", ["전시", "회화", "미술관", "유료", "실내"], { venueId: "ys-jeonnam-art", address: "광양시 광양읍 순광로 660" }],
+      "전남미술관", "광양시", "성인 1,000원 · 매주 수요일 무료", "061-760-3242", "근대 화가 배운성의 예술 여정과 삶을 조명", ["전시", "회화", "미술관", "유료", "실내"], { venueId: "ys-jeonnam-art", address: "광양시 광양읍 순광로 660", skipIf: /배운성/ }],
   ].map(([id, title, category, subtype, start, end, date, time, venue, district, price, contact, verify, tags, o = {}]) => ({
     id, title, category, subtype, start, end, date, time, venue, district, address: "", price, discount: /무료/.test(price) && !/\d원/.test(price) ? "무료" : /수요일 무료/.test(price) ? "매주 수요일 무료" : "",
     group: "", child: /아이|어린이|가족/.test(tags.join(" ")) ? "가족 관람" : "", pet: "", stroller: "", nursing: "", parking: "", accessibility: "", reservation: "",
     contact, status: start <= todayISO() ? "진행중" : "예정", verified: "2026-12-01", verify: verify + " · 방문 전 공식 안내 확인", source: "행사 안내 목록", url: "",
     tags, origin: "manual", image: "", ticket: { status: /무료/.test(price) && !/\d원/.test(price) ? "무료" : "확인필요", note: price, checked: "2026-12-01" }, ...o }));
-  { const seen2 = new Set(E0.map(e => looseT(e.title))); E0 = [...E0, ...DEC1_2026.filter(e => !E0.some(x => x.id === e.id) && !seen2.has(looseT(e.title)))]; }
+  { const seen2 = new Set(E0.map(e => looseT(e.title))); E0 = [...E0, ...DEC1_2026.filter(e => !E0.some(x => x.id === e.id || (e.skipIf && e.skipIf.test(x.title || ""))) && !seen2.has(looseT(e.title))).map(({ skipIf, ...e }) => e)]; }   // 자동 수집이 같은 전시를 가져오면 직접 넣은 건 뺌
   // 숙소: 메뉴엔 없음. 'KTX 1박 2일'·'숙소' 같은 요청에서만 코스에 들어감
   // 동네 강좌·도서관 (없으면 빈 목록 — 자동 수집이 처음 돈 뒤부터 채워짐)
   const [P0, L0, PET0, PX0] = await Promise.all([getJSON("programs"), getJSON("libraries"), getJSON("pet_public", null), getJSON("programs_extra", null)]);
