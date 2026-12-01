@@ -41,6 +41,7 @@
       홈 순서(메뉴→오늘 뭐하지→오늘 열리는 것→놓치면 끝나요→지금만) · 동네 고르기 한 줄 · 크리밍 말귀 넓히기(creamNormalize·creamAsk).
       오른쪽 '더 보기'·하단 '빠른메뉴' 손잡이는 화면에서만 뺐고 버튼·동작은 남아 있음(전체 메뉴가 그대로 눌러 씀). 메뉴 목록은 이 블록의 M·GLANCE·GROUPS 한곳에서 고침
       '오늘 뭐하지?' 안 추천 입구 4개(지금 바로·조건 골라·크리밍한테·하루 코스)를 탭으로 합침(decideTab) · 동네 고르기 한 줄은 '지금 바로' 아래로 · 지금만 되는 것은 3개 + 'N개 더 보기'
+  · 2026-12-02 1.0.18 첫 화면 사진 슬라이드: 오늘 행사 사진이 3장 미만이면 이번 주(엿새 안) 행사 포스터로 채움('내일·○요일에 열려요') — 순천여수권이 관광지 사진만 나오던 것
   · 2026-12-01 1.0.17 자료·사진을 못 불러올 때 '준비 중'·차분한 배지·사진 안내 · 12월 첫 주 광주권 행사·전남미술관 전시 등 11건 직접 추가 · 나들이 '전남도립미술관' 이름을 '전남미술관'으로(옛 이름도 검색됨) · 일정 화면 '더 자세히 보기'(광주권)에 VISIT 전남광주·오매광주
   · 2026-11-27 1.0.16 전체 메뉴 '나들이' 묶음에 🎪 축제 (누르면 일정 화면에서 축제만, 축제 달력은 그 화면 위)
   · 2026-11-23 1.0.15 전체 메뉴 '나들이' 묶음에 🌤 오늘 날씨 (찾기에서만 보이던 '그 밖에' 칸은 없앰)
@@ -6616,6 +6617,7 @@ function heroScore(p, x) {
   else if (x.clear) s += p.io === "out" ? 2 : 0;
   if (x.night) s += NIGHT_FIT.test(p.id) ? 3 : p.io === "out" ? -1 : 0;
   if (p.live) s += 8;               // 오늘 열리는 행사 사진이 늘 먼저
+  else if (p.soon) s += 6;          // 그다음 이번 주 행사 (장소 사진보다 앞)
   else if (p.t === "e") s += 2;     // 지금 열리는 축제
   if (p.core) s += 1;               // 대표 사진
   return s + Math.random() * 2.6;   // 열 때마다 조금씩 다르게
@@ -6642,6 +6644,14 @@ function renderHeroPics() {
   // 2026-11-09: 명소 사진보다 '오늘 실제로 열리는 행사' 사진을 먼저 (관광 앱처럼 보이지 않게)
   const tHero = todayISO();
   EVENTS.filter(e => e.image && !isCancelled(e) && happensOn(e, tHero)).forEach(e => { const u = e.image; if (seen.has(u)) return; seen.add(u); pool.push({ u, c: String(e.title || "").length > 28 ? String(e.title).slice(0, 27) + "…" : e.title, t: "e", id: e.id, io: "mix", live: true }) });
+  // 2026-12-02: 오늘 행사 사진이 3장보다 적으면(예: 순천여수권) 이번 주(엿새 안)에 열리는 행사 포스터로 채운다 — 관광지 사진만 나오지 않게
+  if (pool.length < 3) {
+    const cap = t => String(t || "").length > 28 ? String(t).slice(0, 27) + "…" : t;
+    for (let n = 1; n <= 6 && pool.length < 6; n++) {
+      const iso = isoPlus(n);
+      EVENTS.filter(e => e.image && !isCancelled(e) && happensOn(e, iso)).forEach(e => { const u = e.image; if (seen.has(u) || pool.length >= 6) return; seen.add(u); pool.push({ u, c: cap(e.title), t: "e", id: e.id, io: "mix", soon: iso }) });
+    }
+  }
   HERO_PICS.filter(([, , t, id]) => t === "e" ? EVENTS.some(e => e.id === id) : t === "v" ? VENUES.some(v => v.id === id) : REGION === "gj").forEach(([u, c, t, id]) => {
     seen.add(u); if (t === "v") seen.add(id);
     pool.push({ u, c, t, id, core: true, io: t === "g" ? "out" : t === "e" ? "out" : ioOf(VENUES.find(v => v.id === id)) });
@@ -6651,7 +6661,8 @@ function renderHeroPics() {
   el.innerHTML = pics.map((p, i) => {
     const raw = rawImg(p.u), px = proxyImg(p.u);
     const info = p.t === "v" ? VENUES.find(v => v.id === p.id) : p.t === "e" ? EVENTS.find(e => e.id === p.id) : null;
-    const desc = p.live && info ? ["오늘 열려요", info.venue || info.category || ""].filter(Boolean).join(" · ") : info ? [info.kind || info.category || "",info.district || info.area || ""].filter(Boolean).join(" · ") : p.t === "g" ? "자연 속에서 만나는 오늘의 풍경" : "오늘의 사진 속 장소";
+    const soonTxt = p.soon ? (p.soon === isoPlus(1) ? "내일 열려요" : `${"일월화수목금토"[new Date(p.soon + "T12:00:00+09:00").getDay()]}요일에 열려요`) : "";
+    const desc = p.live && info ? ["오늘 열려요", info.venue || info.category || ""].filter(Boolean).join(" · ") : p.soon && info ? [soonTxt, info.venue || info.category || ""].filter(Boolean).join(" · ") : info ? [info.kind || info.category || "",info.district || info.area || ""].filter(Boolean).join(" · ") : p.t === "g" ? "자연 속에서 만나는 오늘의 풍경" : "오늘의 사진 속 장소";
     const bgu = String(px || raw).replace(/[()'"\\\s]/g, c => encodeURIComponent(c));
     return `<figure class="${i === 0 ? "on" : ""}" style="--hero-bg:url('${esc(bgu)}')" data-desc="${esc(desc)}" data-cap="${esc(p.c)}" onclick="openPic('${p.t}','${jsq(p.id)}')" role="button" tabindex="0" aria-label="${esc(p.c)} 사진 크게 보기"><img src="${esc(px || raw)}" data-raw="${esc(raw)}" data-step="0" alt="${esc(p.c)}" ${i === 0 ? 'loading="eager"' : 'loading="lazy"'} referrerpolicy="no-referrer" onerror="heroImgFail(this)"><div class="ph heroPhotoFallback"></div></figure>`;
   }).join("");
@@ -12538,7 +12549,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0.17 (2026.12.01)"; // 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.0.18 (2026.12.02)"; // 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
