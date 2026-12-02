@@ -41,6 +41,8 @@
       홈 순서(메뉴→오늘 뭐하지→오늘 열리는 것→놓치면 끝나요→지금만) · 동네 고르기 한 줄 · 크리밍 말귀 넓히기(creamNormalize·creamAsk).
       오른쪽 '더 보기'·하단 '빠른메뉴' 손잡이는 화면에서만 뺐고 버튼·동작은 남아 있음(전체 메뉴가 그대로 눌러 씀). 메뉴 목록은 이 블록의 M·GLANCE·GROUPS 한곳에서 고침
       '오늘 뭐하지?' 안 추천 입구 4개(지금 바로·조건 골라·크리밍한테·하루 코스)를 탭으로 합침(decideTab) · 동네 고르기 한 줄은 '지금 바로' 아래로 · 지금만 되는 것은 3개 + 'N개 더 보기'
+  · 2026-12-03 1.0.20 휴대폰: 상세 창(행사·장소)이 아래 탭 바 위에서 끝나게 — 맨 아래 '보고 나서 한 끼?' 등이 가려져 스크롤해도 안 보이던 것 · 상세 창이 열린 채 탭을 누르면 창 닫고 이동
+  · 2026-12-02 1.0.19 속도: 열지 않은 탭 화면(나들이·아이랑·미술관·박물관·맛집·시장·멍카페·동네 등)은 처음 열 때 그림 — 첫 화면에 숨은 칸 약 1만 4천 개를 미리 만들던 것(화면 요소 16,900→2,900개)
   · 2026-12-02 1.0.18 첫 화면 사진 슬라이드: 오늘 행사 사진이 3장 미만이면 이번 주(엿새 안) 행사 포스터로 채움('내일·○요일에 열려요') — 순천여수권이 관광지 사진만 나오던 것
   · 2026-12-01 1.0.17 자료·사진을 못 불러올 때 '준비 중'·차분한 배지·사진 안내 · 12월 첫 주 광주권 행사·전남미술관 전시 등 11건 직접 추가 · 나들이 '전남도립미술관' 이름을 '전남미술관'으로(옛 이름도 검색됨) · 일정 화면 '더 자세히 보기'(광주권)에 VISIT 전남광주·오매광주
   · 2026-11-27 1.0.16 전체 메뉴 '나들이' 묶음에 🎪 축제 (누르면 일정 화면에서 축제만, 축제 달력은 그 화면 위)
@@ -5521,6 +5523,13 @@ html body #nowShow .nowSeg.segTight button span:not(#_){white-space:nowrap;lette
 html body #nowShow .nowSegNote:not(#_){margin:-8px 2px 10px;font-size:12.5px;color:var(--muted,#6b7486);font-weight:650}
 </style>
 
+<style id="patch-20261203">
+/* 2026-12-03: 휴대폰에서 상세 화면(아래에서 올라오는 창)의 끝부분이 아래 탭 바에 가려져 안 보이던 것 — 창을 탭 바 위에서 끝나게 */
+@media(max-width:899px){
+  #modal:not(.decisionMode){padding-bottom:var(--tabsH,0px);box-sizing:border-box}
+  #modal:not(.decisionMode) .modalBox{max-height:calc(88vh - var(--tabsH,0px))!important;max-height:calc(88dvh - var(--tabsH,0px))!important}
+}
+</style>
 <style id="patch-20261201">
 /* ── #2026-12-01 자료·사진을 못 불러왔을 때 화면 다듬기 ── */
 html body .hero .heroStats button strong.numEmpty{font-size:12px!important;font-weight:700!important;color:var(--muted,#7a8580)!important;-webkit-text-fill-color:currentColor;background:none!important;letter-spacing:0!important}
@@ -6399,11 +6408,19 @@ function updateFoodTile() {
 }
 /* 2026-12-01: 자료가 없을 때 숫자 칸에 줄표(—) 대신 '준비 중' — 고장처럼 보이지 않게 */
 function setTileNum(el, n) { if (!el) return; const empty = n == null; el.textContent = empty ? "준비 중" : n; el.classList.toggle("numEmpty", empty); }
+/* 2026-12-02: 열지 않은 탭 화면은 미리 그리지 않고, 처음 열 때 그린다 (첫 화면에 숨은 화면 1만 4천여 칸을 만들던 것 → 컴퓨터가 느려짐) */
+const LAZY_PENDING = {};
+function lazyView(id, fn) {
+  const el = document.getElementById(id);
+  if (!el || !el.classList.contains("hidden")) { delete LAZY_PENDING[id]; fn(); return }
+  LAZY_PENDING[id] = fn;
+}
+function flushLazyView(id) { const fn = LAZY_PENDING[id]; if (fn) { delete LAZY_PENDING[id]; try { fn() } catch (e) { console.error(e) } } }
 function renderAll() {
   // 자료를 못 불러와 0이면 고장처럼 보이지 않게 — 로 표시
   setTileNum($("#eventNum"), EVENTS.length || null); setTileNum($("#placeNum"), VENUES.length || null); updateLibTile(); updateFoodTile();
   renderRegionBar(); renderHomeBar(); renderQuick(); renderOriginBars();
-  renderMeta(); try { renderNoticeBoard() } catch (e) {} renderNowStart(); renderNowShow(); renderToday(); renderEvents(); renderPlaces(); renderKids(); renderStages(); renderPopShows(); renderDailyBrief(); renderDeadlineRush(); renderDecisionWeather(); renderVenueTab("galleries"); renderVenueTab("museums"); renderFood(); renderBakeries(); renderMarkets(); renderStays(); renderCinemas(); renderCafes(); renderLocal(); renderWeekend(); try { if (typeof renderSeason === "function") renderSeason() } catch (e) {} renderFavs(); renderGallery();
+  renderMeta(); try { renderNoticeBoard() } catch (e) {} renderNowStart(); renderNowShow(); renderToday(); renderEvents(); lazyView("placesView", renderPlaces); lazyView("kidsView", renderKids); lazyView("stagesView", renderStages); renderPopShows(); renderDailyBrief(); renderDeadlineRush(); renderDecisionWeather(); lazyView("galleriesView", () => renderVenueTab("galleries")); lazyView("museumsView", () => renderVenueTab("museums")); lazyView("foodView", renderFood); lazyView("bakeriesView", renderBakeries); lazyView("marketsView", renderMarkets); lazyView("staysView", renderStays); lazyView("cinemasView", renderCinemas); lazyView("cafesView", renderCafes); lazyView("localView", renderLocal); renderWeekend(); try { if (typeof renderSeason === "function") renderSeason() } catch (e) {} renderFavs(); renderGallery();
 }
 window.setRegion = r => {
   if (!REGIONS[r] || r === REGION) return;
@@ -10138,7 +10155,7 @@ function showTab(tab, fromHistory = false) {
   CUR_TAB = tab;
 
   document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
-  if (target) target.classList.remove("hidden");
+  if (target) { target.classList.remove("hidden"); flushLazyView(target.id) }
   document.body.dataset.screen = isHome ? "home" : "tab";
 
   if (tab !== "search" && $("#search").value) {
@@ -12549,7 +12566,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0.18 (2026.12.02)"; // 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.0.20 (2026.12.03)"; // 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
@@ -15279,4 +15296,14 @@ html body main>#localToday:not([hidden])+#decideNow .hbMoved:not(#_):not(#__){di
 [data-theme=dark] .wkfMore:not(#_){background:#ffae73;color:#2a1508}[data-theme=dark] .wkfShare:not(#_){background:transparent;color:#ffcfa8;border-color:#7a5236}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .wkfBox:not(#_){background:linear-gradient(135deg,#2e2117,#2b1c24);border-color:#5a3b25}html:not([data-theme=light]) .wkfHead h2:not(#_){color:#ffe2c8}html:not([data-theme=light]) .wkfHead small:not(#_){color:#d9b99f}html:not([data-theme=light]) .wkfList button:not(#_){background:rgba(0,0,0,.28);color:#f5e6da}html:not([data-theme=light]) .wkfTxt em:not(#_){color:#ffae73}html:not([data-theme=light]) .wkfTxt small:not(#_){color:#cdb3a0}html:not([data-theme=light]) .wkfMore:not(#_){background:#ffae73;color:#2a1508}html:not([data-theme=light]) .wkfShare:not(#_){background:transparent;color:#ffcfa8;border-color:#7a5236}}
 </style>
+<script>
+/* 2026-12-03: 아래 탭 바 높이를 재서 상세 창이 그 위에서 끝나게 하고, 상세 창이 열린 채 탭을 누르면 창을 닫고 이동 (탭 바는 나중에 만들어지므로 그때그때 찾음) */
+(() => {
+  const setH = () => { const t = document.getElementById("appTabs"); const h = t && getComputedStyle(t).display !== "none" ? t.offsetHeight : 0; document.documentElement.style.setProperty("--tabsH", h + "px") };
+  const m = document.getElementById("modal");
+  if (m) new MutationObserver(() => { if (m.classList.contains("show")) setH() }).observe(m, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", setH); addEventListener("load", setH); setTimeout(setH, 1500);
+  document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("#appTabs")) return; if (m && m.classList.contains("show") && !m.classList.contains("decisionMode")) closeModal(true) }, true);
+})();
+</script>
 </body></html>
