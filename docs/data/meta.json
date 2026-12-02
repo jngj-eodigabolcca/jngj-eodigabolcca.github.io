@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T06:17:20+09:00",
+  "updated_at": "2026-12-03T06:44:09+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -102,22 +102,22 @@
     "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3253 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "shelters": {
-    "count": 19437,
-    "message": "cold: 9562곳 · 좌표 9562 · 시간 1499 (전국 59629줄 · 60쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 9875곳 · 좌표 9875 · 시간 135 (전국 64047줄 · 65쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 11732,
+    "message": "cold: 9562곳 · 좌표 9562 · 시간 1499 (전국 59629줄 · 60쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 2170곳 · 좌표 2170 · 시간 28 (전국 64047줄 · 14쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
       "name": "공휴일",
       "ok": true,
       "count": 46,
-      "fetched_at": "2026-12-03T06:42:14+09:00",
+      "fetched_at": "2026-12-03T07:00:07+09:00",
       "fields": []
     },
     "libraries": {
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-03T06:42:14+09:00",
+      "fetched_at": "2026-12-03T07:00:07+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -153,7 +153,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 262,
-      "fetched_at": "2026-12-03T06:42:14+09:00",
+      "fetched_at": "2026-12-03T07:00:07+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -186,7 +186,7 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-03T06:42:54+09:00",
+    "checked_at": "2026-12-03T07:00:47+09:00",
     "tourapi_calls": 2,
     "osm_lookups": 0,
     "wiki_lookups": 0,
@@ -229,13 +229,13 @@
       }
     }
   },
-  "kopis_last_try": "2026-12-03T06:17:20+09:00",
-  "kopis_last_ok": "2026-12-03T06:17:20+09:00",
+  "kopis_last_try": "2026-12-03T06:44:09+09:00",
+  "kopis_last_ok": "2026-12-03T06:44:09+09:00",
   "pet_places": {
     "ok": true,
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-03T06:42:53+09:00"
+    "checked_at": "2026-12-03T07:00:46+09:00"
   }
 }
