@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T06:44:09+09:00",
+  "updated_at": "2026-12-04T10:00:03+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -20,14 +20,14 @@
       "id": "kopis",
       "name": "KOPIS 공연",
       "ok": true,
-      "count": 103,
+      "count": 106,
       "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 34,
+      "count": 33,
       "message": "정상 수집 (지역별 조회 · 4쪽 읽음)"
     },
     {
@@ -41,8 +41,8 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 27,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 24건 (API 10790행))"
+      "count": 26,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 23건 (API 10790행))"
     }
   ],
   "api_status": [
@@ -64,14 +64,14 @@
       "id": "kopis",
       "name": "KOPIS 공연",
       "ok": true,
-      "count": 103,
+      "count": 106,
       "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 34,
+      "count": 33,
       "message": "정상 수집 (지역별 조회 · 4쪽 읽음)"
     },
     {
@@ -85,8 +85,8 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 27,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 24건 (API 10790행))"
+      "count": 26,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 23건 (API 10790행))"
     }
   ],
   "counts": {
@@ -102,8 +102,8 @@
     "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3253 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "shelters": {
-    "count": 11732,
-    "message": "cold: 9562곳 · 좌표 9562 · 시간 1499 (전국 59629줄 · 60쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 2170곳 · 좌표 2170 · 시간 28 (전국 64047줄 · 14쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 19639,
+    "message": "cold: 9595곳 · 좌표 9595 · 시간 1497 (전국 60373줄 · 61쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10044곳 · 좌표 10044 · 시간 135 (전국 65823줄 · 66쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
@@ -117,7 +117,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-03T07:00:07+09:00",
+      "fetched_at": "2026-12-04T10:20:47+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -153,7 +153,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 262,
-      "fetched_at": "2026-12-03T07:00:07+09:00",
+      "fetched_at": "2026-12-04T10:20:47+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -186,9 +186,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-03T07:00:47+09:00",
-    "tourapi_calls": 2,
-    "osm_lookups": 0,
+    "checked_at": "2026-12-04T10:20:49+09:00",
+    "tourapi_calls": 210,
+    "osm_lookups": 160,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -201,9 +201,9 @@
       },
       "restaurants": {
         "total": 169,
-        "with_coords": 127,
-        "coords_filled": 33,
-        "hours_filled": 110,
+        "with_coords": 128,
+        "coords_filled": 34,
+        "hours_filled": 111,
         "with_image": 74
       },
       "bakeries": {
@@ -229,13 +229,13 @@
       }
     }
   },
-  "kopis_last_try": "2026-12-03T06:44:09+09:00",
-  "kopis_last_ok": "2026-12-03T06:44:09+09:00",
+  "kopis_last_try": "2026-12-04T10:00:03+09:00",
+  "kopis_last_ok": "2026-12-04T10:00:03+09:00",
   "pet_places": {
     "ok": true,
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-03T07:00:46+09:00"
+    "checked_at": "2026-12-04T10:20:48+09:00"
   }
 }
