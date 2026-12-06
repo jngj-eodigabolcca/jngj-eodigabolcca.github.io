@@ -613,6 +613,7 @@ CULTURE_BASE = "https://apis.data.go.kr/B553457/cultureinfo"
 CULTURE_OPS = {"period": ["period2", "period"], "area": ["area2", "area"], "detail": ["detail2", "detail"]}
 CULTURE_SIDO = ["광주", "전남"]          # 지역별 조회(area2): 광주·전남 것만 받아서 전국 목록에 묻혀 빠지는 일이 없게
 CULTURE_BUDGET = 10 * 60
+CULTURE_LOOKBACK_DAYS = 365          # 이미 시작한 긴 전시도 받으려고 1년 전부터 조회
 _CULTURE_OK = {}
 CULTURE_TYPES = {"A": "전시·공연", "B": "행사·축제", "C": "교육·체험"}
 
@@ -718,8 +719,13 @@ CULTURE_MODE = ""
 def culture_events():
     if not DATA_KEY:
         raise RuntimeError("DATA_GO_KR_KEY가 없습니다.")
-    frm, to = NOW.strftime("%Y%m%d"), (NOW + timedelta(days=45)).strftime("%Y%m%d")
+    # 2026-12-07: 조회 기간을 '오늘~45일 뒤'로만 주면, 문화정보원은 그 기간에 '시작하는' 것만 돌려주는 것으로 보여
+    #   이미 열려 있는 긴 전시(예: 전남도립미술관 「GOOD MORNING MR. PAIK & JUNG」 4월~내년 2월)가 통째로 빠졌다.
+    #   → 1년 전부터 조회하고, 이미 끝난 것은 아래에서 우리가 직접 거른다.
+    frm, to = (NOW - timedelta(days=CULTURE_LOOKBACK_DAYS)).strftime("%Y%m%d"), (NOW + timedelta(days=45)).strftime("%Y%m%d")
+    to_iso = (NOW + timedelta(days=45)).strftime("%Y-%m-%d")
     out, seen = [], set()
+    dropped = {"ended": 0, "region": 0}
     t0 = time.time()
     deadline = t0 + CULTURE_BUDGET
     use_area = [True]
@@ -795,6 +801,7 @@ def culture_events():
                     raw_seen.add(rs); new_on_page += 1
                 place_text = " ".join([r.get("area", ""), r.get("sigungu", ""), r.get("place", "")])
                 if not in_region(r.get("area", "") or place_text):
+                    dropped["region"] += 1
                     continue
                 seq = r.get("seq") or r.get("id") or ""
                 title = clean_api_text(r.get("title"))
@@ -805,6 +812,10 @@ def culture_events():
                 seen.add(seq)
                 start, end = ymd(r.get("startDate")), ymd(r.get("endDate"))
                 end = end or start
+                if (end and end < TODAY_ISO) or (start and start > to_iso):
+                    dropped["ended"] += 1
+                    seen.discard(seq)
+                    continue          # 이미 끝났거나 45일보다 먼 것
                 cat, sub = culture_category(r.get("realmName", ""), tp)
                 eid = f"culture-{seq}"
 
@@ -861,7 +872,10 @@ def culture_events():
             if not recs or new_on_page == 0:
                 break            # 더 받을 게 없음 (한 쪽에 몇 개씩 주든 상관없이)
         log(f"  문화정보원 {tp_name}: 지금까지 광주·전남 {len(out)}건")
-    CULTURE_MODE = f"{'지역별' if use_area[0] else '기간별'} 조회 · {pages_read}쪽 읽음" + (f" · {CULTURE_PAGING_NOTE}" if CULTURE_PAGING_NOTE else "")
+    long_running = sum(1 for e in out if (e.get("start") or "") < TODAY_ISO)
+    log(f"  문화정보원: 끝난 것 {dropped['ended']}건 · 다른 지역 {dropped['region']}건 거름 · 이미 열려 있는 것 {long_running}건 포함")
+    CULTURE_MODE = (f"{'지역별' if use_area[0] else '기간별'} 조회 · {pages_read}쪽 읽음 · 진행 중이던 것 {long_running}건 포함"
+                    + (f" · {CULTURE_PAGING_NOTE}" if CULTURE_PAGING_NOTE else ""))
     return out
 
 
