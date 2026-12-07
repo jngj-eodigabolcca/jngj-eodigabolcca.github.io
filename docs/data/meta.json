@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T09:00:15+09:00",
+  "updated_at": "2026-12-07T12:49:14+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 79,
       "ok": true,
-      "count": 86,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 3시간 전 자료 79건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": true,
-      "count": 39,
-      "message": "정상 수집 (지역별 조회 · 14쪽 읽음 · 진행 중이던 것 26건 포함)"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 22건 유지 (문화정보원 period 호출 실패 → period2/PageNo: <urlopen error _ssl.c:994: The handshake operation timed out>)"
     },
     {
       "id": "gma",
@@ -63,16 +63,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 79,
       "ok": true,
-      "count": 86,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 3시간 전 자료 79건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": true,
-      "count": 39,
-      "message": "정상 수집 (지역별 조회 · 14쪽 읽음 · 진행 중이던 것 26건 포함)"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 22건 유지 (문화정보원 period 호출 실패 → period2/PageNo: <urlopen error _ssl.c:994: The handshake operation timed out>)"
     },
     {
       "id": "gma",
@@ -90,16 +90,16 @@
     }
   ],
   "counts": {
-    "total": 133,
+    "total": 145,
     "auto": 119,
-    "manual": 14
+    "manual": 26
   },
-  "manual_count": 102,
-  "events_count": 133,
+  "manual_count": 94,
+  "events_count": 145,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
-    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3254 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
+    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3255 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "shelters": {
     "count": 19722,
@@ -117,7 +117,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-07T09:22:24+09:00",
+      "fetched_at": "2026-12-07T13:13:58+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -153,7 +153,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 262,
-      "fetched_at": "2026-12-07T09:22:24+09:00",
+      "fetched_at": "2026-12-07T13:13:58+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -186,7 +186,7 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-07T09:22:26+09:00",
+    "checked_at": "2026-12-07T13:14:00+09:00",
     "tourapi_calls": 2,
     "osm_lookups": 0,
     "wiki_lookups": 0,
@@ -236,6 +236,6 @@
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-07T09:22:25+09:00"
+    "checked_at": "2026-12-07T13:13:59+09:00"
   }
 }

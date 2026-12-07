@@ -1475,6 +1475,31 @@
     ]
   },
   {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "순천시 축제/행사 (2026.12.7 확인)",
+    "url": "https://sc.go.kr/tour/festival/0001/",
+    "id": "extra-sc-sinan-lib-winter-serenade-2026",
+    "category": "음악",
+    "subtype": "클래식",
+    "title": "신대도서관 개관 3주년 책마루 음악회 「Winter Serenade」",
+    "venue": "신대도서관 책마루",
+    "district": "순천시",
+    "address": "전남 순천시 해룡면 신대리",
+    "date": "12.9(수)",
+    "start": "2026-12-09",
+    "end": "2026-12-09",
+    "time": "시간은 순천시 누리집 확인",
+    "price": "무료(도서관 행사)",
+    "verify": "도서관 개관 기념 겨울 음악회",
+    "tags": [
+      "공연",
+      "도서관",
+      "무료"
+    ],
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-03",
     "id": "kopis-PF307621",
     "apiId": "PF307621",
@@ -1731,6 +1756,30 @@
     ]
   },
   {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "순천시 축제/행사 (2026.12.7 확인)",
+    "url": "https://sc.go.kr/tour/festival/0001/",
+    "id": "extra-sc-municipal-theater-learking-2026",
+    "category": "공연",
+    "subtype": "연극",
+    "title": "순천시립극단 제73회 정기공연 「리어왕」",
+    "venue": "순천시 문화예술회관 대극장",
+    "district": "순천시",
+    "address": "전남 순천시 기적의도서관1길 2",
+    "date": "12.11~12.12",
+    "start": "2026-12-11",
+    "end": "2026-12-12",
+    "time": "시간은 순천시 누리집 확인",
+    "price": "가격은 공식 원문에서 확인",
+    "verify": "시립극단 셰익스피어 정기공연",
+    "tags": [
+      "공연",
+      "연극"
+    ],
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-06",
     "id": "kopis-PF304407",
     "apiId": "PF304407",
@@ -1858,6 +1907,31 @@
     ]
   },
   {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "목포문화재단 (전남인터넷신문 2026.12.3)",
+    "url": "https://www.jnnews.co.kr/news/view.php?idx=436627",
+    "id": "extra-mp-cheongchun-manbal-2026",
+    "category": "공연",
+    "subtype": "전통",
+    "title": "국립정동극장 '청춘만발' 연계 전통공연",
+    "venue": "목포시민문화체육센터 대공연장",
+    "district": "목포시",
+    "address": "전남 목포시 백년대로 412",
+    "date": "12.12(토)",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "time": "14:00",
+    "price": "무료 · 선착순 입장",
+    "verify": "청년 전통공연예술인 우수팀 무대",
+    "tags": [
+      "공연",
+      "전통",
+      "무료"
+    ],
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-04",
     "id": "kopis-PF308161",
     "apiId": "PF308161",
@@ -1920,6 +1994,31 @@
       "뮤지컬",
       "전남"
     ]
+  },
+  {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "목포문화재단 (전남인터넷신문 2026.12.3)",
+    "url": "https://www.jnnews.co.kr/news/view.php?idx=436627",
+    "id": "extra-mp-wonderful-magic-2026",
+    "category": "공연",
+    "subtype": "마술",
+    "title": "최형배 '원더풀 매직쇼'",
+    "venue": "목포시민문화체육센터 대공연장",
+    "district": "목포시",
+    "address": "전남 목포시 백년대로 412",
+    "date": "12.12(토)",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "time": "18:30",
+    "price": "무료 · 사전예매(12.3~12.9 네이버 폼)",
+    "verify": "어린이부터 어른까지 가족 마술 공연 · 당일 현장 발권",
+    "tags": [
+      "공연",
+      "가족",
+      "무료"
+    ],
+    "origin": "manual"
   },
   {
     "detailAt": "2026-12-06",
@@ -2591,6 +2690,31 @@
     ]
   },
   {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "뉴시스 '전남광주 연말 문화행사' (2026.12.5 확인)",
+    "url": "https://m.news.nate.com/view/20261205n04812",
+    "id": "extra-gj-acc-winter-festa-2026",
+    "category": "축제",
+    "subtype": "크리스마스",
+    "title": "ACC 윈터 페스타",
+    "venue": "국립아시아문화전당 아시아문화광장",
+    "district": "동구",
+    "address": "광주 동구 문화전당로 38",
+    "date": "12.18~12.27",
+    "start": "2026-12-18",
+    "end": "2026-12-27",
+    "time": "운영 시간은 ACC 누리집 확인",
+    "price": "무료(일부 체험 확인)",
+    "verify": "대형 트리·눈 내리는 연출·회전목마, 지역 소상공인 크리스마스 마켓",
+    "tags": [
+      "축제",
+      "크리스마스",
+      "가족"
+    ],
+    "origin": "manual"
+  },
+  {
     "id": "std-d4845f8bf781",
     "category": "축제",
     "subtype": "지역 행사",
@@ -2686,6 +2810,31 @@
     ]
   },
   {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "남도여행길잡이 2026 전남 지역축제 현황",
+    "url": "https://www.namdokorea.com/content/view.do?menuCd=T007005002",
+    "id": "extra-sa-winter-flower-2026",
+    "category": "축제",
+    "subtype": "꽃",
+    "title": "신안 섬 겨울꽃축제 (애기동백)",
+    "venue": "1004섬 분재정원",
+    "district": "신안군",
+    "address": "전남 신안군 압해읍",
+    "date": "12.18~1.17",
+    "start": "2026-12-18",
+    "end": "2027-01-17",
+    "time": "09:00~17:00 (기간 중 월요일도 운영, 지난해 기준)",
+    "price": "입장료는 공식 원문에서 확인",
+    "verify": "3km 애기동백 숲길, 포토존·엽서 쓰기·동백 그림 체험",
+    "tags": [
+      "축제",
+      "꽃",
+      "가족"
+    ],
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-06",
     "id": "kopis-PF302858",
     "apiId": "PF302858",
@@ -2718,6 +2867,31 @@
     ]
   },
   {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "예술의전당 누리집 공연 목록 (2026.12.7 확인)",
+    "url": "https://gjart.gwangju.go.kr/",
+    "id": "extra-gj-gac-parkuihyuk-xmas-2026",
+    "category": "음악",
+    "subtype": "클래식",
+    "title": "피아니스트 박의혁과 함께 하는 세 번째 크리스마스 선물 음악회",
+    "venue": "전남광주통합특별시예술의전당 소극장",
+    "district": "북구",
+    "address": "광주 북구 북문대로 60",
+    "date": "12.18(금)",
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "time": "시간은 예술의전당 누리집 확인",
+    "price": "가격은 공식 원문에서 확인",
+    "verify": "연말 크리스마스 음악회",
+    "tags": [
+      "공연",
+      "클래식",
+      "크리스마스"
+    ],
+    "origin": "manual"
+  },
+  {
     "id": "std-771dcca89b30",
     "category": "전시",
     "subtype": "전시",
@@ -2747,6 +2921,30 @@
       "전남",
       "무료"
     ]
+  },
+  {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "예술의전당 누리집 공연 목록 (2026.12.7 확인)",
+    "url": "https://gjart.gwangju.go.kr/",
+    "id": "extra-gj-gac-bandliveon-2026",
+    "category": "음악",
+    "subtype": "대중음악",
+    "title": "2026 밴드라이브온 콘서트",
+    "venue": "전남광주통합특별시예술의전당 소극장",
+    "district": "북구",
+    "address": "광주 북구 북문대로 60",
+    "date": "12.19(토)",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "time": "시간은 예술의전당 누리집 확인",
+    "price": "가격은 공식 원문에서 확인",
+    "verify": "지역 밴드 라이브 공연",
+    "tags": [
+      "공연",
+      "밴드"
+    ],
+    "origin": "manual"
   },
   {
     "detailAt": "2026-12-06",
@@ -2843,6 +3041,31 @@
       "뮤지컬",
       "광주"
     ]
+  },
+  {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "광주문화재단 보도 (2026.12.3 확인)",
+    "url": "https://www.gjdaily.net/news/articleView.html?idxno=102256",
+    "id": "extra-gj-bitgoeul-winter-1219-2026",
+    "category": "음악",
+    "subtype": "합창",
+    "title": "빛고을 겨울축제 〈함께 노래하자!〉 시민 합창",
+    "venue": "빛고을시민문화관 광장",
+    "district": "남구",
+    "address": "광주 남구 중앙로107번길 15",
+    "date": "12.19(토)",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "time": "16:00",
+    "price": "무료",
+    "verify": "화순여성합창단·광주아버지합창단·광주익투스코랄 · 날씨 나쁘면 1층 로비",
+    "tags": [
+      "공연",
+      "무료",
+      "합창"
+    ],
+    "origin": "manual"
   },
   {
     "detailAt": "2026-12-06",
@@ -3233,6 +3456,31 @@
     ]
   },
   {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "순천시 축제/행사 (2026.12.7 확인)",
+    "url": "https://sc.go.kr/tour/festival/0001/",
+    "id": "extra-sc-yeonhyang-lib-xmas-classic-2026",
+    "category": "음악",
+    "subtype": "클래식",
+    "title": "도서관에서 함께 즐기는 「크리스마스 클래식 음악회」",
+    "venue": "연향도서관 극장 연(지하1층)",
+    "district": "순천시",
+    "address": "전남 순천시 연향동",
+    "date": "12.23(수)",
+    "start": "2026-12-23",
+    "end": "2026-12-23",
+    "time": "시간은 순천시 누리집 확인",
+    "price": "무료(도서관 행사)",
+    "verify": "도서관 크리스마스 음악회",
+    "tags": [
+      "공연",
+      "도서관",
+      "크리스마스"
+    ],
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-03",
     "id": "kopis-PF305379",
     "apiId": "PF305379",
@@ -3455,6 +3703,31 @@
       "대중음악",
       "전남"
     ]
+  },
+  {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "담양군 보도 (MTN 2026.10.27)",
+    "url": "https://news.mtn.co.kr/article/2026102714063890470",
+    "id": "extra-dy-santa-festival-2026",
+    "category": "축제",
+    "subtype": "크리스마스",
+    "title": "제8회 담양 산타축제",
+    "venue": "메타세쿼이아랜드 일원",
+    "district": "담양군",
+    "address": "전남 담양군 담양읍 메타세쿼이아길",
+    "date": "12.24~12.25",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "time": "공연 일정은 담양군 누리집 확인",
+    "price": "입장료는 공식 원문에서 확인",
+    "verify": "24일 김민석·김현정 공연, 불꽃·레이저쇼 · 25일 캐럴·버블·마술 · 산타하우스·크리스마스 장터",
+    "tags": [
+      "축제",
+      "크리스마스",
+      "가족"
+    ],
+    "origin": "manual"
   },
   {
     "time": "약 150분 (회차·시간은 예매처 확인)",
@@ -3968,6 +4241,30 @@
       "note": "공식 일정 발표 전",
       "checked": "2026-10-12"
     }
+  },
+  {
+    "status": "예정",
+    "verified": "2026-12-07",
+    "source": "남도일보 '전남광주 연말' (2026.12.7)",
+    "url": "https://www.namdonews.com/news/articleView.html?idxno=931431",
+    "id": "extra-ys-hyangiram-sunrise-2027",
+    "category": "축제",
+    "subtype": "해맞이",
+    "title": "향일암 일출제",
+    "venue": "향일암 일원",
+    "district": "여수시",
+    "address": "전남 여수시 돌산읍 향일암로",
+    "date": "12.31~1.1",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "time": "새해 첫 일출 시각 전후",
+    "price": "무료",
+    "verify": "새해 첫 일출 맞이 행사 · 교통 통제 확인",
+    "tags": [
+      "축제",
+      "해맞이"
+    ],
+    "origin": "manual"
   },
   {
     "detailAt": "2026-12-04",
