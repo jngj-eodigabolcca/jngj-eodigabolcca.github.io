@@ -88,7 +88,7 @@
     "url": "http://www.donggumc.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "축제",
       "지역 행사",
@@ -121,7 +121,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "std-29fb3964c2c4",
@@ -147,7 +147,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "공연",
       "지역 공연",
@@ -187,7 +187,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "축제",
       "광주"
@@ -221,7 +221,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "detailAt": "2026-12-07",
@@ -284,7 +284,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "omae-10347",
@@ -310,7 +310,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "detailAt": "2026-12-07",
@@ -369,7 +369,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "std-d86869c75682",
@@ -395,7 +395,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "공연",
       "지역 공연",
@@ -428,7 +428,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "omae-10531",
@@ -455,7 +455,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "acc-future-kimyoungeun-2026",
@@ -517,7 +517,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "mp-maritime-jadan-2026",
@@ -579,7 +579,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "acc-impressionism",
@@ -924,7 +924,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "gma-957",
@@ -953,7 +953,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "omae-10685",
@@ -979,33 +979,33 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
-    "id": "omae-10287",
-    "apiId": "10287",
+    "id": "omae-10663",
+    "apiId": "10663",
     "category": "전시",
     "subtype": "전시",
-    "title": "〈ACT 페스티벌 2026〉 미디어파사드",
+    "title": "돌보았던 이를 돌보는 춤",
     "venue": "장소는 원문에서 확인",
     "venueId": null,
     "district": "",
     "address": "",
-    "date": "10.23 — 12.31",
+    "date": "10.23 — 12.20",
     "start": "2026-10-23",
-    "end": "2026-12-31",
+    "end": "2026-12-20",
     "time": "시간은 원문에서 확인",
     "price": "요금은 원문에서 확인",
     "status": "진행중",
     "source": "오매광주 문화행사 캘린더(디어마이광주)",
-    "url": "https://dmgj.kr/event.es?mid=a10302000000&p_cate=0302&category=0302000000&act=view&seq=10287",
+    "url": "https://dmgj.kr/event.es?mid=a10302000000&p_cate=0302&category=0302000000&act=view&seq=10663",
     "tags": [
       "전시",
       "광주"
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "id": "omae-9498",
@@ -1032,7 +1032,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -1237,7 +1237,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "detailAt": "2026-12-06",
@@ -1270,6 +1270,33 @@
       "뮤지컬",
       "광주"
     ]
+  },
+  {
+    "id": "omae-10683",
+    "apiId": "10683",
+    "category": "축제",
+    "subtype": "행사·축제",
+    "title": "『경계로 지은 집』 김인정 작가 북토크",
+    "venue": "장소는 원문에서 확인",
+    "venueId": null,
+    "district": "",
+    "address": "",
+    "date": "11.28 — 12.08",
+    "start": "2026-11-28",
+    "end": "2026-12-08",
+    "time": "시간은 원문에서 확인",
+    "price": "요금은 원문에서 확인",
+    "status": "진행중",
+    "source": "오매광주 문화행사 캘린더(디어마이광주)",
+    "url": "https://dmgj.kr/event.es?mid=a10303000000&p_cate=0303&category=0303000000&act=view&seq=10683",
+    "tags": [
+      "축제",
+      "행사·축제",
+      "광주"
+    ],
+    "origin": "auto",
+    "api": "omae",
+    "verified": "2026-12-08"
   },
   {
     "id": "gj-yangnim-xmas-2026",
@@ -1379,7 +1406,33 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "omae-10287",
+    "apiId": "10287",
+    "category": "전시",
+    "subtype": "전시",
+    "title": "〈ACT 페스티벌 2026〉 미디어파사드",
+    "venue": "장소는 원문에서 확인",
+    "venueId": null,
+    "district": "",
+    "address": "",
+    "date": "12.04 — 12.31",
+    "start": "2026-12-04",
+    "end": "2026-12-31",
+    "time": "시간은 원문에서 확인",
+    "price": "요금은 원문에서 확인",
+    "status": "진행중",
+    "source": "오매광주 문화행사 캘린더(디어마이광주)",
+    "url": "https://dmgj.kr/event.es?mid=a10302000000&p_cate=0302&category=0302000000&act=view&seq=10287",
+    "tags": [
+      "전시",
+      "광주"
+    ],
+    "origin": "auto",
+    "api": "omae",
+    "verified": "2026-12-08"
   },
   {
     "id": "std-d8af064088b2",
@@ -1405,7 +1458,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "전시",
       "전남",
@@ -1436,43 +1489,11 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "전시",
       "전남",
       "무료"
-    ]
-  },
-  {
-    "detailAt": "2026-12-06",
-    "id": "kopis-PF307090",
-    "apiId": "PF307090",
-    "category": "공연",
-    "subtype": "연극",
-    "title": "나비의 꿈 [광주]",
-    "venue": "광주교육대학교 풍향문화관",
-    "venueId": null,
-    "district": "북구",
-    "address": "전남광주통합특별시 북구 필문대로 55 (풍향동)",
-    "date": "2026-12-06 ~ 2026-12-07",
-    "time": "일요일(11:00,14:00,16:00), 월요일(10:30,11:30,16:00)",
-    "price": "전석 16,000원",
-    "age": "24개월 이상",
-    "cast": "박경단, 이현숙, 나효진, 김지우",
-    "runtime": "45분",
-    "status": "공연중",
-    "start": "2026-12-06",
-    "end": "2026-12-07",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307090_261120_135700.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/67104",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-07",
-    "tags": [
-      "공연",
-      "연극",
-      "광주"
     ]
   },
   {
@@ -2241,7 +2262,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "전시",
       "전남",
@@ -2496,7 +2517,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "전시",
       "전남",
@@ -2595,7 +2616,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-07"
+    "verified": "2026-12-08"
   },
   {
     "detailAt": "2026-12-04",
@@ -2653,7 +2674,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "축제",
       "지역 행사",
@@ -2902,7 +2923,7 @@
     "url": "http://www.muan.go.kr/culture",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "축제",
       "지역 행사",
@@ -3079,7 +3100,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "전시",
       "전남",
@@ -3515,7 +3536,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "축제",
       "지역 행사",
@@ -3547,7 +3568,7 @@
     "url": "https://www.jangseong.go.kr/home/www/openinfo/openinfo_15/openinfo_15_01",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "축제",
       "지역 행사",
@@ -3828,7 +3849,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "전시",
       "전남",
@@ -4909,7 +4930,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": "kdj",
-    "verified": "2026-12-07",
+    "verified": "2026-12-08",
     "tags": [
       "축제",
       "광주"

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T21:03:58+09:00",
+  "updated_at": "2026-12-08T07:44:50+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 84,
       "ok": true,
-      "count": 92,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 10시간 전 자료 84건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": true,
-      "count": 15,
-      "message": "정상 수집 (기간별 조회 · 57쪽 읽음 · 진행 중이던 것 12건 포함)"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 14건 유지 (문화정보원 period 호출 실패 → period2/PageNo: <urlopen error _ssl.c:994: The handshake operation timed out>)"
     },
     {
       "id": "gma",
@@ -41,7 +41,7 @@
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
       "ok": true,
-      "count": 23,
+      "count": 25,
       "message": "정상 수집"
     },
     {
@@ -70,16 +70,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 84,
       "ok": true,
-      "count": 92,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 10시간 전 자료 84건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": true,
-      "count": 15,
-      "message": "정상 수집 (기간별 조회 · 57쪽 읽음 · 진행 중이던 것 12건 포함)"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 14건 유지 (문화정보원 period 호출 실패 → period2/PageNo: <urlopen error _ssl.c:994: The handshake operation timed out>)"
     },
     {
       "id": "gma",
@@ -92,7 +92,7 @@
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
       "ok": true,
-      "count": 23,
+      "count": 25,
       "message": "정상 수집"
     },
     {
@@ -104,20 +104,20 @@
     }
   ],
   "counts": {
-    "total": 156,
-    "auto": 130,
+    "total": 157,
+    "auto": 131,
     "manual": 26
   },
   "manual_count": 94,
-  "events_count": 156,
+  "events_count": 157,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
     "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3253 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "shelters": {
-    "count": 19722,
-    "message": "cold: 9635곳 · 좌표 9635 · 시간 1537 (전국 60953줄 · 61쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10087곳 · 좌표 10087 · 시간 135 (전국 66369줄 · 67쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 19724,
+    "message": "cold: 9636곳 · 좌표 9636 · 시간 1538 (전국 61285줄 · 62쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10088곳 · 좌표 10088 · 시간 135 (전국 66653줄 · 67쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
@@ -131,7 +131,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-07T21:19:56+09:00",
+      "fetched_at": "2026-12-08T08:05:02+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -167,7 +167,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 262,
-      "fetched_at": "2026-12-07T21:19:56+09:00",
+      "fetched_at": "2026-12-08T08:05:02+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -200,7 +200,7 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-07T21:19:59+09:00",
+    "checked_at": "2026-12-08T08:05:04+09:00",
     "tourapi_calls": 2,
     "osm_lookups": 0,
     "wiki_lookups": 0,
@@ -214,11 +214,11 @@
         "with_image": 255
       },
       "restaurants": {
-        "total": 162,
-        "with_coords": 121,
+        "total": 158,
+        "with_coords": 117,
         "coords_filled": 34,
-        "hours_filled": 104,
-        "with_image": 70
+        "hours_filled": 100,
+        "with_image": 68
       },
       "bakeries": {
         "total": 15,
@@ -249,7 +249,7 @@
     "ok": true,
     "count": 1,
     "api_calls": 1,
-    "scanned": 69,
-    "checked_at": "2026-12-07T21:19:58+09:00"
+    "scanned": 68,
+    "checked_at": "2026-12-08T08:05:03+09:00"
   }
 }
