@@ -1329,6 +1329,81 @@ def gma_exhibitions():
     return out
 
 
+# ───────── 오매광주 문화행사 캘린더 (디어마이광주 행사 포함) ─────────
+# 2026-12-07: 광주문화재단·ACC·구청의 무료 전시·공연이 공공 API에 없어 손으로 넣어 왔다.
+#   오매광주 캘린더는 디어마이광주에 올라온 행사를 '오늘 열리는 것' 위주로 모아 보여 주고,
+#   목록이 일반 글자(HTML)로 들어 있어 그대로 읽는다. 상세 정보(장소·요금)는 원문 링크에서 확인.
+OMAE_URL = "https://tour.gwangju.go.kr/home/tour/culture/calendar.cs?m=319"
+OMAE_CATE = {"0301": ("공연", "공연"), "0302": ("전시", "전시"), "0303": ("축제", "행사·축제"),
+             "0304": ("행사", "교육·체험"), "0305": ("행사", "기타")}
+OMAE_VENUE = [   # 제목에 들어 있는 이름으로 장소를 알아낸다
+    (r"ACC|국립아시아문화전당|아시아문화전당", "국립아시아문화전당", "동구"),
+    (r"광주시립미술관|시립미술관", "광주시립미술관", "북구"),
+    (r"전남미술관|전남도립미술관", "전남미술관", "광양시"),
+    (r"예술의전당", "전남광주통합특별시예술의전당", "북구"),
+    (r"빛고을시민문화관", "빛고을시민문화관", "남구"),
+    (r"국립광주박물관", "국립광주박물관", "북구"),
+    (r"전남대\s*박물관|전남대학교\s*박물관", "전남대학교 박물관", "북구"),
+    (r"소암미술관", "소암미술관", ""),
+    (r"양림", "양림동 일원", "남구"),
+    (r"충장로|금남로|동명동|대인시장|5[·.]18민주광장", "", "동구"),
+    (r"광주문화재단|광주공연마루|빛고을아트스페이스", "광주문화재단", "남구"),
+]
+
+
+def omae_calendar():
+    page = http_get(OMAE_URL, timeout=25).decode("utf-8", "replace")
+    out, seen = [], set()
+    date_re = re.compile(r"(20\d\d)[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})\.?\s*[~∼\-]\s*(20\d\d)[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})")
+    for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
+        href, inner = html.unescape(m.group(1)), m.group(2)
+        text = re.sub(r"\s+", " ", _text(inner)).strip()
+        dm = date_re.search(text)
+        if not dm:
+            continue
+        title = text[: dm.start()].strip(" -·:|")
+        if len(title) < 2:
+            continue
+        y1, m1, d1, y2, m2, d2 = (int(x) for x in dm.groups())
+        start, end = f"{y1:04d}-{m1:02d}-{d1:02d}", f"{y2:04d}-{m2:02d}-{d2:02d}"
+        if end < TODAY_ISO or RECRUIT_RE.search(title) or re.search(r"모집|공모|신청\s*안내", title):
+            continue
+        seq = (re.search(r"[?&]seq=(\d+)", href) or [None, None])[1]
+        key = seq or norm_title(title) + start
+        if key in seen:
+            continue
+        seen.add(key)
+        cate = (re.search(r"p_cate=(\d{4})", href) or [None, ""])[1]
+        cat, sub = OMAE_CATE.get(cate, ("행사", "문화행사"))
+        if cat == "공연" and re.search(r"콘서트|음악|국악|오케스트라|합창|재즈|클래식", title):
+            cat = "음악"
+        venue, district = "", ""
+        for pat, vname, vd in OMAE_VENUE:
+            if re.search(pat, title):
+                venue, district = vname, vd
+                break
+        district = district or district_hint(title, venue)
+        url = urllib.parse.urljoin(OMAE_URL, href)
+        out.append({
+            "id": f"omae-{seq}" if seq else "omae-" + hashlib.md5(key.encode()).hexdigest()[:10],
+            "apiId": seq or "",
+            "category": cat, "subtype": sub,
+            "title": title,
+            "venue": venue or "장소는 원문에서 확인",
+            "venueId": match_venue(venue) if venue else None,
+            "district": district, "address": "",
+            "date": f"{m1:02d}.{d1:02d} — {m2:02d}.{d2:02d}", "start": start, "end": end,
+            "time": "시간은 원문에서 확인", "price": "요금은 원문에서 확인",
+            "status": "진행중" if start <= TODAY_ISO else "예정",
+            "source": "오매광주 문화행사 캘린더(디어마이광주)", "url": url,
+            "tags": [t for t in dict.fromkeys([cat, sub, region_tag(district) if district else "광주"]) if t],
+            "origin": "auto", "api": "omae", "verified": TODAY_ISO,
+        })
+    if not out:
+        raise RuntimeError("오매광주 캘린더에서 행사를 읽지 못함 (누리집 구조가 바뀌었을 수 있음)")
+    return out
+
+
 def smart_event_key(e):
     title = norm_title(e.get("title", ""))
     title = re.sub(r"^(?:20\d{2}|제?\d+회)+", "", title)      # 앞의 연도·회차 제거
@@ -1409,7 +1484,8 @@ def merge_events(manual, api_events):
         merged.append(e)
 
     # 출처끼리 겹치는 것 정리: 직접 입력 > KOPIS·관광공사 > 문화정보원 순으로 남김
-    pri = lambda e: 0 if e.get("origin") != "auto" else (2 if e.get("api") == "culture" else 1)
+    # 오매광주는 장소·요금이 없어 같은 행사가 다른 출처에 있으면 그쪽을 남긴다
+    pri = lambda e: 0 if e.get("origin") != "auto" else {"culture": 2, "omae": 3}.get(e.get("api"), 1)
     kept = []
     for e in sorted(merged, key=pri):
         if not any(same_event(e, k) for k in kept):
@@ -2093,6 +2169,7 @@ def main():
         ("kopis", "KOPIS 공연", kopis_performances),
         ("culture", "문화정보원 전시·체험", culture_events),
         ("gma", "광주시립미술관 전시", gma_exhibitions),
+        ("omae", "오매광주 문화행사 캘린더", omae_calendar),
         ("stdevents", "공공데이터 표준(축제·공연행사)", std_csv_events),
     ]:
         if source_id == "kopis":
