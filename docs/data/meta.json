@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T12:49:14+09:00",
+  "updated_at": "2026-12-07T13:23:51+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -21,7 +21,7 @@
       "name": "KOPIS 공연",
       "count": 79,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 3시간 전 자료 79건 사용"
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 79건 사용"
     },
     {
       "id": "culture",
@@ -38,11 +38,18 @@
       "message": "정상 수집"
     },
     {
+      "id": "omae",
+      "name": "오매광주 문화행사 캘린더",
+      "ok": true,
+      "count": 23,
+      "message": "정상 수집"
+    },
+    {
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 24,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 21건 (API 10790행))"
+      "count": 21,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 18건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
     }
   ],
   "api_status": [
@@ -65,7 +72,7 @@
       "name": "KOPIS 공연",
       "count": 79,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 3시간 전 자료 79건 사용"
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 79건 사용"
     },
     {
       "id": "culture",
@@ -82,20 +89,27 @@
       "message": "정상 수집"
     },
     {
+      "id": "omae",
+      "name": "오매광주 문화행사 캘린더",
+      "ok": true,
+      "count": 23,
+      "message": "정상 수집"
+    },
+    {
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 24,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 21건 (API 10790행))"
+      "count": 21,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 18건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
     }
   ],
   "counts": {
-    "total": 145,
-    "auto": 119,
+    "total": 159,
+    "auto": 133,
     "manual": 26
   },
   "manual_count": 94,
-  "events_count": 145,
+  "events_count": 159,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
@@ -117,7 +131,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-07T13:13:58+09:00",
+      "fetched_at": "2026-12-07T13:46:33+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -153,7 +167,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 262,
-      "fetched_at": "2026-12-07T13:13:58+09:00",
+      "fetched_at": "2026-12-07T13:46:33+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -186,7 +200,7 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-07T13:14:00+09:00",
+    "checked_at": "2026-12-07T13:46:36+09:00",
     "tourapi_calls": 2,
     "osm_lookups": 0,
     "wiki_lookups": 0,
@@ -236,6 +250,6 @@
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-07T13:13:59+09:00"
+    "checked_at": "2026-12-07T13:46:35+09:00"
   }
 }
