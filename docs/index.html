@@ -7791,6 +7791,8 @@ function renderToday() {
       }
     }
   };
+  function greetRecent() { try { return JSON.parse(localStorage.getItem("eodiga_greet_recent")) || [] } catch (e) { return [] } }
+  function greetRemember(k) { try { localStorage.setItem("eodiga_greet_recent", JSON.stringify([k, ...greetRecent().filter(x => x !== k)].slice(0, 12))) } catch (e) {} }
   // 계절 인사: 그 철에만 섞여 나와요 (월 범위는 [시작월, 끝월], 해를 넘기면 11→3처럼)
   const GREET_SEASON = [
     [[11, 3], { dawn: ["이불 밖은 징하게 춥제?"], morning: ["이불 밖은 춥제? 그래도 일어났네잉", "오메, 손 시렵제? 따숩게 입으쇼"], night: ["이불 꼭 덮고 자드라고잉", "밤바람 차다, 싸매고 다니쇼"] }],
@@ -7813,6 +7815,7 @@ function renderToday() {
   const hiPool = weatherKind === "rainLater" ? ["오늘 비 소식이 있네잉, 우산 챙겨보장께"] : weatherHi.length ? weatherHi : [...hiBase, ...seasonHi];
   const goPool = weatherKind === "rainLater" ? ["비 올 때는 실내 위주로 골라보장께"] : weatherGo.length ? weatherGo : goBase;
   const gKey = [REGION, part, TODAY_SEED, weatherKind, WEATHER ? (WEATHER.cur ?? WEATHER.code ?? "") : "no-weather"].join("|"), GP = window.__GREET_PICK || (window.__GREET_PICK = {});
+  const gFresh = !GP[gKey];
   if (!GP[gKey]) { const hi = hiPool.length ? hiPool : (GREET_HI[part] || [RNAME()]), go = goPool.length ? goPool : ((GREET_GO[REGION] || GREET_GO.gj).morning || [RNAME()]); GP[gKey] = [hi[Math.floor(Math.random() * hi.length)], go[Math.floor(Math.random() * go.length)]] }
   // 새 문구(headline.js)와 섞기: 처음 고를 때만, 60% 확률로 새 문구 사용
   if (!GP[gKey].mix && typeof window.pickHeadline === "function") { try {
@@ -7851,6 +7854,7 @@ function renderToday() {
     const fest = (EVENTS || []).filter(e => e.category === "축제" && (!e.start || e.start <= t0) && (!e.end || e.end >= t0) && happensOn(e, t0) !== false);
     const short = x => String(x).replace(/\[[^\]]*\]|\([^)]*\)|20\d\d년?|제\s*\d+\s*회/g, "").replace(/\s+/g, " ").trim();
     fest.map(e => short(e.title)).filter(x => x.length >= 3 && x.length <= 9).slice(0, 3).forEach(n => sp.push([n, "지금 열렸당께, 가볼랑가?"]));
+    sp.forEach(a => a.day = 1);   // 여기까지가 '그날만의' 문구 (공휴일·기념일·축제…), 아래는 날씨 문구
     // 오늘 기온 — 나가고 싶게
     if (WEATHER && WEATHER.max != null && weatherKind !== "rain" && weatherKind !== "rainLater") {
       const mx = Math.round(Number(WEATHER.max)), nw = Math.round(Number(WEATHER.now));
@@ -7881,9 +7885,21 @@ function renderToday() {
     } catch (e) {} }
     // 첫 화면 큰 글씨가 4줄로 늘어지지 않게 짧은 것만
     for (let i = sp.length - 1; i >= 0; i--) if (sp[i][0].length > 13 || sp[i][1].length > 16) sp.splice(i, 1);
-    if (sp.length && Math.random() < 0.75) { const pk = sp[Math.floor(Math.random() * sp.length)]; GP[gKey] = Object.assign([pk[0], pk[1]], { mix: 1, sp: 1 }) }
+    // 2026-12-08: 같은 문구가 너무 자주 나오던 것 — 예전엔 75% 확률로 이 묶음에서 골랐는데, 날씨를 못 받은 날엔
+    //   '지금 열린 축제' 한 줄만 남아 30번 중 21번이 같은 문구였다. 그날 문구 35% · 날씨 문구 25%로 낮추고,
+    //   최근에 보여 준 12개는 되도록 다시 안 고른다.
+    const recG = greetRecent(), kG = a => a[0] + "|" + a[1];
+    const dayP = sp.filter(a => a.day && !recG.includes(kG(a))), wxP = sp.filter(a => !a.day && !recG.includes(kG(a)));
+    const rG = Math.random(), poolG = dayP.length && rG < 0.35 ? dayP : wxP.length && rG < 0.6 ? wxP : null;
+    if (poolG) { const pk = poolG[Math.floor(Math.random() * poolG.length)]; GP[gKey] = Object.assign([pk[0], pk[1]], { mix: 1, sp: 1 }) }
   } catch (e) {} }
   let greet = GP[gKey];
+  if (gFresh) { try {
+    const recG = greetRecent(), kG = a => a[0] + "|" + a[1];
+    for (let i = 0; i < 8 && recG.includes(kG(greet)) && hiPool.length && goPool.length; i++)
+      greet = GP[gKey] = Object.assign([hiPool[Math.floor(Math.random() * hiPool.length)], goPool[Math.floor(Math.random() * goPool.length)]], { mix: 1, sp: 1 });
+    greetRemember(kG(greet));
+  } catch (e) {} }
   // 마지막 안전장치: 비가 오거나 올 건데 '볕·맑음·비 소식 없음' 같은 문구면 비 문구로 바꿈
   const SUNNY_RX = /볕|햇볕|햇살|쨍|맑|구름 한 점|비 소식 없|파랗|별 보기|걷기 딱|걷기 좋|하늘|단풍|나들이 날씨|산책|숲길|등산|산에|소풍|돗자리|드라이브|야경|노을|해돋이|자전거|캠핑|꽃구경|바닷가|해변/;
   if ((weatherKind === "rain" || weatherKind === "rainLater") && SUNNY_RX.test(greet.join(" ")))
@@ -12637,7 +12653,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0.22 (2026.12.08)"; // 1.0.22: 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.0.22 (2026.12.08)"; // 1.0.22: 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
