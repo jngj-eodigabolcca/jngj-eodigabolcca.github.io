@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-08T15:13:24+09:00",
+  "updated_at": "2026-12-08T19:49:05+09:00",
   "auto_update": true,
   "sources": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 2,
+      "count": 4,
       "message": "정상 수집"
     },
     {
@@ -19,9 +19,9 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 83,
       "ok": true,
-      "count": 91,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 83건 사용"
     },
     {
       "id": "culture",
@@ -48,8 +48,8 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 24,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 21건 (API 10790행))"
+      "count": 21,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 18건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
     }
   ],
   "api_status": [
@@ -57,7 +57,7 @@
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 2,
+      "count": 4,
       "message": "정상 수집"
     },
     {
@@ -70,9 +70,9 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 83,
       "ok": true,
-      "count": 91,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 83건 사용"
     },
     {
       "id": "culture",
@@ -99,8 +99,8 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 24,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 21건 (API 10790행))"
+      "count": 21,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 18건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
     }
   ],
   "counts": {
@@ -113,7 +113,7 @@
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
-    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3253 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
+    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3252 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "shelters": {
     "count": 19724,
@@ -131,7 +131,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-08T15:30:10+09:00",
+      "fetched_at": "2026-12-08T20:09:27+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -167,7 +167,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 262,
-      "fetched_at": "2026-12-08T15:30:10+09:00",
+      "fetched_at": "2026-12-08T20:09:27+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -200,7 +200,7 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-08T15:30:12+09:00",
+    "checked_at": "2026-12-08T20:09:29+09:00",
     "tourapi_calls": 2,
     "osm_lookups": 0,
     "wiki_lookups": 0,
@@ -250,6 +250,6 @@
     "count": 1,
     "api_calls": 1,
     "scanned": 68,
-    "checked_at": "2026-12-08T15:30:11+09:00"
+    "checked_at": "2026-12-08T20:09:28+09:00"
   }
 }
