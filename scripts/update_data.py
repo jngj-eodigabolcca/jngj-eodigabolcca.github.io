@@ -646,7 +646,15 @@ def xml_records(root):
 
 
 def _culture_once(op, params):
-    raw = http_get(f"{CULTURE_BASE}/{op}?" + urllib.parse.urlencode(params))
+    # 2026-12-08: 문화정보원 서버가 가끔 접속(SSL 악수) 단계에서 멈춰 한 번에 수집 전체가 실패했다 → 잠깐 쉬고 2번 더
+    for i in range(3):
+        try:
+            raw = http_get(f"{CULTURE_BASE}/{op}?" + urllib.parse.urlencode(params))
+            break
+        except Exception as e:
+            if i == 2 or not re.search(r"timed out|timeout|handshake|reset|refused|temporar|EOF|10054|URLError|urlopen", str(e), re.I):
+                raise
+            time.sleep(3 * (i + 1))
     text = raw.decode("utf-8", "replace").strip()
     if text.startswith("{") or text.startswith("["):
         j = json.loads(text)
@@ -723,8 +731,12 @@ def culture_events():
     # 2026-12-07: 조회 기간을 '오늘~45일 뒤'로만 주면, 문화정보원은 그 기간에 '시작하는' 것만 돌려주는 것으로 보여
     #   이미 열려 있는 긴 전시(예: 전남도립미술관 「GOOD MORNING MR. PAIK & JUNG」 4월~내년 2월)가 통째로 빠졌다.
     #   → 1년 전부터 조회하고, 이미 끝난 것은 아래에서 우리가 직접 거른다.
-    frm, to = (NOW - timedelta(days=CULTURE_LOOKBACK_DAYS)).strftime("%Y%m%d"), (NOW + timedelta(days=45)).strftime("%Y%m%d")
+    # 2026-12-08: 그런데 1년 치를 한 번에 받으니 읽는 쪽 수가 4쪽 → 14쪽(전국 조회로 바뀌면 57쪽)으로 늘어
+    #   서버가 중간에 끊는 일이 잦아졌다(12/7 네 번 중 세 번 실패). → 평소 조회(오늘~45일)는 예전 그대로 먼저 하고,
+    #   '이미 열려 있는 긴 전시'는 전시(A)만, 지역별 조회일 때만 따로 한 번 더 읽는다. 그 단계는 실패해도 전체를 실패로 보지 않음.
+    Q = {"frm": NOW.strftime("%Y%m%d"), "to": (NOW + timedelta(days=45)).strftime("%Y%m%d")}
     to_iso = (NOW + timedelta(days=45)).strftime("%Y-%m-%d")
+    long_note = ""
     out, seen = [], set()
     dropped = {"ended": 0, "region": 0}
     t0 = time.time()
@@ -739,21 +751,23 @@ def culture_events():
             try:
                 recs = []
                 for sd in CULTURE_SIDO:
-                    recs += culture_xml("area", **{"sido": sd, "from": frm, "to": to, "cPage": str(page), "rows": "100", "serviceTp": tp})
+                    recs += culture_xml("area", **{"sido": sd, "from": Q["frm"], "to": Q["to"], "cPage": str(page), "rows": "100", "serviceTp": tp})
                 return recs
             except Exception as e:
+                if re.search(r"timed out|timeout|handshake|reset|refused|urlopen", str(e), re.I):
+                    raise          # 잠깐 접속이 안 된 것 → 전국 조회(쪽 수가 훨씬 많음)로 바꾸지 않음
                 use_area[0] = False
                 log(f"  문화정보원 지역별 조회 안 됨 → 기간별 조회 사용 ({scrub(str(e))[:120]})")
-        return culture_xml("period", **{"from": frm, "to": to, "cPage": str(page), "rows": "100", "serviceTp": tp})
+        return culture_xml("period", **{"from": Q["frm"], "to": Q["to"], "cPage": str(page), "rows": "100", "serviceTp": tp})
 
     def raw_listing(tp, page):
         """쪽 넘기기 방식을 바꿔 볼 때 쓰는 조회 (실패해도 지역별→기간별로 바꾸지 않음)"""
         if use_area[0]:
             recs = []
             for sd in CULTURE_SIDO:
-                recs += culture_xml("area", **{"sido": sd, "from": frm, "to": to, "cPage": str(page), "rows": "100", "serviceTp": tp})
+                recs += culture_xml("area", **{"sido": sd, "from": Q["frm"], "to": Q["to"], "cPage": str(page), "rows": "100", "serviceTp": tp})
             return recs
-        return culture_xml("period", **{"from": frm, "to": to, "cPage": str(page), "rows": "100", "serviceTp": tp})
+        return culture_xml("period", **{"from": Q["frm"], "to": Q["to"], "cPage": str(page), "rows": "100", "serviceTp": tp})
 
     def keyset(recs):
         return {(r.get("seq") or r.get("id") or "") + "|" + str(r.get("title") or "") for r in recs}
@@ -763,9 +777,16 @@ def culture_events():
     paging_tried = {"area": set(), "period": set()}
     global CULTURE_PAGING_NOTE
     pages_read = 0
-    for tp, tp_name in CULTURE_TYPES.items():
+    passes = [("main", tp) for tp in CULTURE_TYPES] + [("long", "A")]
+    for pass_kind, tp in passes:
+      if pass_kind == "long":
+        if not use_area[0] or time.time() > t0 + CULTURE_BUDGET * 0.5:
+            long_note = " · 긴 전시 조회는 건너뜀"; continue
+        Q["frm"], Q["to"] = (NOW - timedelta(days=CULTURE_LOOKBACK_DAYS)).strftime("%Y%m%d"), NOW.strftime("%Y%m%d")
+        raw_seen.clear()
+      try:
         first_keys = set()
-        for page in range(1, 41):
+        for page in range(1, 41 if pass_kind == "main" else 16):
             pages_read += 1
             if time.time() > deadline:
                 log("  문화정보원: 시간 예산 도달 → 여기까지만"); break
@@ -872,11 +893,26 @@ def culture_events():
                 })
             if not recs or new_on_page == 0:
                 break            # 더 받을 게 없음 (한 쪽에 몇 개씩 주든 상관없이)
-        log(f"  문화정보원 {tp_name}: 지금까지 광주·전남 {len(out)}건")
+        log(f"  문화정보원 {CULTURE_TYPES.get(tp, tp)}{'(긴 전시)' if pass_kind == 'long' else ''}: 지금까지 광주·전남 {len(out)}건")
+      except Exception as e:
+        if pass_kind == "main":
+            raise
+        # 지난번에 받아 둔 '이미 열려 있는 긴 전시'는 아직 안 끝났으면 그대로 둔다 (실패했다고 앱에서 사라지지 않게)
+        kept_long = 0
+        try:
+            prev = json.loads(OUT_EVENTS.read_text(encoding="utf-8"))
+            prev = prev if isinstance(prev, list) else prev.get("events", [])
+            for e2 in prev:
+                if e2.get("api") == "culture" and (e2.get("start") or "") < TODAY_ISO <= (e2.get("end") or "") and e2.get("apiId") not in seen:
+                    seen.add(e2.get("apiId")); out.append(e2); kept_long += 1
+        except Exception:
+            pass
+        long_note = f" · 긴 전시 조회 실패(지난 자료 {kept_long}건 유지)"
+        log(f"  문화정보원 긴 전시 조회 실패 → 평소 조회 + 지난 긴 전시 {kept_long}건 ({scrub(str(e))[:100]})")
     long_running = sum(1 for e in out if (e.get("start") or "") < TODAY_ISO)
     log(f"  문화정보원: 끝난 것 {dropped['ended']}건 · 다른 지역 {dropped['region']}건 거름 · 이미 열려 있는 것 {long_running}건 포함")
     CULTURE_MODE = (f"{'지역별' if use_area[0] else '기간별'} 조회 · {pages_read}쪽 읽음 · 진행 중이던 것 {long_running}건 포함"
-                    + (f" · {CULTURE_PAGING_NOTE}" if CULTURE_PAGING_NOTE else ""))
+                    + long_note + (f" · {CULTURE_PAGING_NOTE}" if CULTURE_PAGING_NOTE else ""))
     return out
 
 
