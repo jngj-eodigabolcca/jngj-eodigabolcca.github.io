@@ -844,6 +844,8 @@ def culture_events():
                 cached = fresh_cache(eid)
                 if cached:
                     cached.update({"start": start, "end": end, "date": f"{start or ''} ~ {end or ''}".strip(" ~")})
+                    if not cached.get("district") and "광주" in (r.get("area") or ""):
+                        cached["regionHint"] = "gj"
                     out.append(cached)
                     continue
 
@@ -860,7 +862,10 @@ def culture_events():
                 district = (district_from_addr(addr) or district_from_addr(" ".join([r.get("area", ""), r.get("sigungu", "")]))
                             or district_hint(title, r.get("place", "")) or url_district(link))
                 price = clean_api_text(d.get("price"))
+                # 2026-12-08: 구가 안 나온 자료라도 '광주' 지역 조회에서 온 것이면 광주권 단서를 남김 (없으면 앱에서 어느 권역에도 안 보였음)
+                hint = "gj" if not district and "광주" in (r.get("area") or "") else ""
                 out.append({
+                    **({"regionHint": hint} if hint else {}),
                     "detailAt": TODAY_ISO,
                     "id": eid,
                     "apiId": seq,
@@ -887,7 +892,7 @@ def culture_events():
                     "origin": "auto",
                     "api": "culture",
                     "verified": TODAY_ISO,
-                    "tags": [t for t in dict.fromkeys([cat, sub, region_tag(district),
+                    "tags": [t for t in dict.fromkeys([cat, sub, (region_tag(district) if district else ("광주" if hint else "")),
                                          "무료" if re.search(r"무료", price or "") else "",
                                          "체험" if tp == "C" else ""]) if t],
                 })
@@ -1428,7 +1433,7 @@ def omae_calendar():
             "title": title,
             "venue": venue or "장소는 원문에서 확인",
             "venueId": match_venue(venue) if venue else None,
-            "district": district, "address": "",
+            "district": district, "address": "", **({} if district else {"regionHint": "gj"}),
             "date": f"{m1:02d}.{d1:02d} — {m2:02d}.{d2:02d}", "start": start, "end": end,
             "time": "시간은 원문에서 확인", "price": "요금은 원문에서 확인",
             "status": "진행중" if start <= TODAY_ISO else "예정",
