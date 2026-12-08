@@ -41,6 +41,7 @@
       홈 순서(메뉴→오늘 뭐하지→오늘 열리는 것→놓치면 끝나요→지금만) · 동네 고르기 한 줄 · 크리밍 말귀 넓히기(creamNormalize·creamAsk).
       오른쪽 '더 보기'·하단 '빠른메뉴' 손잡이는 화면에서만 뺐고 버튼·동작은 남아 있음(전체 메뉴가 그대로 눌러 씀). 메뉴 목록은 이 블록의 M·GLANCE·GROUPS 한곳에서 고침
       '오늘 뭐하지?' 안 추천 입구 4개(지금 바로·조건 골라·크리밍한테·하루 코스)를 탭으로 합침(decideTab) · 동네 고르기 한 줄은 '지금 바로' 아래로 · 지금만 되는 것은 3개 + 'N개 더 보기'
+   · 2026-12-08 1.0.23 수신 형식·날짜 검사(잘못된 날짜 일정 제외), 수집량 급감·출처 간 정보 차이·자료 미수신을 #admin·#check에서 확인 · 겹친 일정은 직접 확인한 쪽을 남기되 빈 링크·요금·시간·사진은 자동 자료로 채움 · 시민 화면 경고는 예전처럼 최신 자료 미수신·수집 지연일 때만
   · 2026-12-07 1.0.21 12월 둘째 주 광주권 행사 9건 직접 추가(어르신 노래자랑·판.판.판·가야금팝·표해록·ACC 레지던시·국제판화교류전·강석희전·돌보는 춤·국악만찬) — 자동 수집이 같은 행사를 가져오면 직접 넣은 건 빠짐
   · 2026-12-03 1.0.20 휴대폰: 상세 창(행사·장소)이 아래 탭 바 위에서 끝나게 — 맨 아래 '보고 나서 한 끼?' 등이 가려져 스크롤해도 안 보이던 것 · 상세 창이 열린 채 탭을 누르면 창 닫고 이동
   · 2026-12-02 1.0.19 속도: 열지 않은 탭 화면(나들이·아이랑·미술관·박물관·맛집·시장·멍카페·동네 등)은 처음 열 때 그림 — 첫 화면에 숨은 칸 약 1만 4천 개를 미리 만들던 것(화면 요소 16,900→2,900개)
@@ -6204,7 +6205,83 @@ const DATA_URL = "https://jngj-eodigabolcca.github.io";
    비워 두면 GitHub 저장소의 이슈(Issues) 작성 화면으로 연결돼요. */
 const REPORT_URL = "";
 const SITE_URL = (location.protocol.startsWith("http") && !location.hostname.match(/^(localhost|127\.)/) ? location.origin + location.pathname : DATA_URL.replace(/\/+$/, "") + "/");
-const DATA_HEALTH = { remoteOk: new Set(), remoteFailed: new Set(), checkedAt: null };
+const DATA_HEALTH = { remoteOk: new Set(), remoteFailed: new Set(), checkedAt: null, issues: [], counts: {} };
+/* 2026-12-08: 수신 자료 품질 검사. 브라우저 안에서만 점검하며 별도 서버·개인정보 수집 없음. */
+const QUALITY_ARRAYS = new Set(["events","venues","cafes","cinemas","restaurants","bakeries","stays","annual","programs","libraries"]);
+const QUALITY_LABELS = {events:"행사",venues:"장소",cafes:"카페",cinemas:"영화관",restaurants:"음식점",bakeries:"빵집",stays:"숙소",annual:"연간 일정",programs:"강좌",libraries:"도서관",meta:"수집 기록"};
+function qualityIssue(lv, what, name, why) {
+  if (DATA_HEALTH.issues.length < 2000) DATA_HEALTH.issues.push({lv,what,name:String(name||""),why:String(why||"")});
+}
+function qualityISO(s) {
+  if(typeof s!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d=new Date(s+"T00:00:00Z"); return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10)===s;
+}
+function qualityEvents(list) {
+  return list.filter(e=>{
+    if(!e || typeof e!=="object" || typeof e.title!=="string" || !e.title.trim()) {qualityIssue(2,"일정 제외","제목 없음","제목 또는 레코드 형식 오류");return false;}
+    if((e.start && !qualityISO(e.start)) || (e.end && !qualityISO(e.end)) || (e.start && e.end && e.end<e.start)) {qualityIssue(2,"일정 제외",e.title,"잘못된 시작일·종료일: 원본 확인 필요");return false;}
+    return true;
+  });
+}
+function qualityCount(n, count) {
+  DATA_HEALTH.counts[n]=count;
+  // 기기별 지난 수신량만 저장한다. 급감은 계절·종료 행사 때문일 수도 있으므로 경고만 한다.
+  const key="glm_quality_counts_v1";
+  try {
+    const saved=JSON.parse(localStorage.getItem(key)||"{}");
+    if(!saved || typeof saved!=="object" || Array.isArray(saved))return;
+    const prev=saved[n];
+    if(prev && Number.isFinite(prev.count) && prev.count>=10 && Date.now()-prev.at<7*864e5 && count<prev.count*0.5) {
+      qualityIssue(1,"수집량 급감",QUALITY_LABELS[n]||n,`${prev.count}건 → ${count}건 · 수집 오류 또는 정상적인 일정 감소인지 확인`);
+      return; // 의심 수량으로 기준을 덮지 않음
+    }
+    saved[n]={count,at:Date.now()};localStorage.setItem(key,JSON.stringify(saved));
+  }catch{}
+}
+function qualityRemote(n,j) {
+  if(QUALITY_ARRAYS.has(n) && !Array.isArray(j)) {qualityIssue(2,"수신 형식",QUALITY_LABELS[n]||n,"목록 형식이 아님: 대체 자료 사용");return null;}
+  if(n==="meta" && (!j || typeof j!=="object" || Array.isArray(j) || typeof j.updated_at!=="string" || (j.sources!=null && !Array.isArray(j.sources)))) {qualityIssue(2,"수신 형식","수집 기록","갱신 기록 형식 오류");return null;}
+  if(Array.isArray(j) && QUALITY_ARRAYS.has(n)) {
+    qualityCount(n,j.length);
+    if(n==="events") return qualityEvents(j);
+    return j.filter(x=>x && typeof x==="object" && !Array.isArray(x));
+  }
+  return j;
+}
+function qualityConflicts(list) {
+  const groups=new Map(), keyText=v=>String(v||"").toLowerCase().replace(/국립아시아문화전당|아시아문화전당|acc/g,"acc").replace(/[^0-9a-z가-힣]/g,"");
+  for(const e of list){
+    const title=keyText(e.title), place=keyText(e.venue||e.place);
+    if(title.length<3||!place)continue;
+    const key=title+"|"+place+"|"+(e.start||"");
+    const g=groups.get(key)||[];g.push(e);groups.set(key,g);
+  }
+  for(const g of groups.values()){
+    if(g.length<2)continue;
+    const fields=[["end","종료일"],["time","시간·회차"],["price","요금"],["status","행사 상태"]];
+    for(const [field,label] of fields){
+      const values=[...new Set(g.map(e=>String(e[field]||"").trim()).filter(Boolean))];
+      if(values.length>1)qualityIssue(1,"출처 비교 · "+label,g[0].title,values.slice(0,4).join(" / ")+" · 별도 회차 또는 정보 불일치 가능, 원문 대조 필요");
+    }
+  }
+}
+/* 확인 날짜가 있는 공식 원문/공공자료를 우선하되, 직접 입력 여부만으로 신뢰를 판단하지 않음. */
+function qualitySourceRank(e) {
+  const source=String(e.source||""), url=String(e.url||"");
+  if(/KOPIS|한국문화정보원|한국관광공사|공공데이터|TourAPI/i.test(source+" "+url))return 2;
+  if(/누리집|공식 홈페이지|공식 공지/.test(source) && /^https?:\/\//i.test(url) && !/보도|뉴스|블로그/.test(source))return 3;
+  if(/^https?:\/\//i.test(url))return 1;
+  return 0;
+}
+function qualityPrefer(a,b) {
+  const av=qualityISO(a.verified)&&a.verified<=todayISO()?a.verified:"", bv=qualityISO(b.verified)&&b.verified<=todayISO()?b.verified:"";
+  const ar=qualitySourceRank(a),br=qualitySourceRank(b);
+  // 출처 등급, 실제 확인일, 명시적 중단 상태 순으로 비교한다.
+  if(ar!==br)return br-ar;
+  if(av!==bv)return bv.localeCompare(av);
+  const stopped=e=>/취소|중단|연기|무산|매진/.test(String(e.status||"")+" "+String(e.ticket?.status||""));
+  return Number(stopped(b))-Number(stopped(a));
+}
 /* 운영 안정성: 응답이 없는 외부 요청을 제한하고 기존 오류 처리·대체 자료 로직으로 복귀 */
 async function guardedFetch(url, options = {}, timeoutMs = 10000) {
   const controller = new AbortController();
@@ -6236,10 +6313,10 @@ function cleanData(v, key) {
 async function getJSON(n, fallback = []) {
   const local = location.protocol === "file:" || window.__PC__;
   const base = local ? (DATA_URL ? DATA_URL.replace(/\/+$/, "") + "/" : "") : "";
-  if (!local || base) { try { const r = await guardedFetch(`${base}data/${n}.json`, { cache: "no-cache" }, 10000); if (r.ok) { const j = await r.json();
+  if (!local || base) { try { const r = await guardedFetch(`${base}data/${n}.json`, { cache: "no-cache" }, 10000); if (r.ok) { const j = qualityRemote(n, cleanData(await r.json()));
     // 서버 자료가 빈 목록([])으로 올라가 있으면 나들이·맛집이 통째로 사라지니, 그때는 내장 자료를 쓴다
-    if (!(Array.isArray(j) && !j.length && EMBEDDED_KEYS.includes(n))) { DATA_HEALTH.remoteOk.add(n); return cleanData(j) } } } catch { } }
-  if (n === "meta" || EMBEDDED_KEYS.includes(n)) DATA_HEALTH.remoteFailed.add(n);
+    if (j !== null && !(Array.isArray(j) && !j.length && EMBEDDED_KEYS.includes(n))) { DATA_HEALTH.remoteOk.add(n); return j } } } catch { } }
+  DATA_HEALTH.remoteFailed.add(n);
   // 파일을 더블클릭해서 연 경우(컴퓨터용) 또는 인터넷이 끊긴 경우: 내장 데이터 사용
   // 내장 데이터(embedded-data.js, 약 440KB)는 이때만 불러와서 평소 첫 화면을 가볍게 유지
   if (EMBEDDED_KEYS.includes(n)) await loadEmbedded();
@@ -6282,13 +6359,14 @@ function regionOfItem(x) {
 
   // ── 권역 오분류 방지: 지역명이 명확하면 district 값보다 실제 장소 텍스트를 우선 ──
   // 무안 일로 관련 자료는 반드시 무안목포권으로 보낸다.
-  if (/무안군|일로읍|일로전통시장|일로정기시장|회산백련지|무안연꽃축제|몽탄면/.test(placeText)) return "mp";
+  // 명시 주소 우선: 아래 주소 검사 후 무안 관련 장소 단서를 적용.
 
   // 행사 제목보다 실제 장소명·주소를 우선한다. '목포'만 쓰인 시설명도 포함한다.
   // 광주 등 타 권역을 명시한 실제 주소가 있으면 시설명 단서보다 주소가 우선한다.
   // 행사 자체 주소가 먼저. 연결된 장소 주소는 행사 주소가 없을 때만 (잘못 연결된 장소가 권역을 바꾸지 않게)
   const addressDistrict = districtFromAddr(x.address || "") || districtFromAddr((linked && linked.address) || "");
   if (addressDistrict) return (Object.entries(REGIONS).find(([,r]) => r.districts.includes(addressDistrict)) || [""])[0];
+  if (/무안군|일로읍|일로전통시장|일로정기시장|회산백련지|무안연꽃축제|몽탄면/.test(placeText)) return "mp";
   // 명시적인 공연장 이름도 행정구역 정보보다 우선한다. 서버의 district 값이
   // 잘못돼도 실제 장소가 '목포문화예술회관'인 공연을 순천여수권으로 보내지 않는다.
   // 단, 행사 제목/검색 별칭은 권역 판정에 사용하지 않는다.
@@ -6507,6 +6585,7 @@ async function load() {
   let [E0, C0, M0, V0, F0, B0, S0, META0] = await Promise.all([
     getJSON("events"), getJSON("cafes"), getJSON("cinemas"), getJSON("venues"), getJSON("restaurants"), getJSON("bakeries"), getJSON("stays"), getJSON("meta", null), getJSON("annual")
   ]).then(r => { ANNUAL = r[8] || []; return r.slice(0, 8) });
+  E0 = qualityEvents(Array.isArray(E0)?E0:[]);
   // 배포된 JSON이 구버전이어도 이 HTML에 포함된 최신 핵심 행사 정보를 우선합니다.
   // 특히 "섬 방문의 해"와 "여수세계섬박람회"를 서로 다른 행사로 유지합니다.
   const pinnedIds = new Set(["island-visit-year-2026", "ys-island-expo-2026", "lib-sansu-puppy-2026-10", "lib-mokpo-sangsaeng-2026-10", "lib-mokpo-ink-2026-10", "ys-bookjeok-2026", "gj-dolmen-flower-2026", "mp-jindo-bobae-2026", "mp-port-2026", "mp-gangjin-reed-2026", "mp-gukhyang-2026", "ys-kgarden-2026", "ys-jinnam-media-2026", "ys-sieaf-2026", "ys-nokdong-drone-2026", "mp-haenam-minam-2026"]);
@@ -6584,7 +6663,7 @@ async function load() {
   ].map(([id, title, category, subtype, start, end, date, time, venue, district, price, contact, verify, tags, o = {}]) => ({
     id, title, category, subtype, start, end, date, time, venue, district, address: "", price, discount: /무료/.test(price) && !/\d원/.test(price) ? "무료" : /수요일 무료/.test(price) ? "매주 수요일 무료" : "",
     group: "", child: /아이|어린이|가족/.test(tags.join(" ")) ? "가족 관람" : "", pet: "", stroller: "", nursing: "", parking: "", accessibility: "", reservation: "",
-    contact, status: start <= todayISO() ? "진행중" : "예정", verified: "2026-12-01", verify: verify + " · 방문 전 공식 안내 확인", source: "행사 안내 목록", url: "",
+    contact, status: start <= todayISO() ? "진행중" : "예정", verified: /^(gj-winter-elder|namgu-webtoon|seogu-gayageum|naju-pyohaerok|acc-residency|gj-print-exchange|acc-kang-sukhi|acc-care-dance|seogu-gugak-feast)/.test(id)?"2026-12-07":"2026-12-01", verify: verify + " · 방문 전 공식 안내 확인", source: "행사 안내 목록", url: "",
     tags, origin: "manual", image: "", ticket: { status: /무료/.test(price) && !/\d원/.test(price) ? "무료" : "확인필요", note: price, checked: "2026-12-01" }, ...o }));
   { const seen2 = new Set(E0.map(e => looseT(e.title))); E0 = [...E0, ...DEC1_2026.filter(e => !E0.some(x => x.id === e.id || (e.skipIf && e.skipIf.test(x.title || ""))) && !seen2.has(looseT(e.title))).map(({ skipIf, ...e }) => e)]; }   // 자동 수집이 같은 전시를 가져오면 직접 넣은 건 뺌
   // 숙소: 메뉴엔 없음. 'KTX 1박 2일'·'숙소' 같은 요청에서만 코스에 들어감
@@ -6599,7 +6678,9 @@ async function load() {
   try { const F0 = await getJSON("flags", null); if (F0 && typeof F0 === "object" && !Array.isArray(F0)) FLAGS = F0 } catch { }
   // 공식 공휴일 목록(자동 수집)이 있으면 기본값에 더한다
   try { const H0 = await getJSON("holidays", null); if (H0 && typeof H0 === "object" && !Array.isArray(H0)) Object.assign(HOLIDAYS, H0) } catch { }
-  E0 = dedupeEvents((E0 || []).filter(e => e.id !== "soop-home-opener-2026").map(fixEntities));
+  E0 = qualityEvents((E0 || []).filter(e => e && e.id !== "soop-home-opener-2026")).map(fixEntities);
+  qualityConflicts(E0); // 중복을 제거하기 전에 원본 차이 기록
+  E0 = dedupeEvents(E0);
   // 장소 사진 바로잡기: 서버 자료(venues.json)가 옛 사진이어도 아래 값을 우선 (엉뚱한 '인근 대표 이미지' 금지)
   const VENUE_FIX = { "ys-jeonnam-art": { name: "전남미술관", aliases: ["전남도립미술관", "도립미술관", "전남미술관", "광양 미술관"] }, "citizen-forest": { address: "광주 북구 추암로 190", image: "https://tong.visitkorea.or.kr/cms/resource/03/3514703_image2_1.jpg", imageCredit: "한국관광공사" }, "jeungsimsa": { address: "광주 동구 증심사길 177", image: './jeungsimsa.webp', imageCredit: "한국관광공사(대체 사진)" }, "trail-jungmeori": { image: "https://tong.visitkorea.or.kr/cms/resource/82/2716382_image2_1.jpg", imageCredit: "한국관광공사" } };
   V0 = (V0 || []).map(v => VENUE_FIX[v.id] ? { ...v, ...VENUE_FIX[v.id] } : v)
@@ -6613,7 +6694,7 @@ async function load() {
   // 끝난 일정은 데이터 갱신이 늦어도 화면에서 자동으로 뺀다.
   const t = todayISO();
   ALL.EVENTS = ALL.EVENTS.filter(e => !e.end || e.end >= t).map(e => ({ ...tidyEvent(e),
-    status: /취소|중단|매진|마감|휴관|연기/.test(String(e.status||"")) ? e.status : (e.start ? (e.start <= t ? "진행중" : "예정") : e.status)
+    status: /취소|중단|매진|마감|휴관|연기|무산|판매종료|예매종료/.test(String(e.status||"")) ? e.status : (e.start ? (e.start <= t ? "진행중" : "예정") : e.status)
   }));
   applyRegion(); renderAll(); checkPopNotifications(); loadWeather();
 }
@@ -6758,6 +6839,8 @@ function renderMeta() {
   const ageHours = Number.isFinite(stamp.getTime()) ? (Date.now() - stamp.getTime()) / 36e5 : null;
   const remoteMetaOk = DATA_HEALTH.remoteOk.has("meta");
   const stale = ageHours == null || ageHours > 36 || ageHours < -2;
+  // 2026-12-08 (1.0.23 합본): 수집처 하나 실패·수량 변화·형식 오류는 지난 자료로 계속 보이므로 시민 화면엔 알리지 않고 #admin·#check에만 둔다.
+  //   시민 화면 경고는 예전처럼 '최신 자료를 못 받음'·'수집이 오래 멈춤'일 때만.
   const degraded = !remoteMetaOk || stale;
   const message = !remoteMetaOk ? "앱에 담긴 자료로 보여드려요" : stale ? "자료 갱신 지연 가능 · 마지막 수집 시각 확인 필요" : `공식정보 확인 · ${heroWhen}`;
   if (hu) { hu.textContent = message; hu.classList.toggle("dataWarning", degraded); hu.classList.toggle("dataSoft", !remoteMetaOk); hu.title = degraded ? "기존 자료는 계속 볼 수 있습니다. 방문·예매 전 공식 기관에서 최종 확인해 주세요." : "마지막 서버 데이터 수집 시각"; }
@@ -6766,7 +6849,10 @@ function renderMeta() {
   const existing = document.getElementById("dataHealthNotice"); if (existing) existing.remove();
   if (degraded) {
     const notice = document.createElement("p"); notice.id = "dataHealthNotice"; notice.className = "dataHealthNotice";
-    notice.textContent = (remoteMetaOk ? "마지막 자동 수집 정보가 오래되었습니다." : "현재 최신 서버 자료를 확인하지 못했습니다.") + " 표시되는 장소·행사 정보는 방문 또는 예약 전 공식 기관에서 확인해 주세요.";
+    const reasons=[];
+    if(!remoteMetaOk)reasons.push("최신 수집 기록을 확인하지 못했습니다.");
+    else if(stale)reasons.push("마지막 자동 수집 정보가 오래되었습니다.");
+    notice.textContent = reasons.join(" · ")+" 표시되는 정보는 방문·예약 전 공식 기관에서 확인해 주세요.";
     const target = hu || document.getElementById("updated"); if (target) target.insertAdjacentElement("afterend", notice);
   }
   const auto = EVENTS.filter(e => e.origin === "auto").length;
@@ -12161,14 +12247,19 @@ function sameWordsTitle(x, y) {
   return s.every(w => l.includes(w)) && (s.length >= 2 || s.length === l.length);
 }
 function dedupeEvents(list) {
-  const keep = [], rank = e => e.origin === "manual" ? 0 : 1;
-  const sorted = list.map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]);
+  const keep = [];
+  // 2026-12-08 (1.0.23 합본): 직접 확인해 넣은 일정이 이기던 원래 규칙은 그대로 두고 — 자동 자료가 틀릴 때 손으로 고친 게 무시되지 않게 —
+  //   같은 등급 안에서만 출처·확인일로 순서를 정한다. 대신 겹친 쪽에만 있는 링크·요금·시간·사진은 남는 쪽 빈칸에 채운다.
+  const rank = e => e.origin === "manual" ? 0 : 1;
+  const sorted = list.map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || qualityPrefer(a[0], b[0]) || a[1] - b[1]);
+  const vague = v => v == null || v === "" || /원문에서 확인|안내 확인|누리집 확인|확인 필요|확인필요|문의/.test(String(v));
+  const fillFrom = (k, e) => { for (const f of ["url", "price", "time", "image", "address", "contact", "lat", "lng", "venueId"]) if (vague(k[f]) && !vague(e[f])) k[f] = e[f]; };
   for (const [e] of sorted) {
     // 같은 제공처 ID로 들어온 동일 행사도 하나만 표시한다. 단, 서로 다른 회차는 유지한다.
     const sameId = e.id && keep.find(k => k.id === e.id && titleCore(k.title) === titleCore(e.title)
       && (k.start || "") === (e.start || "") && (k.end || "") === (e.end || "")
       && (k.time || "") === (e.time || ""));
-    if (sameId) continue;
+    if (sameId) { fillFrom(sameId, e); continue; }
     const a = titleCore(e.title);
     const dup = a.length >= 4 && keep.find(k => {
       const b = titleCore(k.title); if (b.length < 4) return false;
@@ -12192,7 +12283,7 @@ function dedupeEvents(list) {
       const s1 = e.start || "0000", e1 = e.end || "9999", s2 = k.start || "0000", e2 = k.end || "9999";
       return s1 <= e2 && s2 <= e1;              // 기간이 겹침
     });
-    if (!dup) keep.push(e);
+    if (!dup) keep.push(e); else fillFrom(dup, e);
   }
   const retainedObjects = new Set(keep);
   return list.filter(e => retainedObjects.has(e)); // ID가 중복돼도 실제 유지 대상만 남기고 원래 순서 유지
@@ -12669,7 +12760,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0.22 (2026.12.08)"; // 1.0.22: 홈 '오늘 날씨' 칸 접어 두기(요약 한 줄 + 펼치기) · 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.0.23 (2026.12.08)"; // 1.0.23: 잘못된 날짜 일정 제외 · #admin에 자료 수신 상태·교차검사 · 겹친 일정 빈칸 채우기 · 1.0.22: 홈 '오늘 날씨' 칸 접어 두기(요약 한 줄 + 펼치기) · 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
@@ -13102,6 +13193,8 @@ window.openArtistFollowQuick=function(){
   function run(){
     const M=(typeof META!=="undefined"&&META)||{}, V=ALL.VENUES||[], E=ALL.EVENTS||[], P=ALL.PROGRAMS||[], t=todayISO();
     const rows=[], row=(lt,name,val,note)=>rows.push(`<tr><td>${lt}</td><td><b>${esc(name)}</b></td><td>${esc(val)}</td><td>${esc(note||"")}</td></tr>`);
+    row(DATA_HEALTH.remoteFailed.size?"🟡":"🟢","자료 수신 상태",`${DATA_HEALTH.remoteOk.size}개 성공 · ${DATA_HEALTH.remoteFailed.size}개 미수신`,[...DATA_HEALTH.remoteFailed].map(n=>QUALITY_LABELS[n]||n).join(" · "));
+    row(DATA_HEALTH.issues.length?"🟡":"🟢","수신·교차검사",DATA_HEALTH.issues.length+"건","#check에서 제외·수집량 급감·정보 차이 확인");
     const upH=H(M.updated_at);
     row(light(upH,14,26),"자동 일정 업데이트",ago(upH),"하루 두 번(9:10·18:10) 돌아야 정상");
     (M.sources||[]).forEach(s=>row(s.ok?"🟢":"🔴","· "+s.name,(s.count??0)+"건",s.message||""));
@@ -13150,7 +13243,7 @@ window.openArtistFollowQuick=function(){
   const PRIVATE=/search\.naver\.com|instagram\.com|blog\.naver|tistory|festivalhub/i;
   const TICKET=/nol\.yanolja|ticket\.yes24|feverup|interpark|ticketlink|melon/i;
   function run(){
-    const out=[],add=(lv,what,name,why)=>out.push({lv,what,name,why});
+    const out=[...DATA_HEALTH.issues],add=(lv,what,name,why)=>out.push({lv,what,name,why});
     const t=todayISO(), old=isoPlus(-14);
     const V=(ALL.VENUES||[]), E=(ALL.EVENTS||[]);
     // 장소
