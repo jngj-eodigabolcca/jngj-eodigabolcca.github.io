@@ -12767,7 +12767,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0.23 (2026.12.08)"; // 1.0.23: 흐린 날 '볕·맑음' 첫 문구 안 나오게 · 잘못된 날짜 일정 제외 · #admin에 자료 수신 상태·교차검사 · 겹친 일정 빈칸 채우기 · 1.0.22: 홈 '오늘 날씨' 칸 접어 두기(요약 한 줄 + 펼치기) · 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.0.24 (2026.12.08)"; // 1.0.24: 처음 연 기기에 한 번만 '이렇게 써보쇼잉' 안내(검색 요령·날씨 누르기·큰 글씨·홈 화면 추가) · 검색창 예시에 초성·오타·영어·동네 찾기 요령 섞기 · 1.0.23: 흐린 날 '볕·맑음' 첫 문구 안 나오게 · 잘못된 날짜 일정 제외 · #admin에 자료 수신 상태·교차검사 · 겹친 일정 빈칸 채우기 · 1.0.22: 홈 '오늘 날씨' 칸 접어 두기(요약 한 줄 + 펼치기) · 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
@@ -14951,7 +14951,11 @@ document.addEventListener("keydown",function(e){
     if (!window.__PH_ROT) { window.__PH_ROT = 1;
       const EX = ["비엔날레, 애들이랑 놀 데", "도서관, 요가 강좌", "떡갈비, 보리밥", "키즈카페, 방방", "오늘 장날, 시장", "빵집, 빵지순례", "무료 전시, 미술관", "이번 주말 공연", "강아지 카페", "문 연 약국, 응급실", "한파쉼터", "영화관, 극장", "축제, 단풍", "야경, 산책", "박물관, 과학관", "북구 도서관", "체험, 공방", "숙소, 호텔", "콘서트, 가수 이름", "국밥, 오리탕"];
       let k = Math.floor(Math.random() * EX.length);
-      const tick = () => { k = (k + 1) % EX.length; ["search", "search2"].forEach(id => { const el = $id(id); if (el && !el.value && document.activeElement !== el) el.placeholder = "뭐든 찾아보쇼잉 · " + EX[k] }) };
+      // 2026-12-08: 숨은 검색 기능도 알려 주기 — 세 번에 한 번은 '이렇게도 찾아져요' 문구 (초성·오타·영어·동네·말로 묻기)
+      const HOW = ["ㅁㅈㅋ처럼 초성만 쳐도 찾아요", "festival처럼 영어로도 찾아요", "'뮤지걸'처럼 틀려도 찾아요", "'북구 키즈카페'처럼 동네 붙여서", "'비 오는 날 애들이랑' 말로 물어봐도 돼요", "'무료 전시'처럼 조건 붙여서"];
+      let h = Math.floor(Math.random() * HOW.length), n = 0;
+      const tick = () => { n++; const how = n % 3 === 0; if (how) h = (h + 1) % HOW.length; else k = (k + 1) % EX.length;
+        ["search", "search2"].forEach(id => { const el = $id(id); if (el && !el.value && document.activeElement !== el) el.placeholder = how ? "💡 " + HOW[h] : "뭐든 찾아보쇼잉 · " + EX[k] }) };
       tick(); setInterval(tick, 4000);
     }
   }
@@ -15509,4 +15513,49 @@ html body main>#localToday:not([hidden])+#decideNow .hbMoved:not(#_):not(#__){di
   document.addEventListener("click", e => { if (!e.target.closest || !e.target.closest("#appTabs")) return; if (m && m.classList.contains("show") && !m.classList.contains("decisionMode")) closeModal(true) }, true);
 })();
 </script>
+<style id="patch-20261208-intro">
+#firstIntro{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.45);padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+#firstIntro[hidden]{display:none}
+#firstIntro .fiPanel{width:min(460px,100%);max-height:calc(100dvh - 40px);overflow:auto;background:var(--card,#fff);color:var(--ink,#1e293b);border-radius:22px;padding:20px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.25);outline:none}
+#firstIntro h2{margin:0 0 4px;font-size:20px;line-height:1.3}
+#firstIntro .fiSub{margin:0 0 14px;font-size:13px;color:var(--muted,#64748b)}
+#firstIntro ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+#firstIntro li{display:flex;gap:11px;align-items:flex-start;background:var(--soft,#f1f5f9);border-radius:14px;padding:10px 12px}
+#firstIntro li i{font-style:normal;font-size:22px;line-height:1.2;flex:none}
+#firstIntro li b{display:block;font-size:14.5px;margin-bottom:2px}
+#firstIntro li span{font-size:12.5px;color:var(--muted,#64748b);line-height:1.45}
+#firstIntro .fiBtns{display:flex;gap:8px}
+#firstIntro .fiBtns button{flex:1;min-height:46px;border-radius:14px;font-weight:800;font-size:14.5px;cursor:pointer;border:1px solid var(--line,#e2e8f0);background:var(--card,#fff);color:inherit}
+#firstIntro .fiBtns .fiGo{background:var(--green,#1f8f7a);border-color:transparent;color:#fff}
+html.bigText #firstIntro li b{font-size:16.5px}html.bigText #firstIntro li span{font-size:14.5px}
+</style>
+<div id="firstIntro" role="dialog" aria-modal="true" aria-labelledby="fiTitle" hidden>
+ <div class="fiPanel" tabindex="-1">
+  <h2 id="fiTitle">처음 오셨지라? 이렇게 써보쇼잉</h2>
+  <p class="fiSub">알아두면 편한 것 4가지만 짚어 드릴게요</p>
+  <ul>
+   <li><i aria-hidden="true">🔎</i><div><b>검색은 대충 쳐도 돼요</b><span>ㅁㅈㅋ 같은 초성, '뮤지걸' 같은 오타, festival 같은 영어, '북구 키즈카페'처럼 동네를 붙여도 찾아요</span></div></li>
+   <li><i aria-hidden="true">🌤</i><div><b>사진 위 날씨를 눌러 보세요</b><span>오늘 날씨·옷차림·챙길 것과 날씨에 맞는 코스로 바로 가요</span></div></li>
+   <li><i aria-hidden="true">🔠</i><div><b>글씨가 작으면 위쪽 「가⁺」</b><span>옆의 둥근 단추로는 어두운 화면으로 바꿀 수 있어요</span></div></li>
+   <li><i aria-hidden="true">📲</i><div><b>홈 화면에 추가하면 앱처럼</b><span>브라우저 메뉴(⋮ 또는 공유)에서 '홈 화면에 추가'를 누르면 아이콘으로 바로 열려요</span></div></li>
+  </ul>
+  <div class="fiBtns"><button type="button" class="fiMan">📖 사용설명서</button><button type="button" class="fiGo">시작하기</button></div>
+ </div>
+</div>
+<script id="firstIntroScript">/* 2026-12-08: 숨은 기능이 많아 첫 이용자가 모르고 지나치던 것 — 처음 연 기기에서 한 번만 짧은 안내 (닫으면 다시 안 뜸) */
+(function(){
+  const KEY = "eodiga_intro_seen_v1";
+  let seen = false; try { seen = localStorage.getItem(KEY) === "1" } catch (e) { seen = true }
+  if (seen || /^#(admin|check)/.test(location.hash) || /[?&](utm_|share)/.test(location.search)) return;
+  const box = document.getElementById("firstIntro"); if (!box) return;
+  const close = (manual) => { box.hidden = true; try { localStorage.setItem(KEY, "1") } catch (e) {} document.removeEventListener("keydown", onKey);
+    try { window.goatcounter?.count?.({ path: "첫안내-" + (manual ? "설명서" : "닫기"), title: "첫 방문 안내", event: true }) } catch (e) {}
+    if (manual && typeof openUserManual === "function") openUserManual(); };
+  const onKey = e => { if (e.key === "Escape") close(false) };
+  box.querySelector(".fiGo").addEventListener("click", () => close(false));
+  box.querySelector(".fiMan").addEventListener("click", () => close(true));
+  box.addEventListener("click", e => { if (e.target === box) close(false) });
+  setTimeout(() => { if (document.getElementById("userManual") && !document.getElementById("userManual").hidden) return;
+    box.hidden = false; document.addEventListener("keydown", onKey); box.querySelector(".fiPanel").focus() }, 1500);
+})();</script>
 </body></html>
