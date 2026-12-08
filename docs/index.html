@@ -5545,6 +5545,17 @@ html body .hero .heroStats button strong.numEmpty{font-size:12px!important;font-
 :root[data-theme="dark"] html body .hero .heroStats button strong.numEmpty,html:root[data-theme="dark"] body .hero .heroStats button strong.numEmpty{color:#a5b8ae!important}
 .photoCard.noPhotos .slidePause,.photoCard.noPhotos #dots,.photoCard.noPhotos #slideName,.photoCard.noPhotos #slideDesc{display:none!important}
 </style>
+<style id="patch-20261208-wx">
+.wxTips .wtBrief{margin:8px 2px 0;font-size:13px;font-weight:700;color:var(--ink,inherit);line-height:1.5}
+.wxTips .wtMore{margin-top:10px;border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden}
+.wxTips .wtMore>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;font-weight:800;font-size:13px;color:var(--green-d);list-style:none}
+.wxTips .wtMore>summary::-webkit-details-marker{display:none}
+.wxTips .wtMore>summary em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted);flex:none}
+.wxTips .wtMore>summary em::after{content:"펼치기 ▼"}.wxTips .wtMore[open]>summary em::after{content:"접기 ▲"}
+.wxTips .wtMore[open]>summary{border-bottom:1px solid var(--line)}
+.wxTips .wtMore>:not(summary){margin-left:10px!important;margin-right:10px!important}
+.wxTips .wtMore>:last-child{margin-bottom:10px!important}
+</style>
 </head>
 <body data-tab="home" data-screen="home">
 <a class="skipLink" href="#mainContent">본문 바로가기</a>
@@ -7186,14 +7197,17 @@ function renderWxTips() {
   const B24 = wx24Blocks(W);
   el.innerHTML = `<div class="sectionHead"><div><span class="eyebrow">오늘 날씨 · 외출 준비</span><h2>오늘 날씨 한눈에<small>${esc(wxPoint().label)} 기준 · ${esc(W.source || "날씨 데이터")} · ${esc(weatherFreshLabel(W))}${W.cached ? " · 최신 연결 재확인 중" : " · 30분마다 자동 갱신"}</small></h2></div><span>${mustN ? `꼭 챙길 것 ${mustN}개` : "챙길 것 없음"}</span></div>
   <div class="wtHead"><div class="wtBig">${wn[0]}</div><div class="wtNow"><b>지금 ${W.now}° · ${esc(wn[1])}</b><span>${esc(head)}${!R && c !== W.code ? ` · 오늘 전체로는 ${esc(w[1])}` : ""}</span></div></div>
+  <p class="wtBrief">↕ ${W.max}° / ${W.min}° · ☔ ${R ? R.pp : W.pp}% · 👕 ${esc(wear.split("·")[0].trim())}${mustN ? ` · 꼭 챙길 것 ${tips.filter(t => t.must).map(t => t.i).join("")}` : ""}</p>
+  ${R && (rainDay || R.maybe) ? `<p class="wtUmb ${rainDay ? "wet" : "maybe"}">${esc(wxUmbrellaLine(W))}</p>` : ""}
+  <details class="wtMore"${WX_OPEN ? " open" : ""} ontoggle="WX_OPEN=this.open"><summary><span>🕘 24시간 날씨 · 자외선·미세먼지 · 옷차림</span><em></em></summary>
   ${B24.length ? `<div class="wtTime wt24"><div class="wtTimeHead"><b>🕘 앞으로 24시간 날씨</b><small>지금부터 내일 이 시간까지 · 3시간 단위</small></div>
    <div class="wtSlots wtSlots24">${B24.map(x => `<div class="wtSlot ${x.st}${x.now ? " now" : ""}${x.tmr ? " tmr" : ""}"><small>${esc(x.label)}<em>${x.a}–${x.b}시</em></small><i>${x.st === "dry" && x.code <= 1 && x.night ? "🌙" : WMO(x.code)[0]}</i><b>${x.tmin === x.tmax ? `${x.tmin}°` : `${x.tmin}~${x.tmax}°`}</b><span>${x.st === "wet" ? `☂️ ${x.pp}%` : x.st === "maybe" ? `🌂 ${x.pp}%` : `비 ${x.pp}%`}</span></div>`).join("")}</div>
    ${R ? `<p class="wtUmb ${rainDay ? "wet" : R.maybe ? "maybe" : ""}">${esc(wxUmbrellaLine(W))}</p>` : ""}</div>` : ""}
   <div class="wtStats wtStats6">${stats.map(([ic, lb, v, k]) => `<span class="${k || ""}"><i aria-hidden="true">${ic}</i><small>${esc(lb)}</small><b>${esc(v)}</b></span>`).join("")}</div>
-  <details class="wtDetails"><summary>👕 ${esc(wear.split("·")[0].trim())} · 챙길 것 ${mustN ? mustN + "개 필수" : "확인"} <span style="font-size:11px;font-weight:600;color:var(--muted)">자세히 보기</span></summary><div class="wtGrid">
+  <details class="wtDetails" open><summary>👕 ${esc(wear.split("·")[0].trim())} · 챙길 것 ${mustN ? mustN + "개 필수" : "확인"} <span style="font-size:11px;font-weight:600;color:var(--muted)">자세히 보기</span></summary><div class="wtGrid">
    <div class="wtWear"><small>👕 오늘 옷차림</small><b>${esc(wear)}</b><p>${esc(wearTip)}</p>${gap >= 10 ? `<p>🌙 ${R && !R.late && R.slots.some(x => x.night) ? "저녁엔" : "아침저녁은"} ${lo}°까지 내려가요 — 낮 옷 위에 걸칠 겉옷 하나!</p>` : ""}${rainDay && !snow ? "<p>👟 젖어도 되는 신발, 밝은색 바지는 피하는 게 좋아요</p>" : ""}</div>
    <div class="wtList">${tips.map(t => `<div class="wtItem ${t.must ? "must" : ""}"><i>${t.i}</i><div><b>${esc(t.b)}</b><span>${esc(t.s)}</span></div></div>`).join("")}</div>
-  </div></details>${window.careWxLine ? careWxLine(W) : ""}`;
+  </div></details></details>${window.careWxLine ? careWxLine(W) : ""}`;
   WX_SHORT = [wear.split("·")[0], ...tips.filter(t => t.must).map(t => t.i)].join(" ");
   const hw = document.getElementById("wx");
   if (hw && /확인 중|준비 중/.test(hw.textContent)) hw.innerHTML = `<div class="wxTop"><span class="wxNow">${wn[0]} ${esc(wn[1])}</span><b>지금 ${W.now}°</b></div><small class="wxMeta">최고 ${W.max}° / 최저 ${W.min}° · 체감 ${W.feel ?? W.now}°</small>`;
@@ -10216,7 +10230,9 @@ function showTab(tab, fromHistory = false) {
 window.ensureHome = () => { if (CUR_TAB !== "home") showTab("home") };
 /* 사진 위 날씨를 누르면: 숨겨진 날씨 칸(#wxTips)을 펼치고 그 자리로 이동.
    (예전엔 숨긴 칸으로 scrollIntoView만 해서 눌러도 아무 일이 없었음) — 오른쪽 빠른 메뉴 '🌤 날씨'와 같은 동작 */
+var WX_OPEN = false;   /* 2026-12-08: 홈 '오늘 날씨' 칸은 접어 두고 요약만 — 위 사진의 날씨를 눌러 오면 펼친 채로 */
 window.goWeatherTab = () => {
+  WX_OPEN = true;
   try { localStorage.setItem("wx_hint_seen", "1"); } catch (e) {}
   document.documentElement.classList.add("wxHintSeen");
   ensureHome();
@@ -12653,7 +12669,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0.22 (2026.12.08)"; // 1.0.22: 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.0.22 (2026.12.08)"; // 1.0.22: 홈 '오늘 날씨' 칸 접어 두기(요약 한 줄 + 펼치기) · 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
