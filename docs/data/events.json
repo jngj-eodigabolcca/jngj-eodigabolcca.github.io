@@ -24,7 +24,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/832376",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서커스/마술",
@@ -57,7 +57,7 @@
     "url": "https://dmgj.kr/event.es?mid=a10302000000&seq=8216&act=view&p_cate=0302",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "광주",
@@ -88,7 +88,7 @@
     "url": "http://www.donggumc.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "축제",
       "지역 행사",
@@ -120,7 +120,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "지역 공연",
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-01",
+    "detailAt": "2026-12-09",
     "id": "tour-3488655",
     "apiId": "3488655",
     "category": "축제",
@@ -160,7 +160,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "축제",
       "광주"
@@ -194,7 +194,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "detailAt": "2026-12-07",
@@ -222,7 +222,7 @@
     "url": "https://naju.museum.go.kr/child/",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -257,7 +257,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "omae-10347",
@@ -284,7 +284,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "detailAt": "2026-12-07",
@@ -312,39 +312,11 @@
     "url": "https://artmuseum.jeonnam.go.kr/www/9?dspySeq=211&pageIndex=1&dspyStatus=CURRENT&dspyCl=JAM&condition=&keyword=&pageUnit=6&dspyInfoOrder=DEADLINE&url=%2Fwww%2Fdspy%2Fview%2F211",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남"
     ]
-  },
-  {
-    "id": "omae-9902",
-    "apiId": "9902",
-    "category": "행사",
-    "subtype": "교육·체험",
-    "title": "아시아 역사문화도시 산책(Ⅱ) 일본",
-    "venue": "장소는 원문에서 확인",
-    "venueId": null,
-    "district": "",
-    "address": "",
-    "regionHint": "gj",
-    "date": "04.07 — 12.08",
-    "start": "2026-04-07",
-    "end": "2026-12-08",
-    "time": "시간은 원문에서 확인",
-    "price": "요금은 원문에서 확인",
-    "status": "진행중",
-    "source": "오매광주 문화행사 캘린더(디어마이광주)",
-    "url": "https://dmgj.kr/event.es?mid=a10304000000&p_cate=0304&category=0304000000&act=view&seq=9902",
-    "tags": [
-      "행사",
-      "교육·체험",
-      "광주"
-    ],
-    "origin": "auto",
-    "api": "omae",
-    "verified": "2026-12-08"
   },
   {
     "id": "std-d86869c75682",
@@ -370,7 +342,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "지역 공연",
@@ -379,23 +351,23 @@
     ]
   },
   {
-    "id": "omae-8294",
-    "apiId": "8294",
+    "id": "omae-10531",
+    "apiId": "10531",
     "category": "행사",
     "subtype": "교육·체험",
-    "title": "ACC 우당탕탕 인턴십:나의 커리어 온보딩",
+    "title": "ACC 청소년 창작워크숍",
     "venue": "국립아시아문화전당",
     "venueId": "acc",
     "district": "동구",
     "address": "",
-    "date": "04.22 — 12.08",
+    "date": "04.22 — 12.10",
     "start": "2026-04-22",
-    "end": "2026-12-08",
+    "end": "2026-12-10",
     "time": "시간은 원문에서 확인",
     "price": "요금은 원문에서 확인",
     "status": "진행중",
     "source": "오매광주 문화행사 캘린더(디어마이광주)",
-    "url": "https://dmgj.kr/event.es?mid=a10304000000&p_cate=0304&category=0304000000&act=view&seq=8294",
+    "url": "https://dmgj.kr/event.es?mid=a10304000000&p_cate=0304&category=0304000000&act=view&seq=10531",
     "tags": [
       "행사",
       "교육·체험",
@@ -403,7 +375,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "detailAt": "2026-12-08",
@@ -431,7 +403,7 @@
     "url": "https://naju.museum.go.kr/prog/spclexht/B/kor/sub02_02_01/view.do?spclExhtId=SPCLEXHT_00000000046",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -439,23 +411,23 @@
     ]
   },
   {
-    "id": "omae-10531",
-    "apiId": "10531",
+    "id": "omae-10543",
+    "apiId": "10543",
     "category": "행사",
     "subtype": "교육·체험",
-    "title": "ACC 청소년 창작워크숍",
+    "title": "ACC 손동작 힐링교육",
     "venue": "국립아시아문화전당",
     "venueId": "acc",
     "district": "동구",
     "address": "",
-    "date": "07.29 — 12.10",
+    "date": "07.29 — 12.17",
     "start": "2026-07-29",
-    "end": "2026-12-10",
+    "end": "2026-12-17",
     "time": "시간은 원문에서 확인",
     "price": "요금은 원문에서 확인",
     "status": "진행중",
     "source": "오매광주 문화행사 캘린더(디어마이광주)",
-    "url": "https://dmgj.kr/event.es?mid=a10304000000&p_cate=0304&category=0304000000&act=view&seq=10531",
+    "url": "https://dmgj.kr/event.es?mid=a10304000000&p_cate=0304&category=0304000000&act=view&seq=10543",
     "tags": [
       "행사",
       "교육·체험",
@@ -463,38 +435,38 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
-    "detailAt": "2026-12-08",
-    "id": "culture-402291",
-    "apiId": "402291",
-    "category": "음악",
-    "subtype": "음악/콘서트",
+    "detailAt": "2026-12-09",
+    "id": "culture-394071",
+    "apiId": "394071",
+    "category": "공연",
+    "subtype": "기타",
     "title": "[대관공연] 캔들라이트 콘서트(8-12월)",
     "venue": "국립아시아문화전당 극장2",
     "venueId": "acc",
     "district": "동구",
     "address": "전남광주통합특별시 동구 문화전당로 38 국립아시아문화전당",
-    "date": "2026-08-01 ~ 2026-12-26",
+    "date": "2026-08-01 ~ 2026-12-25",
     "time": "시간은 공식 원문에서 확인",
-    "price": "A구역 50,000원 / B구역 40,000원 / C구역 30,500원",
+    "price": "A구역 50,000원 B구역 40,000원 C구역 30,500원",
     "contact": "080-352-8774",
     "description": "",
     "status": "진행중",
     "start": "2026-08-01",
-    "end": "2026-12-26",
-    "image": "https://www.culture.go.kr/upload/rdf/26/10/rdf_2026101421172279332.jpg",
+    "end": "2026-12-25",
+    "image": "https://www.culture.go.kr/upload/rdf/26/08/rdf_202608192124639913.jpg",
     "lat": 35.14704938925195,
     "lng": 126.92005723156174,
     "source": "한국문화정보원 문화정보",
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000009776",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
-      "음악",
-      "음악/콘서트",
+      "공연",
+      "기타",
       "광주"
     ]
   },
@@ -524,7 +496,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000009948",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "광주",
@@ -565,33 +537,6 @@
       "note": "무료 관람",
       "checked": "2026-10-17"
     }
-  },
-  {
-    "id": "omae-10543",
-    "apiId": "10543",
-    "category": "행사",
-    "subtype": "교육·체험",
-    "title": "ACC 손동작 힐링교육",
-    "venue": "국립아시아문화전당",
-    "venueId": "acc",
-    "district": "동구",
-    "address": "",
-    "date": "09.08 — 12.17",
-    "start": "2026-09-08",
-    "end": "2026-12-17",
-    "time": "시간은 원문에서 확인",
-    "price": "요금은 원문에서 확인",
-    "status": "진행중",
-    "source": "오매광주 문화행사 캘린더(디어마이광주)",
-    "url": "https://dmgj.kr/event.es?mid=a10304000000&p_cate=0304&category=0304000000&act=view&seq=10543",
-    "tags": [
-      "행사",
-      "교육·체험",
-      "광주"
-    ],
-    "origin": "auto",
-    "api": "omae",
-    "verified": "2026-12-08"
   },
   {
     "id": "mp-maritime-jadan-2026",
@@ -655,7 +600,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000009927",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "광주",
@@ -734,7 +679,7 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=76",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남"
@@ -766,7 +711,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "omae-10623",
@@ -794,7 +739,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "omae-10629",
@@ -822,7 +767,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "omae-10625",
@@ -850,7 +795,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "omae-10542",
@@ -877,7 +822,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "detailAt": "2026-12-08",
@@ -905,7 +850,7 @@
     "url": "https://gjartmuse.jeonnam-gwangju.go.kr/pj/pjExhibit.php?pageID=artmuse0209000000&action=view&exhiCd=001&exhiTp=N&lang=KOR&eSeq=957",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "광주"
@@ -935,7 +880,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "omae-10663",
@@ -962,7 +907,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "detailAt": "2026-12-08",
@@ -990,7 +935,7 @@
     "url": "https://www.yeongam.go.kr/home/haart/display_info/show/2297",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1023,7 +968,7 @@
     "url": "https://naju.museum.go.kr/prog/spclexht/A/kor/sub02_02_01/view.do?spclExhtId=SPCLEXHT_00000000047",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1056,7 +1001,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "omae-9498",
@@ -1083,7 +1028,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -1159,7 +1104,7 @@
     "url": "https://jma.jeonnam-gwangju.go.kr/www/9?dspySeq=247",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남"
@@ -1191,7 +1136,7 @@
     "url": "https://www.cfsc.or.kr/contents/news/news0103.asp#id=645",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1224,7 +1169,7 @@
     "url": "https://www.cfsc.or.kr/contents/news/news0103.asp#id=646",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1256,7 +1201,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1771868",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1288,7 +1233,7 @@
     "url": "http://www.ticketlink.co.kr/product/66413",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -1320,7 +1265,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1771906",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1353,7 +1298,7 @@
     "url": "https://www.cfsc.or.kr/contents/news/news0103.asp#id=649",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1385,7 +1330,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "detailAt": "2026-12-08",
@@ -1413,7 +1358,7 @@
     "url": "https://jma.jeonnam-gwangju.go.kr/www/9",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남"
@@ -1444,7 +1389,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/263658",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1477,40 +1422,12 @@
     "url": "https://www.yeongam.go.kr/home/haart/display_info/show/2298",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
       "무료"
     ]
-  },
-  {
-    "id": "omae-10683",
-    "apiId": "10683",
-    "category": "축제",
-    "subtype": "행사·축제",
-    "title": "『경계로 지은 집』 김인정 작가 북토크",
-    "venue": "장소는 원문에서 확인",
-    "venueId": null,
-    "district": "",
-    "address": "",
-    "regionHint": "gj",
-    "date": "11.28 — 12.08",
-    "start": "2026-11-28",
-    "end": "2026-12-08",
-    "time": "시간은 원문에서 확인",
-    "price": "요금은 원문에서 확인",
-    "status": "진행중",
-    "source": "오매광주 문화행사 캘린더(디어마이광주)",
-    "url": "https://dmgj.kr/event.es?mid=a10303000000&p_cate=0303&category=0303000000&act=view&seq=10683",
-    "tags": [
-      "축제",
-      "행사·축제",
-      "광주"
-    ],
-    "origin": "auto",
-    "api": "omae",
-    "verified": "2026-12-08"
   },
   {
     "id": "gj-yangnim-xmas-2026",
@@ -1578,7 +1495,7 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=77",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남"
@@ -1610,7 +1527,7 @@
     "url": "https://blog.naver.com/kr_gallery/224491012868",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1643,7 +1560,7 @@
     "url": "https://gjartmuse.jeonnam-gwangju.go.kr/pj/pjExhibit.php?pageID=artmuse0209000000&action=view&exhiCd=001&exhiTp=N&lang=KOR&eSeq=963",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "광주",
@@ -1675,7 +1592,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "id": "std-f95dbbd52423",
@@ -1701,7 +1618,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1732,7 +1649,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -1765,107 +1682,11 @@
     "url": "https://www.gjcf.or.kr/cf/Board/87431/detailView.do",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "광주",
       "무료"
-    ]
-  },
-  {
-    "detailAt": "2026-12-04",
-    "id": "kopis-PF307538",
-    "apiId": "PF307538",
-    "category": "음악",
-    "subtype": "서양음악(클래식)",
-    "title": "구소현 피아노 독주회 [전남광주]",
-    "venue": "전남광주통합특별시 예술의전당 (구. 광주예술의전당)",
-    "venueId": "artcenter",
-    "district": "북구",
-    "address": "전남광주통합특별시 북구 북문대로 60 (운암동)",
-    "date": "2026-12-08 ~ 2026-12-08",
-    "time": "화요일(19:30)",
-    "price": "전석 10,000원",
-    "age": "8세 이상",
-    "cast": "구소현",
-    "runtime": "1시간 30분",
-    "status": "공연중",
-    "start": "2026-12-08",
-    "end": "2026-12-08",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307538_261126_134704.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/67306",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-08",
-    "tags": [
-      "공연",
-      "서양음악(클래식)",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-04",
-    "id": "kopis-PF307517",
-    "apiId": "PF307517",
-    "category": "음악",
-    "subtype": "서양음악(클래식)",
-    "title": "김현철의 유쾌한 오케스트라 [장성]",
-    "venue": "장성문화예술회관",
-    "venueId": null,
-    "district": "장성군",
-    "address": "전남광주통합특별시 장성군 장성읍 문화로 110",
-    "date": "2026-12-08 ~ 2026-12-08",
-    "time": "화요일(19:00)",
-    "price": "전석 10,000원",
-    "age": "8세 이상",
-    "cast": "김현철, 장주훈, 박미화 등",
-    "runtime": "",
-    "status": "공연중",
-    "start": "2026-12-08",
-    "end": "2026-12-08",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307517_261126_121344.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://jsac.moonhwain.net/rsvc/rsv_pm.html?b_id=jsac&p_idx=197",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-08",
-    "tags": [
-      "공연",
-      "서양음악(클래식)",
-      "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-12-08",
-    "id": "kopis-PF306374",
-    "apiId": "PF306374",
-    "category": "음악",
-    "subtype": "서양음악(클래식)",
-    "title": "제25회 광산구립합창단 정기연주회",
-    "venue": "광산문화예술회관",
-    "venueId": null,
-    "district": "광산구",
-    "address": "전남광주통합특별시 광산구 광산로68번길 13 (송정동)",
-    "date": "2026-12-08 ~ 2026-12-08",
-    "time": "화요일(19:30)",
-    "price": "전석무료",
-    "age": "만 5세 이상",
-    "cast": "김세호, 현대명, 이가민, 박효선, 이지선, 조가완, 김기수 등",
-    "runtime": "1시간 30분",
-    "status": "공연중",
-    "start": "2026-12-08",
-    "end": "2026-12-08",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306374_261113_141235.png",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/66874",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-08",
-    "tags": [
-      "공연",
-      "서양음악(클래식)",
-      "광주"
     ]
   },
   {
@@ -1910,7 +1731,7 @@
     "age": "전체 관람가",
     "cast": "",
     "runtime": "1시간",
-    "status": "공연예정",
+    "status": "공연중",
     "start": "2026-12-09",
     "end": "2026-12-09",
     "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307621_261127_095955.png",
@@ -1918,7 +1739,7 @@
     "url": "https://booking.naver.com/booking/5/bizes/1787392",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -1942,7 +1763,7 @@
     "age": "8세 이상",
     "cast": "",
     "runtime": "1시간 20분",
-    "status": "공연예정",
+    "status": "공연중",
     "start": "2026-12-09",
     "end": "2026-12-09",
     "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308083_261203_105558.jpg",
@@ -1950,7 +1771,7 @@
     "url": "https://muanculture.moonhwain.net:451/rsvc/rsv_pm.html?b_id=muanculture&vwClsPidx=120",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -1974,7 +1795,7 @@
     "age": "만 6세 이상",
     "cast": "강혜경, 장윤정, 소민영, 손혜영, 홍지선, 고선옥, 이현희 등",
     "runtime": "1시간 30분",
-    "status": "공연예정",
+    "status": "공연중",
     "start": "2026-12-09",
     "end": "2026-12-09",
     "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306474_261116_122410.png",
@@ -1982,11 +1803,44 @@
     "url": "https://booking.naver.com/booking/12/bizes/1776798",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
       "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "culture-411570",
+    "apiId": "411570",
+    "category": "음악",
+    "subtype": "음악/콘서트",
+    "title": "[장흥] 아비뎐",
+    "venue": "장흥문화예술회관 대공연장",
+    "venueId": null,
+    "district": "장흥군",
+    "address": "전남광주통합특별시 장흥군 장흥읍 읍성로 96 장흥문화예술회관",
+    "date": "2026-12-10 ~ 2026-12-10",
+    "time": "시간은 공식 원문에서 확인",
+    "price": "전석 10,000원",
+    "contact": "061-860-5802, 010-6604-4467",
+    "description": "",
+    "status": "예정",
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "image": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120321222993713.jpg",
+    "lat": 34.67664627664119,
+    "lng": 126.89826598353572,
+    "source": "한국문화정보원 문화정보",
+    "url": "https://www.ticketlink.co.kr/product/66682",
+    "origin": "auto",
+    "api": "culture",
+    "verified": "2026-12-09",
+    "tags": [
+      "음악",
+      "음악/콘서트",
+      "전남"
     ]
   },
   {
@@ -2014,7 +1868,7 @@
     "url": "https://www.accf.or.kr/main/product/detail/ko/449",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -2046,7 +1900,7 @@
     "url": "http://www.ticketlink.co.kr/product/66682",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -2078,10 +1932,75 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016731",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "무용(서양/한국무용)",
+      "전남"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "culture-412691",
+    "apiId": "412691",
+    "category": "공연",
+    "subtype": "연극",
+    "title": "[순천] 리어왕",
+    "venue": "순천문화예술회관 대극장",
+    "venueId": null,
+    "district": "순천시",
+    "address": "전남광주통합특별시 순천시 삼산로 16 순천문화예술회관",
+    "date": "2026-12-11 ~ 2026-12-12",
+    "time": "시간은 공식 원문에서 확인",
+    "price": "R석 10,000원",
+    "contact": "061-749-8620",
+    "description": "",
+    "status": "예정",
+    "start": "2026-12-11",
+    "end": "2026-12-12",
+    "image": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026120821204894689.jpg",
+    "lat": 34.9705568583,
+    "lng": 127.485236539,
+    "source": "한국문화정보원 문화정보",
+    "url": "https://www.ticketlink.co.kr/product/67211",
+    "origin": "auto",
+    "api": "culture",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "연극",
+      "전남"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF307157",
+    "apiId": "PF307157",
+    "category": "공연",
+    "subtype": "연극",
+    "title": "리어왕 [순천]",
+    "venue": "순천문화예술회관",
+    "venueId": null,
+    "district": "순천시",
+    "address": "전남광주통합특별시 순천시 삼산로 16 (석현동)",
+    "date": "2026-12-11 ~ 2026-12-12",
+    "time": "금요일(19:30), 토요일(15:00)",
+    "price": "R석 10,000원",
+    "age": "8세 이상",
+    "cast": "서수현, 박광재, 노광흔, 이성호, 배준수, 최보희, 정회성 등",
+    "runtime": "2시간 20분",
+    "status": "공연예정",
+    "start": "2026-12-11",
+    "end": "2026-12-12",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307157_261208_165136.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "http://www.ticketlink.co.kr/product/67211",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "연극",
       "전남"
     ]
   },
@@ -2110,7 +2029,7 @@
     "url": "https://booking.naver.com/booking/5/bizes/1183421",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -2142,7 +2061,7 @@
     "url": "http://www.ticketlink.co.kr/product/66159",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2198,7 +2117,7 @@
     "url": "http://www.ticketlink.co.kr/product/66490",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -2230,7 +2149,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1782687",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -2293,7 +2212,7 @@
     "url": "http://www.ticketlink.co.kr/product/66200",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2350,7 +2269,7 @@
     "url": "http://jsac.moonhwain.net/rsvc/rsv_pm.html?b_id=jsac&p_idx=198",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2382,7 +2301,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1421005",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2439,7 +2358,7 @@
     "url": "http://yeongam.moonhwain.kr/rsvc/rsv_pm.html?b_id=yeongam&p_idx=19",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -2470,7 +2389,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -2502,7 +2421,7 @@
     "url": "http://gjah.moonhwain.kr/rsvc/rsv_pm.html?b_id=gjah&p_idx=9",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -2534,7 +2453,7 @@
     "url": "http://www.ticketlink.co.kr/product/65599",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2566,7 +2485,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF297182",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서커스/마술",
@@ -2598,7 +2517,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1782867",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -2630,7 +2549,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303442",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -2662,7 +2581,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF298482",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2694,7 +2613,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF302856",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2725,7 +2644,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -2758,7 +2677,7 @@
     "url": "https://ticket.yes24.com/Perf/60897",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "음악",
       "음악/콘서트",
@@ -2790,7 +2709,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305526",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -2822,7 +2741,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301656",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -2857,7 +2776,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-08"
+    "verified": "2026-12-09"
   },
   {
     "detailAt": "2026-12-04",
@@ -2884,7 +2803,7 @@
     "url": "http://www.ticketlink.co.kr/product/67438",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -2915,7 +2834,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "축제",
       "지역 행사",
@@ -2948,7 +2867,7 @@
     "url": "http://www.ticketlink.co.kr/product/67463",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -2980,11 +2899,43 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015270",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
       "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF308555",
+    "apiId": "PF308555",
+    "category": "음악",
+    "subtype": "대중음악",
+    "title": "송년특집 전유진과 함께하는 열린음악회 [영광]",
+    "venue": "영광예술의전당",
+    "venueId": null,
+    "district": "영광군",
+    "address": "전남광주통합특별시 영광군 영광읍 천년로13길 2-34",
+    "date": "2026-12-17 ~ 2026-12-17",
+    "time": "목요일(19:00)",
+    "price": "전석 10,000원",
+    "age": "전체 관람가",
+    "cast": "전유진, 김아름, 민영욱, 홍석우",
+    "runtime": "1시간 30분",
+    "status": "공연예정",
+    "start": "2026-12-17",
+    "end": "2026-12-17",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308555_261209_114746.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "http://www.ticketlink.co.kr/product/67512",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "대중음악",
+      "전남"
     ]
   },
   {
@@ -3012,7 +2963,7 @@
     "url": "http://yeongam.moonhwain.kr/rsvc/rsv_pm.html?b_id=yeongam&p_idx=21",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -3044,7 +2995,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1783554",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -3076,7 +3027,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1781718",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -3133,7 +3084,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017273",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "복합",
@@ -3165,7 +3116,7 @@
     "url": "http://www.ticketlink.co.kr/product/67313",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "복합",
@@ -3197,7 +3148,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305668",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -3254,7 +3205,7 @@
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000010174",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "무용(서양/한국무용)",
@@ -3350,7 +3301,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -3406,7 +3357,7 @@
     "url": "http://www.ticketlink.co.kr/product/65287",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -3438,7 +3389,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1743417",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -3470,7 +3421,7 @@
     "url": "http://www.ticketlink.co.kr/product/66446",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -3527,7 +3478,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768029",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -3559,7 +3510,7 @@
     "url": "http://www.ticketlink.co.kr/product/67522",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -3591,7 +3542,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1769948",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -3623,7 +3574,7 @@
     "url": "http://www.ticketlink.co.kr/product/67076",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -3655,7 +3606,7 @@
     "url": "http://gjah.moonhwain.kr/rsvc/rsv_pm.html?b_id=gjah&p_idx=10",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -3723,7 +3674,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1762223",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -3755,7 +3706,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1745813",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -3786,7 +3737,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "축제",
       "지역 행사",
@@ -3818,7 +3769,7 @@
     "url": "https://www.jangseong.go.kr/home/www/openinfo/openinfo_15/openinfo_15_01",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "축제",
       "지역 행사",
@@ -3851,7 +3802,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF293691",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -3883,7 +3834,7 @@
     "url": "http://www.ticketlink.co.kr/product/67491",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -3915,7 +3866,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/619928",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -3947,7 +3898,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304693",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4004,7 +3955,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305379",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -4036,7 +3987,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF293701",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "연극",
@@ -4068,7 +4019,7 @@
     "url": "http://jsac.moonhwain.net/rsvc/rsv_pm.html?b_id=jsac&p_idx=199",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -4099,7 +4050,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "전시",
       "전남",
@@ -4132,10 +4083,42 @@
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000010330",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "음악",
       "음악/콘서트",
+      "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF308619",
+    "apiId": "PF308619",
+    "category": "음악",
+    "subtype": "서양음악(클래식)",
+    "title": "The Kandle [전남 광주]",
+    "venue": "빛고을아트스페이스",
+    "venueId": "bitgoeul",
+    "district": "남구",
+    "address": "전남광주통합특별시 남구 천변좌로338번길 7 (구동)",
+    "date": "2026-12-24 ~ 2026-12-24",
+    "time": "목요일(19:00)",
+    "price": "VIP석 40,000원",
+    "age": "만 5세 이상",
+    "cast": "",
+    "runtime": "1시간",
+    "status": "공연예정",
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308619_261209_151529.png",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "https://booking.naver.com/booking/12/bizes/907446",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "서양음악(클래식)",
       "광주"
     ]
   },
@@ -4164,7 +4147,7 @@
     "url": "http://www.ticketlink.co.kr/product/66153",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "무용(서양/한국무용)",
@@ -4196,10 +4179,42 @@
     "url": "http://www.ticketlink.co.kr/product/66162",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
+      "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF307197",
+    "apiId": "PF307197",
+    "category": "공연",
+    "subtype": "연극",
+    "title": "어바웃타임 [광주]",
+    "venue": "국립아시아문화전당",
+    "venueId": "acc",
+    "district": "동구",
+    "address": "전남광주통합특별시 동구 문화전당로 38 (광산동)",
+    "date": "2026-12-24 ~ 2026-12-25",
+    "time": "목요일 ~ 금요일(13:00,16:30,20:00)",
+    "price": "전석 40,000원",
+    "age": "만 13세 이상",
+    "cast": "김윤식, 이슬기, 홍채현, 박범석",
+    "runtime": "1시간 30분",
+    "status": "공연예정",
+    "start": "2026-12-24",
+    "end": "2026-12-25",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307197_261123_134656.gif",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "http://www.ticketlink.co.kr/product/67202",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "연극",
       "광주"
     ]
   },
@@ -4228,7 +4243,7 @@
     "url": "http://www.ticketlink.co.kr/product/66339",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -4439,7 +4454,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF301362",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4471,7 +4486,71 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF300028",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "뮤지컬",
+      "전남"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF308617",
+    "apiId": "PF308617",
+    "category": "음악",
+    "subtype": "서양음악(클래식)",
+    "title": "산타특공대: 크리스마스를 구하라!",
+    "venue": "국립아시아문화전당",
+    "venueId": "acc",
+    "district": "동구",
+    "address": "전남광주통합특별시 동구 문화전당로 38 (광산동)",
+    "date": "2026-12-25 ~ 2026-12-27",
+    "time": "금요일(16:00), 토요일(11:00,15:00), 일요일(14:00)",
+    "price": "전석 20,000원",
+    "age": "3세 이상",
+    "cast": "이채현, 이시은, 강민송, 김성호, 오승규, 정민규, 배성은 등",
+    "runtime": "",
+    "status": "공연예정",
+    "start": "2026-12-25",
+    "end": "2026-12-27",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308617_261209_151335.png",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "https://www.accf.or.kr/main/product/detail/ko/459",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "서양음악(클래식)",
+      "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF307365",
+    "apiId": "PF307365",
+    "category": "공연",
+    "subtype": "뮤지컬",
+    "title": "크리스마스 캐럴 [목포]",
+    "venue": "목포시민문화체육센터",
+    "venueId": null,
+    "district": "목포시",
+    "address": "전남광주통합특별시 목포시 부주로 312 (옥암동)",
+    "date": "2026-12-25 ~ 2026-12-26",
+    "time": "토요일(16:00), HOL(16:00)",
+    "price": "전석무료",
+    "age": "5세 이상",
+    "cast": "",
+    "runtime": "1시간 10분",
+    "status": "공연예정",
+    "start": "2026-12-25",
+    "end": "2026-12-26",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307365_261124_150424.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "http://www.ticketlink.co.kr/product/67099",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4503,7 +4582,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1745368",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서커스/마술",
@@ -4535,7 +4614,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014186",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -4567,11 +4646,43 @@
     "url": "http://www.ticketlink.co.kr/product/65581",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
       "전남"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF308543",
+    "apiId": "PF308543",
+    "category": "음악",
+    "subtype": "서양음악(클래식)",
+    "title": "서빛마루문예회관 명작콘서트, 송년음악회: 선율 (善律) (12월)",
+    "venue": "서빛마루문화예술회관",
+    "venueId": null,
+    "district": "서구",
+    "address": "전남광주통합특별시 서구 풍암공원로 30 (풍암동)",
+    "date": "2026-12-26 ~ 2026-12-26",
+    "time": "토요일(19:00)",
+    "price": "전석무료",
+    "age": "만 7세 이상",
+    "cast": "라현수, 김석훈, 홍지민, 조윤지, 손승범 등",
+    "runtime": "1시간 10분",
+    "status": "공연예정",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308543_261209_110811.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "http://www.ticketlink.co.kr/product/67550",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "서양음악(클래식)",
+      "광주"
     ]
   },
   {
@@ -4599,7 +4710,7 @@
     "url": "http://www.ticketlink.co.kr/product/66421",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서커스/마술",
@@ -4631,7 +4742,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1781079",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "한국음악(국악)",
@@ -4663,7 +4774,7 @@
     "url": "http://gjah.moonhwain.kr/rsvc/rsv_pm.html?b_id=gjah&p_idx=11",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4695,7 +4806,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017084",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -4727,7 +4838,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF305117",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -4759,7 +4870,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/263658",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4854,7 +4965,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1741288",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -4886,7 +4997,7 @@
     "url": "http://www.ticketlink.co.kr/product/67260",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4918,7 +5029,7 @@
     "url": "http://www.ticketlink.co.kr/product/66809",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -4950,7 +5061,7 @@
     "url": "http://www.ticketlink.co.kr/product/67247",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4982,7 +5093,7 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304965",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -4990,7 +5101,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-01",
+    "detailAt": "2026-12-09",
     "id": "kopis-PF307754",
     "apiId": "PF307754",
     "category": "공연",
@@ -5014,7 +5125,7 @@
     "url": "http://www.ticketlink.co.kr/product/67379",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "뮤지컬",
@@ -5046,7 +5157,7 @@
     "url": "http://www.ticketlink.co.kr/product/67501",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -5078,7 +5189,7 @@
     "url": "http://www.ticketlink.co.kr/product/66820",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -5110,7 +5221,7 @@
     "url": "http://www.ticketlink.co.kr/product/67094",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -5142,7 +5253,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015949",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "대중음악",
@@ -5174,11 +5285,75 @@
     "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF303731",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "공연",
       "서양음악(클래식)",
       "전남"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF306002",
+    "apiId": "PF306002",
+    "category": "공연",
+    "subtype": "서커스/마술",
+    "title": "어린이 서커스 쇼 [광주]",
+    "venue": "전남광주통합특별시 예술의전당 (구. 광주예술의전당)",
+    "venueId": "artcenter",
+    "district": "북구",
+    "address": "전남광주통합특별시 북구 북문대로 60 (운암동)",
+    "date": "2027-01-23 ~ 2027-01-23",
+    "time": "토요일(13:30,15:30)",
+    "price": "서커스석 30,000원, 저글링석 20,000원",
+    "age": "24개월 이상",
+    "cast": "",
+    "runtime": "55분",
+    "status": "공연예정",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306002_261110_150903.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "http://www.ticketlink.co.kr/product/66837",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "서커스/마술",
+      "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-09",
+    "id": "kopis-PF308394",
+    "apiId": "PF308394",
+    "category": "공연",
+    "subtype": "뮤지컬",
+    "title": "오즈의 마법사 [광주]",
+    "venue": "광주디자인센터",
+    "venueId": null,
+    "district": "북구",
+    "address": "전남광주통합특별시 북구 첨단과기로176번길 27 (오룡동)",
+    "date": "2027-01-23 ~ 2027-01-23",
+    "time": "토요일(11:00,14:00)",
+    "price": "현장판매 14,900원, 사전예약 9,900원",
+    "age": "전체 관람가",
+    "cast": "",
+    "runtime": "50분",
+    "status": "공연예정",
+    "start": "2027-01-23",
+    "end": "2027-01-23",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308394_261207_155403.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "https://booking.naver.com/booking/12/bizes/1791980",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-09",
+    "tags": [
+      "공연",
+      "뮤지컬",
+      "광주"
     ]
   },
   {
@@ -5213,7 +5388,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": "kdj",
-    "verified": "2026-12-08",
+    "verified": "2026-12-09",
     "tags": [
       "축제",
       "광주"
@@ -5243,7 +5418,7 @@
     "verified": "2026-10-02",
     "verify": "공식 운영시간·기본입장료·연락처 확인 완료",
     "source": "광주시립미술관 공식 홈페이지",
-    "url": "https://artmuse.gwangju.go.kr/",
+    "url": "https://gjartmuse.jeonnam-gwangju.go.kr/",
     "address": "광주광역시 북구 하서로 52",
     "tags": [
       "전시",
