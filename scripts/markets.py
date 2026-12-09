@@ -170,6 +170,48 @@ def _won(v):
     return v
 
 
+# 표준데이터 값이 공식 누리집과 다른 곳은 여기서 바로잡는다 (id 기준, 적힌 칸만 덮어씀).
+# 매주 표본 검사에서 틀린 것으로 확인된 곳을 추가해 나간다. 공식 누리집이 바뀌면 여기도 고칠 것.
+MUSEUM_FIXES = {
+    "mu-b2201ae494": {   # 신안 저녁노을미술관 (2026-12-09 신안군 1도1뮤지움 관람안내 확인)
+        "hours": "하절기(3~10월) 09:00–18:00 · 동절기(11~2월) 09:00–17:00 · 매표는 종료 1시간 전까지",
+        "closed": "매주 월요일",
+        "price": "분재공원 입장료에 포함 · 일반 5,000원 · 청소년·군인 3,000원 · 어린이 1,000원 (만 65세 이상 5,000원, 신안상품권 지급)",
+        "phone": "061-240-5442",
+        "url": "https://www.shinan.go.kr/home/museum/museum02/museum04_14/museum04_14_02",
+    },
+    "mu-ae64e8dbcd": {   # 신안 세계조개박물관 (2026-12-09 관람안내 확인)
+        "hours": "하절기(3~10월) 09:00–18:00 · 동절기(11~2월) 09:00–17:00 · 매표는 종료 1시간 전까지",
+        "closed": "매주 월요일",
+        "price": "어른 10,000원 · 청소년 5,000원 · 어린이 3,000원 · 신안군민·6세 이하·국가유공자·장애인 등 무료(증빙)",
+        "url": "https://www.shinan.go.kr/home/museum/museum03/museum05_13/museum05_13_02/page.wscms",
+    },
+    "mu-240a873bae": {   # 영암 농업박물관 (2026-12-09 jam.go.kr 관람안내 확인)
+        "address": "전남광주통합특별시 영암군 삼호읍 나불외도로 50",
+        "hours": "09:00–18:00 (입장 17:00까지)",
+        "closed": "매주 월요일 · 1월 1일 · 그 밖에 특별시장이 정하는 날 (대체공휴일에 따라 바뀔 수 있음)",
+        "price": "무료",
+        "phone": "061-462-2796",
+        "url": "https://www.jam.go.kr/kr/334/subview.do",
+    },
+    "mu-84385e5bde": {   # 담양 보임쉔 (2026-02-10 누리집 공지: 2026년부터 일·월 휴관)
+        "hours": "10:00–18:00",
+        "closed": "일요일·월요일 (2026년부터, 누리집 공지)",
+        "price": "무료",
+    },
+}
+
+
+def apply_museum_fixes(venues: list[dict]) -> list[dict]:
+    out = []
+    for v in venues:
+        fx = MUSEUM_FIXES.get(v.get("id"))
+        if fx:
+            v = {**v, **fx, "infoSource": (v.get("infoSource") or "") + " · 공식 누리집으로 정정"}
+        out.append(v)
+    return out
+
+
 def std_museums(existing: list[dict]) -> list[dict]:
     rows, fname = cl.read_csv_rows("박물관미술관구분", {})
     if rows is None:
@@ -253,6 +295,7 @@ def std_museums(existing: list[dict]) -> list[dict]:
             "verified": u.TODAY_ISO,
             "infoSource": f"전국박물관미술관정보표준데이터 ({p('데이터기준일자', 'referenceDate') or fname})",
         })
+    out = apply_museum_fixes(out)
     print(f"  박물관·미술관 표준데이터({fname}): 앱에 없던 곳 {len(out)}곳 추가", flush=True)
     return out
 
