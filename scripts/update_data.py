@@ -211,7 +211,8 @@ _FAILS = {}
 
 
 def log(*a):
-    print(*a, flush=True)
+    # 공개 저장소의 Actions 기록에도 인증키가 남지 않게, 찍기 전에 한 번 더 지운다
+    print(*(scrub(x) if isinstance(x, (str, BaseException)) else x for x in a), flush=True)
 
 
 def guarded(name, fn, *a, **k):
