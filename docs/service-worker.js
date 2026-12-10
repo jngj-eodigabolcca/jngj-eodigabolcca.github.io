@@ -3,25 +3,27 @@
    - 화면(index.html)과 일정 자료(data/*.json, embedded-data.js)는 "인터넷 먼저": 항상 최신을 보여주고, 안 되면 저장본
    - 아이콘·글꼴·지도 라이브러리는 "저장본 먼저": 두 번째부터 빨리 뜸
    - 지도 라이브러리·글꼴은 설치할 때 미리 저장 → 첫 방문 뒤 인터넷이 끊겨도 지도가 뜸
+   - 2026-12-10: 지도 라이브러리·글꼴은 바깥 서버가 아니라 이 저장소의 vendor/ 폴더에서 받음
    - 행사 사진 등 바깥 이미지는 저장하지 않음(용량 절약) */
-const VERSION = "v64-2026-10-26-ill";
+const VERSION = "v65-2026-12-10-vendor";
 const SHELL = `shell-${VERSION}`, DATA = `data-${VERSION}`, LIB = `lib-${VERSION}`;
 const SHELL_FILES = ["./", "./index.html", "./creaming.webp"];
 const LIB_FILES = [
-  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
-  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
-  "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css",
-  "https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js",
-  "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css",
+  "./vendor/leaflet-1.9.4/leaflet.css",
+  "./vendor/leaflet-1.9.4/leaflet.js",
+  "./vendor/markercluster-1.5.3/MarkerCluster.min.css",
+  "./vendor/markercluster-1.5.3/leaflet.markercluster.min.js",
+  "./vendor/pretendard-1.3.9/pretendard.min.css",
+  "./vendor/fonts/black-han-sans/black-han-sans.css",
+  "./vendor/fonts/jua/jua.css",
 ];
-const LIB_HOSTS = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     await caches.open(SHELL).then(c => c.addAll(SHELL_FILES));
     // 라이브러리는 하나가 실패해도 설치는 계속 (페이지가 처음 쓸 때 다시 저장됨)
     const lib = await caches.open(LIB);
-    await Promise.allSettled(LIB_FILES.map(u => fetch(u, { mode: "no-cors" }).then(r => (r.ok || r.type === "opaque") && lib.put(u, r))));
+    await Promise.allSettled(LIB_FILES.map(u => fetch(u).then(r => r.ok && lib.put(u, r))));
     await self.skipWaiting();
   })());
 });
@@ -66,12 +68,12 @@ self.addEventListener("fetch", e => {
     e.respondWith(networkFirst(req, DATA));
     return;
   }
-  if (same && /\.(png|webp|svg)$|manifest\.webmanifest$/.test(url.pathname)) {
-    e.respondWith(cacheFirst(req, SHELL));
+  if (same && /\/vendor\//.test(url.pathname)) {        // 글꼴·지도 라이브러리 (vendor 폴더, 버전별 폴더라 내용이 안 바뀜)
+    e.respondWith(cacheFirst(req, LIB));
     return;
   }
-  if (LIB_HOSTS.includes(url.hostname)) {                 // 글꼴·지도 라이브러리
-    e.respondWith(cacheFirst(req, LIB));
+  if (same && /\.(png|webp|svg)$|manifest\.webmanifest$/.test(url.pathname)) {
+    e.respondWith(cacheFirst(req, SHELL));
     return;
   }
   // 그 밖(행사 사진, 날씨, 지도 타일 등)은 브라우저 기본 동작

@@ -93,6 +93,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script id="security20261110">
 /* 2026-11-10 보안 강화 (공공기관 운영 대비) — 이 블록만 지우면 원래대로
+   (2026-12-10: 지도 프로그램·글꼴을 vendor/ 폴더에 직접 넣어, 바깥 글꼴·프로그램 서버 주소는 정책에서 뺌)
    ① 콘텐츠 보안 정책(CSP): 정해 둔 곳에서만 코드·글꼴·자료를 받게 함. 사진은 여러 기관 누리집에서 오므로 https는 모두 허용
       (GitHub Pages는 서버 헤더를 못 바꿔서 <meta>로 넣음. 내 컴퓨터에서 파일을 바로 열 때(file:)는 내장 자료가 막히지 않게 적용하지 않음)
    ② 다른 사이트가 이 앱을 몰래 자기 화면 안(iframe)에 넣어 누르게 하는 것(클릭재킹) 막기 */
@@ -100,9 +101,9 @@
   if (location.protocol === "https:") {
     var csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js https://gc.zgo.at/count.js",
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com",
-      "font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net",
+      "script-src 'self' 'unsafe-inline' https://gc.zgo.at/count.js",
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self' data:",
       "img-src 'self' data: blob: https:",
       "connect-src 'self' https://jngj-eodigabolcca.github.io https://api.open-meteo.com https://air-quality-api.open-meteo.com https://wttr.in https://photon.komoot.io https://gc.zgo.at https://*.goatcounter.com",
       "media-src 'self' https:",
@@ -137,10 +138,10 @@
 <link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<!-- 글꼴은 이 저장소의 vendor/ 폴더에 직접 넣어 둔 파일을 씀 (바깥 서버에 기대지 않음) -->
+<link rel="stylesheet" href="vendor/pretendard-1.3.9/pretendard.min.css">
+<link rel="stylesheet" href="vendor/fonts/black-han-sans/black-han-sans.css">
+<link rel="stylesheet" href="vendor/fonts/jua/jua.css">
 <title>오늘, 전남광주 어디 가볼까?</title>
 
 <script>
@@ -10213,18 +10214,20 @@ function popupHtml(layer, x) {
 }
 const approxNote = x => x && x.approx ? `<br><small style="color:#b87414">📍 대략 위치예요 · 정확한 길은 길찾기로</small>` : "";
 /* 지도 프로그램(Leaflet)은 처음부터 받지 않고, 지도 탭이나 결과 창의 미니 지도가 처음 필요할 때 한 번만 받는다 */
-const LEAFLET_CDN = "https://cdnjs.cloudflare.com/ajax/libs/";
+/* 2026-12-10: 지도 프로그램은 이 저장소의 vendor/ 폴더에 넣어 둔 파일을 씀 */
+const LEAFLET_CDN = "vendor/";
 let LEAFLET_P = null;
 function loadLeaflet() {
   if (window.L && window.L.markerClusterGroup) return Promise.resolve(true);
   if (LEAFLET_P) return LEAFLET_P;
-  // 2026-11-10 보안: Leaflet 본체는 leafletjs.com에 공개된 무결성 값(SRI)으로 확인한 뒤에만 실행. 핀 묶음 플러그인은 공개 값이 없어 그대로 받음
-  const SRI = { "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css": "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js": "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" };
-  const full = p => /^https:/.test(p) ? p : LEAFLET_CDN + p;
-  const css = href => new Promise(res => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = full(href); if (SRI[l.href]) { l.integrity = SRI[l.href]; l.crossOrigin = "anonymous" } l.onload = l.onerror = () => res(); document.head.appendChild(l) });
-  const js = src => new Promise((res, rej) => { const t = document.createElement("script"); t.src = full(src); if (SRI[t.src]) { t.integrity = SRI[t.src]; t.crossOrigin = "anonymous" } t.onload = res; t.onerror = rej; document.head.appendChild(t) });
-  LEAFLET_P = Promise.all([css("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"), css("leaflet.markercluster/1.5.3/MarkerCluster.min.css"), js("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js")])
-    .then(() => js("leaflet.markercluster/1.5.3/leaflet.markercluster.min.js").catch(() => {}))   // 핀 묶음은 없어도 지도는 뜸
+  // 2026-11-10 보안: Leaflet 본체는 leafletjs.com에 공개된 무결성 값(SRI)으로 확인한 뒤에만 실행 (저장소에 넣은 파일도 같은 값인지 확인)
+  const SRI = { "vendor/leaflet-1.9.4/leaflet.css": "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", "vendor/leaflet-1.9.4/leaflet.js": "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" };
+  const full = p => LEAFLET_CDN + p;
+  const useSri = /^https?:$/.test(location.protocol);   // 파일을 더블클릭해서 열 때(file:)는 무결성 확인이 동작하지 않아 건너뜀
+  const css = href => new Promise(res => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = full(href); if (useSri && SRI[full(href)]) { l.integrity = SRI[full(href)] } l.onload = l.onerror = () => res(); document.head.appendChild(l) });
+  const js = src => new Promise((res, rej) => { const t = document.createElement("script"); t.src = full(src); if (useSri && SRI[full(src)]) { t.integrity = SRI[full(src)] } t.onload = res; t.onerror = rej; document.head.appendChild(t) });
+  LEAFLET_P = Promise.all([css("leaflet-1.9.4/leaflet.css"), css("markercluster-1.5.3/MarkerCluster.min.css"), js("leaflet-1.9.4/leaflet.js")])
+    .then(() => js("markercluster-1.5.3/leaflet.markercluster.min.js").catch(() => {}))   // 핀 묶음은 없어도 지도는 뜸
     .then(() => !!window.L)
     .catch(() => { LEAFLET_P = null; return false });   // 실패하면 다음에 다시 시도
   return LEAFLET_P;
@@ -13416,7 +13419,7 @@ window.openPrivacy = function(){
   <p>방문자 수와 일부 기능 이용 횟수를 파악하기 위해 <b>GoatCounter</b>를 사용합니다. 쿠키 없이 집계하도록 구성되어 있지만, 외부 서비스는 접속 IP·브라우저 정보 및 방문 페이지나 기능 이벤트 정보를 처리할 수 있어요. 앱에서 제보·후기 자유입력 문장을 전송하는 기능은 두지 않았습니다.</p>
   <h4>4. 화면을 그리는 데 쓰는 외부 서비스</h4>
   <p>아래 서비스에 요청이 갈 때 일반 웹사이트처럼 접속 주소(IP)와 브라우저 정보가 함께 전달될 수 있어요. 개인 찜 목록이나 GPS 정밀좌표를 앱에서 직접 API 요청에 포함하지 않습니다. 지도 이용 시 표시하는 지도 범위가 외부 지도 제공자에게 알려질 수 있습니다.</p>
-  <ul><li>날씨·대기질: Open-Meteo (선택 지역 등에 대응하는 조회 좌표 사용)</li><li>지도·지도 타일: OpenStreetMap 및 지도 화면에서 선택한 다른 제공자(예: Esri), 장소 주소 검색·좌표 확인 서비스</li><li>글꼴·지도 프로그램: jsDelivr, cdnjs 등 외부 제공 서버</li><li>사진: 한국관광공사·한국문화정보원·각 기관 누리집 등 원 출처 (원 출처 사정으로 안 보일 수 있어요)</li><li>자세한 정보 제보: 외부 GitHub 페이지로 이동하는 경우 GitHub의 별도 처리방침 적용</li></ul>
+  <ul><li>날씨·대기질: Open-Meteo (선택 지역 등에 대응하는 조회 좌표 사용)</li><li>지도·지도 타일: OpenStreetMap 및 지도 화면에서 선택한 다른 제공자(예: Esri), 장소 주소 검색·좌표 확인 서비스</li><li>글꼴·지도 프로그램: 이 앱과 같은 서버에 함께 넣어 두어 외부 제공 서버에 접속하지 않음</li><li>사진: 한국관광공사·한국문화정보원·각 기관 누리집 등 원 출처 (원 출처 사정으로 안 보일 수 있어요)</li><li>자세한 정보 제보: 외부 GitHub 페이지로 이동하는 경우 GitHub의 별도 처리방침 적용</li></ul>
   <p>이 안내는 HTML에서 확인한 주요 외부 연결을 설명한 것으로, 외부 제공자의 실제 서버 로그 보관기간이나 처리 방식까지 확인했다는 뜻은 아닙니다.</p>
   <h4>5. 한 줄 후기</h4>
   <p>'후기'에서는 선택한 만족도와 기능 분류만 GoatCounter에 기록합니다. 자유입력 글은 수집하지 않습니다.</p>
