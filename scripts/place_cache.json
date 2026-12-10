@@ -7833,6 +7833,8 @@
     "lat": 34.776576,
     "lng": 126.459074,
     "geoSrc": "OpenStreetMap(이름)",
-    "checked": "2026-12-10"
+    "checked": "2026-12-10",
+    "imgTried": "2026-12-10",
+    "imgTriedV": 2
   }
 }
