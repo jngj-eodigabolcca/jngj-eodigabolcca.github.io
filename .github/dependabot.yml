@@ -1,0 +1,9 @@
+# GitHub Actions 부품(checkout, setup-python 등)에 보안 업데이트가 나오면
+# 매주 한 번 '업데이트 제안(Pull request)'을 자동으로 만들어 줍니다. 내용 확인 후 병합만 하면 돼요.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
