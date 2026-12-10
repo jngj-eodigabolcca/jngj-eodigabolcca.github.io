@@ -34,7 +34,7 @@ jobs:
       run: ${{ steps.check.outputs.run }}
     steps:
       - name: meta.json 만 가져오기
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: docs/data/meta.json
           sparse-checkout-cone-mode: false
@@ -76,7 +76,7 @@ jobs:
 
     steps:
       - name: 저장소 파일 가져오기
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Python 준비
         uses: actions/setup-python@v5
