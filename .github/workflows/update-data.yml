@@ -14,9 +14,9 @@ on:
     # 이미 최근에 업데이트됐으면 아래 '최근 업데이트 확인'에서 바로 끝나요.
     - cron: "40 2,11 * * *"
 
+# 기본은 읽기만. 자료를 저장(커밋)하는 update 작업에만 쓰기 권한을 준다
 permissions:
-  contents: write
-  issues: read
+  contents: read
 
 # 같은 시간에 두 번 돌지 않게 (손으로 '실행'을 누른 것과 예약 실행이 겹칠 때)
 concurrency:
@@ -38,6 +38,7 @@ jobs:
         with:
           sparse-checkout: docs/data/meta.json
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: 최근 업데이트 확인
         id: check
@@ -66,6 +67,9 @@ jobs:
     needs: check
     if: needs.check.outputs.run == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: read
     timeout-minutes: 90
     env:
       PYTHONUNBUFFERED: "1"   # 진행 상황이 Actions 화면에 바로바로 보이게
