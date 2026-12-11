@@ -503,6 +503,46 @@ def merge_pet_places(manual: list) -> list:
     return out
 
 
+
+# ───────── 💰 착한가격업소 지도 좌표 (2026-12-11) ─────────
+# update_data.py 가 만든 docs/data/goodprice.json 에 좌표만 채운다. 관광공사는 쓰지 않고(호출 한도 보호) OpenStreetMap 만.
+# 주소(도로명+건물번호)가 정확히 맞는 곳을 먼저, 안 되면 이름+같은 구·시·군. 못 찾으면 핀 없이 둔다(잘못된 핀보다 낫다).
+GP_MAX_LOOKUPS = 150        # 한 번 실행에 새로 찾는 곳 (1곳에 최대 2번 조회 · 약 5분)
+
+
+def fill_goodprice_coords(cache: dict, deadline: float) -> dict:
+    path = u.DATA_DIR / "goodprice.json"
+    gp = u.read_json(path, None)
+    if not isinstance(gp, dict) or not gp.get("items"):
+        return {}
+    looked = filled = 0
+    out = []
+    for x in gp["items"]:
+        key = "gp|" + re.sub(r"\s+", "", (x.get("name") or "") + "|" + (x.get("address") or ""))
+        hit = cache.get(key)
+        stale = hit and hit.get("miss") and (
+            datetime.strptime(u.TODAY_ISO, "%Y-%m-%d") - datetime.strptime(hit["miss"], "%Y-%m-%d")).days >= RETRY_MISS_DAYS
+        if (hit is None or stale) and looked < GP_MAX_LOOKUPS and time.time() < deadline and osm_calls < MAX_OSM_LOOKUPS:
+            looked += 1
+            q = dict(x)
+            # OpenStreetMap 은 통합특별시 이름을 아직 몰라서 옛 이름으로 묻는다
+            q["address"] = re.sub(r"^전남광주(?:통합)?특별시\s+", "광주광역시 " if x.get("district") in u.GJ_GU else "전라남도 ", x.get("address") or "")
+            try:
+                found = osm_find(q)
+                hit = {**found, "checked": u.TODAY_ISO} if found else {"miss": u.TODAY_ISO}
+                cache[key] = hit
+            except Temporary:
+                pass                                    # 다음 실행 때 다시
+        y = dict(x)
+        if hit and not hit.get("miss") and hit.get("lat") and near_district(hit["lat"], hit["lng"], x.get("district")):
+            y["lat"], y["lng"], y["geoSrc"] = hit["lat"], hit["lng"], hit.get("geoSrc", "")
+            filled += 1
+        out.append(y)
+    gp["items"] = out
+    u.write_json(path, gp)
+    return {"total": len(out), "with_coords": filled, "looked_up": looked}
+
+
 def main():
     data = u.embedded_data()
     if not data:
@@ -598,6 +638,10 @@ def main():
             "with_image": sum(1 for y in out if y.get("image")),
         }
 
+    try:                                    # 💰 착한가격업소 좌표 (장소 목록을 다 본 뒤 남은 시간으로)
+        stats["goodprice"] = fill_goodprice_coords(cache, deadline + 5 * 60)
+    except Exception as ex:
+        print(f"  ⚠ 착한가격업소 좌표 채우기 실패 (무시하고 계속): {u.scrub(ex)}", flush=True)
     u.write_json(CACHE_FILE, cache)
 
     meta = u.read_json(u.OUT_META, {})

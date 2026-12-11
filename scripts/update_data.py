@@ -1899,6 +1899,186 @@ def build_kidscafes():
     write_json(OUT_KIDSCAFES, {"updated": TODAY_ISO, "source": "행정안전부 지방행정 인허가(기타유원시설업) · 행정안전부 어린이놀이시설 정보 · " + fname, "items": items})
     return len(items), f"키즈카페 {len(items)}곳 (인허가 {n_csv} + {pfc_note})"
 
+# ───────── 💰 착한가격업소 (2026-12-11) ─────────
+# 자료: 공공데이터포털 「전남광주통합특별시_착한가격업소 현황」(data.go.kr 3041840, 반기)
+#       또는 「행정안전부_착한가격업소 현황/등록현황」(3045247 · 15172358, 분기)
+#   → CSV 나 엑셀(.xlsx) 파일을 받아 저장소 맨 바깥에 올리면 됨 (파일 이름 상관없음)
+#   첫 줄에 '업소명'과 '가격1'(또는 '착한가격메뉴 가격1')이 있으면 알아본다. 광주·전남 것만 쓴다.
+#   새 파일이 나오면 새로 올리기만 하면 됨 (가장 최근에 올린 파일을 씀). 파일이 없으면 지난 결과를 그대로 둔다.
+# 결과: docs/data/goodprice.json (앱 '착한가격업소' 화면). 지도 좌표는 enrich_places.py 가 주소로 찾아 채운다.
+OUT_GOODPRICE = DATA_DIR / "goodprice.json"
+
+
+def _xlsx_rows(raw: bytes):
+    """엑셀(.xlsx) 첫 시트를 표(줄 목록)로 읽는다. 따로 설치할 것 없이 표준 기능만 사용."""
+    import zipfile
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        names = z.namelist()
+        shared = []
+        if "xl/sharedStrings.xml" in names:
+            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns):
+                shared.append("".join(t.text or "" for t in si.iter("{%s}t" % ns["m"])))
+        sheets = sorted(n for n in names if re.match(r"xl/worksheets/sheet\d+\.xml$", n))
+        if not sheets:
+            return []
+        root = ET.fromstring(z.read(sheets[0]))
+    rows = []
+    for r in root.iter("{%s}row" % ns["m"]):
+        cells = {}
+        for c in r.findall("m:c", ns):
+            ref = c.get("r", "")
+            col = 0
+            for ch in re.match(r"[A-Z]*", ref).group(0):
+                col = col * 26 + ord(ch) - 64
+            t = c.get("t")
+            v = c.find("m:v", ns)
+            if t == "s" and v is not None:
+                val = shared[int(v.text)]
+            elif t == "inlineStr":
+                val = "".join(x.text or "" for x in c.iter("{%s}t" % ns["m"]))
+            else:
+                val = v.text if v is not None and v.text else ""
+                if re.fullmatch(r"-?\d+\.0", val):
+                    val = val[:-2]
+            cells[col - 1 if col else len(cells)] = str(val).strip()
+        if cells:
+            rows.append([cells.get(i, "") for i in range(max(cells) + 1)])
+    return rows
+
+
+def _gp_files():
+    """착한가격업소 표(CSV·엑셀) 중 가장 최근에 올린 것 → (파일이름, [딕셔너리 줄])"""
+    cands = []
+    for d in (ROOT / "raw", ROOT):
+        if not d.exists():
+            continue
+        for f in list(d.glob("*.csv")) + list(d.glob("*.xlsx")):
+            raw = f.read_bytes()
+            table = []
+            try:
+                if f.suffix.lower() == ".xlsx":
+                    table = _xlsx_rows(raw)
+                else:
+                    text = None
+                    for enc in ("utf-8-sig", "cp949", "euc-kr"):
+                        try:
+                            text = raw.decode(enc); break
+                        except UnicodeDecodeError:
+                            continue
+                    if text and "업소명" in text.split("\n", 1)[0]:
+                        table = list(csv.reader(io.StringIO(text)))
+            except Exception:
+                continue
+            # 제목 줄이 맨 위가 아닐 수도 있어서(엑셀 표 위에 제목·기준일이 있는 경우) 앞 10줄에서 찾는다
+            for i, row in enumerate(table[:10]):
+                head = [re.sub(r"\s+", " ", str(h)).strip() for h in row]
+                joined = " ".join(head)
+                if any(h in ("업소명", "상호명", "업소 명") for h in head) and re.search(r"가격|주요품목", joined):
+                    recs = [dict(zip(head, [str(x).strip() for x in r])) for r in table[i + 1:] if any(str(x).strip() for x in r)]
+                    cands.append((f.stat().st_mtime, f.name, recs))
+                    break
+    if not cands:
+        return None, []
+    cands.sort(key=lambda c: c[0], reverse=True)
+    return cands[0][1], cands[0][2]
+
+
+def _gp_pick(r, *names):
+    for n in names:
+        for k, v in r.items():
+            if k.replace(" ", "") == n.replace(" ", "") and str(v).strip():
+                return str(v).strip()
+    return ""
+
+
+def _gp_price(v):
+    s = re.sub(r"[^\d]", "", str(v or ""))
+    return int(s) if s and 0 < int(s) < 10_000_000 else None
+
+
+GP_TAGS = [("주차", ("주차여부", "주차")), ("포장", ("포장여부", "포장")), ("배달", ("배달여부", "배달")), ("예약", ("예약여부", "예약")),
+           ("단체", ("단체이용 가능여부", "단체이용가능여부")), ("와이파이", ("무선인터넷 제공여부", "무선인터넷제공여부")),
+           ("반려동물", ("반려동물 동반여부", "반려동물동반여부")), ("유아시설", ("유아시설여부",)),
+           ("장애인 편의", ("장애인 편의시설여부", "장애인편의시설여부")), ("임산부 우대", ("임산부 우대여부", "임산부우대여부")),
+           ("지역화폐", ("지역화폐(지류형)", "지역화폐(모바일형)", "지역화폐(카드형)"))]
+GP_DISTRICTS = set(GJ_GU) | {"담양군", "화순군", "나주시", "장성군", "순천시", "여수시", "광양시", "보성군", "구례군", "곡성군", "고흥군",
+                              "목포시", "무안군", "신안군", "영암군", "해남군", "진도군", "완도군", "강진군", "장흥군", "함평군", "영광군"}
+GP_TOWN = {"삼향읍": "무안군", "청계면": "무안군", "일로읍": "무안군", "무안읍": "무안군", "현경면": "무안군", "망운면": "무안군", "해제면": "무안군", "운남면": "무안군", "몽탄면": "무안군"}
+
+
+def _gp_phone(v):
+    v = (v or "").strip()
+    if re.fullmatch(r"0\d{1,3}-\d{3,4}-\d{4}", v):
+        return v
+    return _kc_phone(v)
+
+
+GP_SIDO = re.compile(r"^\s*(전남광주통합특별시|전남광주특별시|광주광역시|광주시|광주|전라남도|전남)\s*")
+
+
+def build_goodprice():
+    fname, recs = _gp_files()
+    if not fname:
+        return None, "착한가격업소 파일 없음 (지난 결과 유지)"
+    items, seen = [], set()
+    for r in recs:
+        name = re.sub(r"\s+", " ", _gp_pick(r, "업소명", "상호명", "업소 명"))
+        addr = re.sub(r"\s+", " ", _gp_pick(r, "주소", "도로명주소", "소재지", "업소주소"))
+        sido = _gp_pick(r, "시도", "광역")
+        gu = _gp_pick(r, "시군구", "시군", "기초", "자치구")
+        if not name:
+            continue
+        where = " ".join(x for x in (sido, gu, addr) if x)
+        if sido and not in_region(sido):
+            continue
+        if not sido and addr and GP_SIDO.match(addr) is None and not gu:
+            continue
+        if re.search(r"경기도|경기\s*광주", where) or not (in_region(where) or gu):
+            continue
+        g = re.sub(r"^(광주광역시|광주시|광주|전라남도|전남|전남광주통합특별시)\s*", "", gu).strip()
+        district = g if g in GJ_GU else (district_from_addr(where) or g)
+        if district not in GP_DISTRICTS:
+            district = ""
+        if not district:                                   # '…특별시 삼향읍 …'처럼 시·군이 빠진 주소
+            mm = re.search(r"([가-힣]{1,4}(?:읍|면))(?=\s)", addr)
+            district = GP_TOWN.get(mm.group(1), "") if mm else ""
+            if district and addr:
+                addr = re.sub(r"^((?:전남광주통합특별시|전남광주특별시|전라남도|전남)\s+)", r"\1" + district + " ", addr)
+        if not district:
+            continue
+        # 주소 앞에 시·도가 빠져 있으면 붙여서 (지도 찾기·권역 나누기가 정확해지게)
+        full = addr
+        if addr and not GP_SIDO.match(addr):
+            full = ("광주광역시 " if district in GJ_GU else "전라남도 ") + (addr if addr.startswith(district) else f"{district} {addr}")
+        menus = []
+        for i in range(1, 7):
+            one = ("주요품목", "대표메뉴", "착한가격메뉴", "메뉴") if i == 1 else ()      # 착한가격업소 누리집 엑셀: 품목·가격이 한 칸씩
+            m = _gp_pick(r, f"메뉴{i}", f"착한가격메뉴 품목{i}", f"착한가격품목{i}", f"품목{i}", f"대표메뉴{i}", f"주요품목{i}", *one)
+            p = _gp_price(_gp_pick(r, f"가격{i}", f"착한가격메뉴 가격{i}", f"착한가격{i}", *(("가격", "착한가격") if i == 1 else ())))
+            if m:
+                menus.append({"n": re.sub(r"\s+", " ", m)[:40], "p": p})
+        kind = _gp_pick(r, "업종2(세분류)", "업종명", "업종", "업종1(대분류)", "구분") or "기타"
+        tags = [t for t, cols in GP_TAGS if any(_gp_pick(r, c).upper() in ("O", "Y", "○", "●", "예") for c in cols)]
+        key = re.sub(r"\s+", "", name + full)
+        if key in seen:
+            continue
+        seen.add(key)
+        items.append({
+            "id": "gp-" + hashlib.sha1(key.encode("utf-8")).hexdigest()[:10],
+            "name": name[:60], "kind": kind[:20], "district": district, "address": full[:120],
+            "phone": _gp_phone(_gp_pick(r, "연락처", "업소 전화번호", "업소전화번호", "전화번호", "전화")), "menus": menus[:6], "tags": tags,
+        })
+    if not items:
+        return 0, f"{fname}: 광주·전남 업소를 못 찾음 (지난 결과 유지)"
+    m = re.search(r"(20\d{2})[.\-_]?(\d{2})[.\-_]?(\d{2})", fname)
+    m2 = re.search(r"(?<!\d)(\d{2})\.(\d{1,2})\.?\s*기준", fname)        # '…현황26.12.기준.xlsx'
+    basis = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else (f"20{m2.group(1)}-{int(m2.group(2)):02d}" if m2 else "")
+    items.sort(key=lambda v: (v["district"], v["name"]))
+    write_json(OUT_GOODPRICE, {"updated": TODAY_ISO, "basis": basis,
+                               "source": "착한가격업소 현황 (행정안전부·지자체 지정) · " + fname, "items": items})
+    return len(items), f"착한가격업소 {len(items)}곳 ({fname})"
+
 PFC_URL = "https://apis.data.go.kr/1741000/pfc3/getPfctInfo3"
 PFC_PLACES = [("A013", "놀이제공영업소"), ("A004", "식품접객업소")]
 PFC_FOOD_OK = re.compile(r"키즈|키카|kids|놀이터|놀이카페|플레이|play|점핑|점프|방방|트램|바운스|볼풀|어린이|아이|베이비|팡팡|랜드|파크", re.I)
@@ -2287,6 +2467,13 @@ def main():
         meta["kidscafes"] = {"count": n_kc or 0, "message": kc_note}
     except Exception as e:
         meta["kidscafes"] = {"count": 0, "message": scrub(f"키즈카페 만들기 실패 ({str(e)[:120]})")}
+    try:                                             # 💰 착한가격업소 (파일이 있을 때만)
+        n_gp, gp_note = build_goodprice()
+        if n_gp is not None:
+            meta["goodprice"] = {"count": n_gp, "message": gp_note}
+        log(f"✔ {gp_note}")
+    except Exception as e:
+        meta["goodprice"] = {"count": 0, "message": scrub(f"착한가격업소 만들기 실패 ({str(e)[:120]})")}
     try:
         n_sh, sh_note = build_shelters()
         meta["shelters"] = {"count": n_sh or 0, "message": sh_note}
