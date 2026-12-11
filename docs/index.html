@@ -4017,7 +4017,7 @@ html.bigText body h3.libHead .libSub{white-space:normal;font-size:15px!important
 html.bigText body #decideNow h2 .dhSub{font-size:1em}   /* 글자 크게 보기: 줄이지 않고 크게 (넘치면 줄바꿈) */   /* '조건 몇 개만…' 늘 한 줄 (좁은 폰·글자 크게 보기에서도) */
 /* 2026-11-06: 먹을 곳은 지우지 않고 '나들이에 곁들이는 정보'로 위치만 낮춤
    - 맛집·빵집·반려견 카페 묶음 줄은 먹을 곳 계열 화면 위에서만 보임 (홈에서는 숨김 그대로) */
-html body[data-tab="food"] #foodQuick,html body[data-tab="bakeries"] #foodQuick,html body[data-tab="cafes"] #foodQuick{display:block!important;margin:4px 0 10px!important}
+html body[data-tab="food"] #foodQuick,html body[data-tab="goodprice"] #foodQuick,html body[data-tab="bakeries"] #foodQuick,html body[data-tab="cafes"] #foodQuick{display:block!important;margin:4px 0 10px!important}
 
 /* ── 2026-11-06: 첫 화면 버튼 세로 줄이기 ──
    '오늘 밤 코스 골라줘'와 일정·나들이·동네 도서관·먹을 곳 칸이 위아래 여백(14px·12px)이 겹쳐 너무 길었음 */
@@ -5388,6 +5388,26 @@ html body .hasFoldIn>.foldIn:focus-visible{outline:3px solid #f39a25;outline-off
 <style id="kcPrice20261118">
 html body .kcCard .kcPriceNote{display:block;font-size:12px;color:var(--muted,#6b7486);margin-top:2px}
 </style>
+<style id="goodPrice20261211">
+/* 💰 착한가격업소 카드 (2026-12-11) */
+html body .gpCard h3{margin:6px 0 4px}
+html body .gpTags{display:block;margin:0 0 6px;font-size:12.5px;color:var(--muted,#5b6575)}
+html body .gpLinkBar{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 14px;padding:11px 14px;border-radius:16px;border:1.5px solid #f0d48f;background:#fff8e6;color:#4a3200;text-align:left;cursor:pointer;font:inherit}
+html body .gpLinkBar>i{font-style:normal;font-size:22px}html body .gpLinkBar>span{flex:1;display:flex;flex-direction:column;gap:2px}
+html body .gpLinkBar b{font-size:15px}html body .gpLinkBar small{font-size:12.5px;color:#7a5a1c}html body .gpLinkBar em{font-style:normal;font-size:22px;color:#b07a10}
+html[data-theme="dark"] body .gpLinkBar{background:#2b2412;border-color:#5a4720;color:#ffe7b0}
+html[data-theme="dark"] body .gpLinkBar small{color:#e5c98a}
+html body .gpMenus{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+html body .gpMenus span{display:inline-flex;align-items:baseline;gap:5px;padding:6px 10px;border-radius:999px;background:#eef7f1;color:#1f4d36;border:1px solid #cfe6d8;font-size:13px;font-weight:700}
+html body .gpMenus span b{color:#0b6b43;font-weight:900}
+html body .kind.k-gp{background:#fff4d6;color:#7a4a00;border-color:#f0d48f}
+html body .gpBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body .gpBar .gpSearch{flex:1 1 180px;min-width:0;min-height:40px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:#fff;color:inherit}
+html[data-theme="dark"] body .gpMenus span{background:#1f2d26;color:#d6eadf;border-color:#2f4a3c}
+html[data-theme="dark"] body .gpMenus span b{color:#7fe0b0}
+html[data-theme="dark"] body .kind.k-gp{background:#3a2f14;color:#ffd98a;border-color:#5a4720}
+html[data-theme="dark"] body .gpBar .gpSearch{background:#202020}
+</style>
 <style id="careGu20261118">
 html body .careGuRow{margin:2px 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 html body .careGu{position:relative;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#eef7f4;border:1px solid #cfe5dd;color:#134e4a;font:700 12px/1.4 Pretendard,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
@@ -5688,6 +5708,7 @@ html body .hero .heroStats button strong.numEmpty{font-size:12px!important;font-
     <b>나들이 길에 한 끼 · 쉬어 갈 곳</b>
     <div class="foodQuickBtns">
       <button type="button" onclick="showTab('food')">🍲 맛집</button>
+      <button type="button" onclick="showTab('goodprice')">💰 착한가격</button>
       <button type="button" onclick="showTab('bakeries')">🥐 빵지순례</button>
       <button type="button" onclick="showTab('cafes')">🐶 멍카페</button>
     </div>
@@ -5763,6 +5784,7 @@ html body .hero .heroStats button strong.numEmpty{font-size:12px!important;font-
 <section id="museumsView" class="view hidden"></section>
 <section id="foodView" class="view hidden"></section>
 <section id="bakeriesView" class="view hidden"></section>
+<section id="goodpriceView" class="view hidden"></section>
 <section id="marketsView" class="view hidden"></section>
 <section id="mapView" class="view hidden">
  <div class="sectionHead"><div><span class="eyebrow">MAP</span><h2 id="mapTitle">광주 지도<small>핀을 누르면 정보가 나와요 · 위에서 보고 싶은 것만 골라보쇼</small></h2></div><span id="mapCount"></span></div>
@@ -5818,6 +5840,7 @@ document.documentElement.style.setProperty("--creaming", `url("${CREAMING_SRC}")
 document.querySelectorAll(".logo img, img.navHomeIcon").forEach(img => { const swap = () => { img.src = CREAMING_SRC; img.style.objectFit = "contain"; img.style.padding = "3px" }; if (img.complete && !img.naturalWidth) swap(); else img.addEventListener("error", swap, { once: true }) });   // 아이콘 파일이 없거나 이미 실패했어도 크리밍으로
 document.querySelectorAll(".js-creaming-src").forEach(img=>{img.src=CREAMING_SRC;});
 /* 광주 LIFE MAP v3 — 일정(자동수집) · 미술관/박물관 · 광주맛집 · 지도 · 영화 · 카페 */
+let GOODPRICE = [], GP_INFO = {};   // 💰 착한가격업소 (docs/data/goodprice.json · 2026-12-11)
 let KIDSCAFES = [];   // 🧸 키즈카페 (docs/data/kidscafes.json · 2026-11-16)
 let FLAGS = {}, PROGRAMS = [], LIBS = [], ANNUAL = [], EVENTS = [], CAFES = [], CINEMAS = [], VENUES = [], FOOD = [], BAKERIES = [], STAYS = [], META = null;
 let FILTER = "전체", PLACE_KIND = "전체", FOOD_GU = "전체", MAP = null, MAP_LAYERS = {}, MAP_READY = false;
@@ -6519,6 +6542,7 @@ function applyRegion() {
   CAFES = ALL.CAFES.filter(inRegion); CINEMAS = ALL.CINEMAS.filter(inRegion); STAYS = ALL.STAYS.filter(inRegion);
   PROGRAMS = (ALL.PROGRAMS || []).filter(inRegion); LIBS = (ALL.LIBS || []).filter(inRegion);
   KIDSCAFES = (ALL.KIDSCAFES || []).filter(inRegion);
+  GOODPRICE = (ALL.GOODPRICE || []).filter(inRegion);
 }
 function regionCount(r) { const keep = REGION; REGION = r; const n = ALL.EVENTS.filter(inRegion).length + ALL.VENUES.filter(inRegion).length; REGION = keep; return n }
 function renderRegionBar() {
@@ -6580,7 +6604,7 @@ function renderAll() {
   // 자료를 못 불러와 0이면 고장처럼 보이지 않게 — 로 표시
   setTileNum($("#eventNum"), EVENTS.length || null); setTileNum($("#placeNum"), VENUES.length || null); updateLibTile(); updateFoodTile();
   renderRegionBar(); renderHomeBar(); renderQuick(); renderOriginBars();
-  renderMeta(); try { renderNoticeBoard() } catch (e) {} renderNowStart(); renderNowShow(); renderToday(); renderEvents(); lazyView("placesView", renderPlaces); try { renderKidsQuick() } catch (e) {} lazyView("kidsView", renderKids);   /* 2026-12-08: 홈 '아이랑' 칸의 작은 버튼 3개는 홈에 있으니 바로 그림 (아이 화면은 늦게 그려도 됨) */ lazyView("stagesView", renderStages); renderPopShows(); renderDailyBrief(); renderDeadlineRush(); renderDecisionWeather(); lazyView("galleriesView", () => renderVenueTab("galleries")); lazyView("museumsView", () => renderVenueTab("museums")); lazyView("foodView", renderFood); lazyView("bakeriesView", renderBakeries); lazyView("marketsView", renderMarkets); lazyView("staysView", renderStays); lazyView("cinemasView", renderCinemas); lazyView("cafesView", renderCafes); lazyView("localView", renderLocal); renderWeekend(); try { if (typeof renderSeason === "function") renderSeason() } catch (e) {} renderFavs(); renderGallery();
+  renderMeta(); try { renderNoticeBoard() } catch (e) {} renderNowStart(); renderNowShow(); renderToday(); renderEvents(); lazyView("placesView", renderPlaces); try { renderKidsQuick() } catch (e) {} lazyView("kidsView", renderKids);   /* 2026-12-08: 홈 '아이랑' 칸의 작은 버튼 3개는 홈에 있으니 바로 그림 (아이 화면은 늦게 그려도 됨) */ lazyView("stagesView", renderStages); renderPopShows(); renderDailyBrief(); renderDeadlineRush(); renderDecisionWeather(); lazyView("galleriesView", () => renderVenueTab("galleries")); lazyView("museumsView", () => renderVenueTab("museums")); lazyView("foodView", renderFood); lazyView("bakeriesView", renderBakeries); lazyView("goodpriceView", renderGoodPrice); lazyView("marketsView", renderMarkets); lazyView("staysView", renderStays); lazyView("cinemasView", renderCinemas); lazyView("cafesView", renderCafes); lazyView("localView", renderLocal); renderWeekend(); try { if (typeof renderSeason === "function") renderSeason() } catch (e) {} renderFavs(); renderGallery();
 }
 window.setRegion = r => {
   if (!REGIONS[r] || r === REGION) return;
@@ -6759,6 +6783,7 @@ async function load() {
   const NAME_PIC_FIX = [[/백수\s*해안/, "https://tong.visitkorea.or.kr/cms/resource/04/4057304_image2_1.jpg"]];
   V0 = V0.map(v => { const f = NAME_PIC_FIX.find(([re]) => re.test(v.name || "")); return f ? { ...v, image: f[1], imageCredit: "한국관광공사" } : v });
   V0 = attachPetInfo(applyHistoryBoost(applyKidsMuseumBoost(V0)), PET0);
+  try { const G0 = await getJSON("goodprice", null); ALL.GOODPRICE = (G0 && Array.isArray(G0.items)) ? G0.items : []; GP_INFO = { basis: String((G0 && G0.basis) || ""), source: String((G0 && G0.source) || "").replace(/ · [^·]*\.(csv|xlsx)$/i, "") } } catch { ALL.GOODPRICE = [] }
   try { const K0 = await getJSON("kidscafes", null); ALL.KIDSCAFES = (K0 && Array.isArray(K0.items)) ? K0.items : [] } catch { ALL.KIDSCAFES = [] }
   META = META0; Object.assign(ALL, { EVENTS: E0, CAFES: C0, CINEMAS: M0, VENUES: V0, FOOD: F0, BAKERIES: B0, STAYS: S0 });
   // 끝난 일정은 데이터 갱신이 늦어도 화면에서 자동으로 뺀다.
@@ -9705,7 +9730,7 @@ function renderFood() {
   const gus = DIST_OPTS().filter(g => g === "전체" || FOOD.some(f => f.district === g));
   const q = "";
   const list = sortHome(FOOD.filter(r => (FOOD_GU === "전체" || r.district === FOOD_GU) && [r.name, r.menu, r.district, r.address, r.note, r.badge].join(" ").toLowerCase().includes(q)));
-  $("#foodView").innerHTML = `<div class="sectionHead"><div><span class="eyebrow">TASTE · ${esc(RNAME())}</span><h2>징하게 맛있는 ${RW()}<small>${REGION === "gj" ? "광주 7미부터 광주시 선정 맛집까지" : "관광공사에 등록된 노포·향토 음식점"}</small></h2></div><span>${list.length}곳</span></div>
+  $("#foodView").innerHTML = `<div class="sectionHead"><div><span class="eyebrow">TASTE · ${esc(RNAME())}</span><h2>징하게 맛있는 ${RW()}<small>${REGION === "gj" ? "광주 7미부터 광주시 선정 맛집까지" : "관광공사에 등록된 노포·향토 음식점"}</small></h2></div><span>${list.length}곳</span></div>${gpLink(true)}
   ${REGION === "gj" ? `<div class="mi7Head"><b>광주 7미<i class="mi7Han">(味)</i></b><span>광주 오면 이건 먹고 가야제 — 누르면 맛집이 나와요</span></div>
   <div class="mi7">${MI7.map(([e, n, d, q]) => `<button onclick="mi7('${q}')"><em>${e}</em><b>${n}</b><small>${d}</small></button>`).join("")}</div>` : `<div class="nowEmpty">🍲 ${esc(RNAME())} 맛집 자료가 아직 들어오지 않았어요. 그동안은 <a class="btn" target="_blank" rel="noopener noreferrer" href="${mapLink(REGIONS[REGION].hub + " 맛집")}">${esc(REGIONS[REGION].hub)} 맛집 지도에서 보기 ↗</a></div>`}
   <div class="foodIntro${REGION === "gj" ? "" : " hidden"}">광주광역시가 시민·업계 추천 217곳 중 <b>전문가 평가 + 시민 5,526명 온라인 평가</b>로 고른 <b>'2025 광주맛집' 50곳</b>과, 떡갈비·오리탕·보리밥 음식거리입니다.</div>
@@ -9751,6 +9776,64 @@ function renderBakeries() {
     ${paged("renderBakeries", list, bakeryCard, "<p class='empty'>이 권역에서 확인된 빵집이 아직 없어요.</p>")}`;
 }
 window.setBakeryGu = g => { BAKERY_GU = g; renderBakeries() };
+
+/* ───────── 💰 착한가격업소 (2026-12-11) ─────────
+   행정안전부·지자체가 가격·위생·친절을 심사해 지정한 곳 (docs/data/goodprice.json · 자동 수집이 CSV·엑셀에서 만듦).
+   밥집만이 아니라 미용실·세탁소·목욕탕도 있어서 '먹을 곳'과 '우리 동네' 양쪽에서 들어올 수 있게 함 */
+let GP_GROUP = "전체", GP_GU = "전체", GP_Q = "", GP_SORT = "기본";
+const GP_GROUPS = [
+  ["밥집", "🍚", /한식|중식|일식|양식|분식|외식|요식|음식|식당|치킨|피자|제과|베이커리|빵|카페|커피|뷔페|국밥|고기|횟집|족발/],
+  ["미용·이발", "💇", /미용|이용|이발|헤어/],
+  ["세탁", "🧺", /세탁/],
+  ["목욕", "🛁", /목욕|사우나|찜질/],
+  ["숙박", "🛏", /숙박|모텔|여관|호텔|민박/]
+];
+const GP_TAG_IC = { "주차": "🅿", "포장": "🥡", "배달": "🛵", "예약": "📅", "단체": "👥", "와이파이": "📶", "반려동물": "🐶", "유아시설": "👶", "장애인 편의": "♿", "임산부 우대": "🤰", "지역화폐": "💳" };
+function gpGroup(x) { const nf = /비요식/.test(String(x.kind || "")), k = String(x.kind || "").replace(/비요식업?/, "") + " " + String(x.name || ""); const g = GP_GROUPS.find(([n, , re]) => !(nf && n === "밥집") && re.test(k)); return g ? g[0] : "기타" }
+function gpMin(x) { const ps = (x.menus || []).map(m => m.p).filter(p => typeof p === "number" && p > 0); return ps.length ? Math.min(...ps) : Infinity }
+function gpWon(p) { return typeof p === "number" && p > 0 ? p.toLocaleString("ko-KR") + "원" : "" }
+function gpCard(x) {
+  const g = gpGroup(x), ic = (GP_GROUPS.find(r => r[0] === g) || [, "🏷"])[1];
+  const menus = (x.menus || []).map(m => `<span>${esc(m.n)}${m.p ? ` <b>${gpWon(m.p)}</b>` : ""}</span>`).join("");
+  const tel = x.phone ? `<a class="miniBtn" href="tel:${esc(String(x.phone).replace(/[^\d+]/g, ""))}">📞 전화</a>` : "";
+  return `<div class="listCard place gpCard"><div class="listMain"><div class="kindRow">${homeTag(x)}<span class="kind k-gp">💰 착한가격</span><span class="kind">${ic} ${esc(x.kind || g)}</span><span class="gu">${esc(x.district || "")}</span></div>
+  <h3>${esc(x.name)}</h3>
+  ${menus ? `<div class="gpMenus">${menus}</div>` : ""}
+  ${(x.tags || []).length ? `<small class="gpTags">${(x.tags || []).map(t => (GP_TAG_IC[t] || "✓") + " " + esc(t)).join(" · ")}</small>` : ""}
+  <small>📍 ${esc(x.address || "")}${x.phone ? ` · ☎ ${esc(x.phone)}` : ""}</small>
+  <div class="btnRow"><a class="miniBtn" target="_blank" rel="noopener noreferrer" href="${mapLink(x.name + " " + (x.address || x.district || ""))}">지도·영업시간 ↗</a>${tel}${reportBtn("g", x.id)}</div></div></div>`;
+}
+function renderGoodPrice() {
+  const el = document.getElementById("goodpriceView"); if (!el) return;
+  if (!GOODPRICE.length) {
+    el.innerHTML = `<div class="sectionHead"><div><span class="eyebrow">GOOD PRICE · ${esc(RNAME())}</span><h2>💰 착한가격업소<small>가격·위생·친절 심사를 통과한 동네 가게</small></h2></div><span>0곳</span></div>
+    <div class="nowEmpty">💰 ${esc(RNAME())} 착한가격업소 자료가 아직 들어오지 않았어요.${REGION !== "gj" && (ALL.GOODPRICE || []).length ? ` <button class="btn" onclick="setRegion('gj')">🟢 광주권 착한가격업소 보기</button>` : ""}</div>`;
+    return;
+  }
+  const groups = ["전체", ...GP_GROUPS.map(r => r[0]), "기타"].filter(g => g === "전체" || GOODPRICE.some(x => gpGroup(x) === g));
+  if (!groups.includes(GP_GROUP)) GP_GROUP = "전체";
+  const byGroup = GOODPRICE.filter(x => GP_GROUP === "전체" || gpGroup(x) === GP_GROUP);
+  const gus = ["전체", ...new Set(byGroup.map(x => x.district).filter(Boolean))];
+  if (!gus.includes(GP_GU)) GP_GU = "전체";
+  const q = GP_Q.replace(/\s+/g, "").toLowerCase();
+  let list = byGroup.filter(x => (GP_GU === "전체" || x.district === GP_GU) && (!q || [x.name, x.kind, x.address, ...(x.menus || []).map(m => m.n), ...(x.tags || [])].join("").replace(/\s+/g, "").toLowerCase().includes(q)));
+  list = GP_SORT === "싼 순" ? list.slice().sort((a, b) => gpMin(a) - gpMin(b)) : sortHome(list);
+  const icOf = g => (GP_GROUPS.find(r => r[0] === g) || [, "🏷"])[1];
+  const basis = GP_INFO.basis ? GP_INFO.basis.replace(/-/g, ".") + " 기준" : "";
+  el.innerHTML = `<div class="sectionHead"><div><span class="eyebrow">GOOD PRICE · ${esc(RNAME())}</span><h2>💰 착한가격업소<small>가격·위생·친절 심사를 통과한 동네 가게 · 밥집부터 미용실·세탁소까지</small></h2></div><span>${list.length}곳</span></div>
+  <div class="subchips">${groups.map(g => `<button class="${g === GP_GROUP ? "active" : ""}" onclick="setGP('group','${g}')">${g === "전체" ? "" : icOf(g) + " "}${g} <small class="chipN">${g === "전체" ? GOODPRICE.length : GOODPRICE.filter(x => gpGroup(x) === g).length}</small></button>`).join("")}</div>
+  <div class="filterBar gpBar"><select aria-label="동네 선택" onchange="setGP('gu',this.value)">${gus.map(g => `<option ${g === GP_GU ? "selected" : ""} value="${esc(g)}">${g === "전체" ? "모든 동네" : esc(g)} (${g === "전체" ? byGroup.length : byGroup.filter(x => x.district === g).length})</option>`).join("")}</select><select aria-label="정렬" onchange="setGP('sort',this.value)">${["기본", "싼 순"].map(s => `<option ${s === GP_SORT ? "selected" : ""} value="${s}">${s === "기본" ? (HOME ? "가까운 순" : "동네·이름 순") : "가격 싼 순"}</option>`).join("")}</select><input type="search" class="gpSearch" placeholder="메뉴·가게 찾기 (예: 짜장면, 커트, 주차)" value="${esc(GP_Q)}" oninput="GP_Q=this.value;clearTimeout(window.__gpT);window.__gpT=setTimeout(()=>{renderGoodPrice();const s=document.querySelector('#goodpriceView .gpSearch');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}},350)">${homeBasePill()}</div>
+  ${paged("renderGoodPrice", list, gpCard, "<p class='empty'>조건에 맞는 가게가 없어요. 위 조건을 하나 풀어보세요.</p>")}
+  <div class="verify" style="margin-top:12px"><b>착한가격업소란?</b> · 지역 평균보다 싼 가격에, 위생·친절 심사까지 통과해 시·군·구가 지정한 가게예요. 가격은 지정 당시 값이라 바뀌었을 수 있으니, 가기 전에 지도에서 영업시간과 함께 확인하쇼.<br>출처: ${esc(GP_INFO.source || "착한가격업소 현황 (행정안전부·지자체 지정)")}${basis ? " · " + esc(basis) : ""} · 잘못된 정보나 문 닫은 가게는 카드의 ⚠ 정보 수정으로 알려주세요.</div>`;
+}
+/* 다른 화면(먹을 곳·동네) 맨 위에 '착한가격업소로 가기' 줄 — 자료가 있을 때만 */
+function gpLink(food) {
+  const pool = food ? GOODPRICE.filter(x => gpGroup(x) === "밥집") : GOODPRICE;
+  if (!pool.length) return "";
+  const cheap = pool.map(gpMin).filter(isFinite).sort((a, b) => a - b)[0];
+  return `<button type="button" class="gpLinkBar" onclick="setGP('group','${food ? "밥집" : "전체"}');showTab('goodprice')"><i aria-hidden="true">💰</i><span><b>착한가격${food ? " 밥집" : "업소"} ${pool.length}곳</b><small>가격·위생 심사 통과한 동네 가게${cheap && cheap < 1e7 ? ` · ${gpWon(cheap)}부터` : ""}</small></span><em aria-hidden="true">›</em></button>`;
+}
+window.setGP = (k, v) => { if (k === "group") GP_GROUP = v; if (k === "gu") GP_GU = v; if (k === "sort") GP_SORT = v; PAGE.renderGoodPrice = 60; renderGoodPrice() };
 
 function bakeryListAI(q = "") {
   const city = (q.match(/(광주|순천|여수|목포|무안)/) || [])[1];
@@ -10050,7 +10133,7 @@ function renderLocal() {
   // 2026-11-13: 동네·분류 버튼에 개수 표시
   const guN = g => { const f = x => g === "전체" || x.district === g; const ev = d => EVENTS.filter(e => f(e) && localEventKind(e) && (!e.end || e.end >= t) && (!e.start || e.start <= isoPlus(d))).length; return (ev(7) || ev(30)) + PROGRAMS.filter(p => f(p) && (!p.end || p.end >= t)).length + LIBS.filter(f).length };
   const evN = f => f === "전체" ? todayEvents.length : todayEvents.filter(e => localEventKind(e) === f).length;
-  el.innerHTML = `<div class="sectionHead"><div><span class="eyebrow">MY NEIGHBORHOOD</span><h2>동네서 시간 보내기<small>${esc(RW())} 오늘·이번 주 동네 축제와 공연, 체험부터 도서관·강좌까지</small></h2></div><span>${todayEvents.length + progs.length + libs.length}</span></div>
+  el.innerHTML = `<div class="sectionHead"><div><span class="eyebrow">MY NEIGHBORHOOD</span><h2>동네서 시간 보내기<small>${esc(RW())} 오늘·이번 주 동네 축제와 공연, 체험부터 도서관·강좌까지</small></h2></div><span>${todayEvents.length + progs.length + libs.length}</span></div>${gpLink(false)}
   <div class="subchips">${["전체", ...dists].map(g => `<button class="${g === LOCAL_GU ? "active" : ""}" onclick="setLocalGu('${jsq(g)}')">${g === "전체" ? "모든 동네" : esc(g)} <small class="chipN">${guN(g)}</small></button>`).join("")}</div>
   ${nothing ? `<div class="nowEmpty">🏘 동네 행사·강좌·도서관 정보는 공공데이터 자동 수집 후 채워집니다.</div>` : ""}
   <h3 class="sub">🎉 지금 즐길 수 있는 동네 행사 <small style="font-weight:500;color:var(--muted)">${extended ? "향후 30일 이내 예정 행사" : "오늘부터 7일 이내 행사"} · ${todayEvents.length}건</small></h3>
@@ -12726,7 +12809,7 @@ window.shareWeekend = async () => {
 
 /* ───────── 📤 공유 · ⚠ 틀린 정보 알려주기 ───────── */
 function findShared(kind, id) {
-  const src = { e: ALL.EVENTS, v: ALL.VENUES, f: ALL.FOOD, c: ALL.CAFES, b: ALL.BAKERIES }[kind] || [];
+  const src = { e: ALL.EVENTS, v: ALL.VENUES, f: ALL.FOOD, c: ALL.CAFES, b: ALL.BAKERIES, g: ALL.GOODPRICE || [] }[kind] || [];
   return src.find(x => x.id === id);
 }
 function shareBtn(kind, id, label = "📤 공유") {
@@ -12758,7 +12841,7 @@ window.shareItem = async (kind, id) => {
 function reportLongUrl(kind, id) {
   const x = findShared(kind, id) || {};
   const name = x.title || x.name || id;
-  const what = { e: "일정", v: "장소", f: "맛집", c: "멍카페", b: "빵집" }[kind] || "정보";
+  const what = { e: "일정", v: "장소", f: "맛집", c: "멍카페", b: "빵집", g: "착한가격업소" }[kind] || "정보";
   const title = `[정보 수정] ${what} · ${name}`;
   const body = `어떤 정보가 다른가요? (예: 문 닫음, 시간 바뀜, 주소 틀림)\n\n\n---\n항목: ${what} / ${name}\nID: ${id}\n앱에 적힌 정보 확인일: ${x.verified || "-"}`;
   if (/^mailto:/i.test(REPORT_URL)) return `${REPORT_URL}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
@@ -12768,7 +12851,7 @@ function reportLongUrl(kind, id) {
 window.reportItem = (kind, id) => {
   const x = findShared(kind, id) || {};
   const name = x.title || x.name || id;
-  const what = { e: "일정", v: "장소", f: "맛집", c: "멍카페", b: "빵집" }[kind] || "정보";
+  const what = { e: "일정", v: "장소", f: "맛집", c: "멍카페", b: "빵집", g: "착한가격업소" }[kind] || "정보";
   const REASONS = kind === "e" ? ["날짜가 달라요", "취소·연기됐어요", "장소가 달라요", "요금이 달라요", "사진이 틀려요", "기타"] : ["문 닫았어요", "시간이 달라요", "주소·위치가 틀려요", "요금이 달라요", "사진이 틀려요", "기타"];
   const box = $("#modalContent"); let why = null;
   box.innerHTML = `<span class="eyebrow">REPORT</span><h3>⚠ 정보가 달라요</h3><p class="rvHint">${esc(what)} · <b>${esc(name)}</b><br>알려 주시면 확인해서 고칠게요. 이름 없이 보내져요.</p>
@@ -12842,7 +12925,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 setInterval(() => { if (todayISO() !== LAST_DAY) { LAST_DAY = todayISO(); load() } }, 60000);
 
 /* ───────── 뒤로가기: 앱 안에서 한 단계씩 돌아가고, 첫 화면에서는 나갈지 물어본다 ───────── */
-const APP_VER = "1.0 (2026.12.11)"; // 1.0 (12.11): 전체 메뉴에서 '비 와도 실내' 칸 뺌(나들이 화면의 🏠 실내 거르기·검색·홈 날씨 문구로 그대로 이용) · 보안 보강 반영(동일 버전).  1.0 (12.10): 처음 사용 안내 다시 보기를 위쪽 「?」 단추로(맨 아래에서 옮김) · 어두운 화면에서 안내 제목이 안 보이던 것 · 휴대폰 위쪽 이름을 '전남광주 어디 가볼까?'로 · 1.0 (12.09): 첫 사용 안내 — 서로 다른 날 3번까지·눌러서 바로 해보기·사진과 숫자 칸 안내·맨 아래에서 다시 보기 · 1.0: 시 이관 기준판으로 버전 번호 정리 (그전 개발 기록은 1.0.25까지 아래에 남김) · 1.0.25: 1.0.25: 맨 아래 일정 출처에 오매광주 추가 · 사용설명서에 검색 요령·날씨 접기·큰 글씨 안내 보강 · 주소 없이 들어온 오매광주·문화정보원(광주) 행사가 어느 권역에도 안 보이던 것 · 1.0.24: 처음 연 기기에 한 번만 '이렇게 써보쇼잉' 안내(검색 요령·날씨 누르기·큰 글씨·홈 화면 추가) · 검색창 예시에 초성·오타·영어·동네 찾기 요령 섞기 · 1.0.23: 흐린 날 '볕·맑음' 첫 문구 안 나오게 · 잘못된 날짜 일정 제외 · #admin에 자료 수신 상태·교차검사 · 겹친 일정 빈칸 채우기 · 1.0.22: 홈 '오늘 날씨' 칸 접어 두기(요약 한 줄 + 펼치기) · 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
+const APP_VER = "1.1 (2026.12.11)"; // 1.1 (12.11): 💰 착한가격업소 화면 추가 — 행정안전부·지자체 지정 착한가격업소(밥집·미용실·세탁소·목욕탕 등)를 동네·업종·메뉴로 찾고 가격 싼 순으로 보기 · 전체 메뉴(우리 동네·먹고 쉬기)와 먹을 곳 빠른 메뉴에서 들어감 · 자료는 저장소에 올린 CSV·엑셀에서 자동으로 만듦.  1.0 (12.11): 전체 메뉴에서 '비 와도 실내' 칸 뺌(나들이 화면의 🏠 실내 거르기·검색·홈 날씨 문구로 그대로 이용) · 보안 보강 반영(동일 버전).  1.0 (12.10): 처음 사용 안내 다시 보기를 위쪽 「?」 단추로(맨 아래에서 옮김) · 어두운 화면에서 안내 제목이 안 보이던 것 · 휴대폰 위쪽 이름을 '전남광주 어디 가볼까?'로 · 1.0 (12.09): 첫 사용 안내 — 서로 다른 날 3번까지·눌러서 바로 해보기·사진과 숫자 칸 안내·맨 아래에서 다시 보기 · 1.0: 시 이관 기준판으로 버전 번호 정리 (그전 개발 기록은 1.0.25까지 아래에 남김) · 1.0.25: 1.0.25: 맨 아래 일정 출처에 오매광주 추가 · 사용설명서에 검색 요령·날씨 접기·큰 글씨 안내 보강 · 주소 없이 들어온 오매광주·문화정보원(광주) 행사가 어느 권역에도 안 보이던 것 · 1.0.24: 처음 연 기기에 한 번만 '이렇게 써보쇼잉' 안내(검색 요령·날씨 누르기·큰 글씨·홈 화면 추가) · 검색창 예시에 초성·오타·영어·동네 찾기 요령 섞기 · 1.0.23: 흐린 날 '볕·맑음' 첫 문구 안 나오게 · 잘못된 날짜 일정 제외 · #admin에 자료 수신 상태·교차검사 · 겹친 일정 빈칸 채우기 · 1.0.22: 홈 '오늘 날씨' 칸 접어 두기(요약 한 줄 + 펼치기) · 홈 '아이랑 어디 갈까?' 작은 버튼 3개가 처음에 안 보이던 것 · 홈 첫 문구가 같은 게 자주 나오던 것(최근 12개 피하기) · 오케스트라·합창·악기(피아노·바이올린·첼로…)·독주·앙상블·협주곡·모노드라마·드라마 촬영지·컬렉션(소장품)·체험·명절·어르신·데이트 등 시민이 자주 치는 말 약 120개 넓게 찾기 · 글자 일부만 겹쳐 엉뚱하게 나오던 것(합창→메타세콰이어, 도자기→진도자연휴양림, 사찰→나절로미술관 등) 정리 · '그림'은 미술 전시만 · 영어로 찾기(cats·festival·museum 등) · '뮤지컬'·'연극'·'국악'·'클래식'·'콘서트'로 찾으면 그 장르만 (공연 전부가 나오던 것) · 1.0.21: 12월 둘째 주 행사 9건 추가 · 1.0.20: 휴대폰 상세 창 끝이 아래 탭 바에 가리던 것 · 1.0.19: 열지 않은 탭은 처음 열 때 그림(첫 화면 가볍게) · 1.0.18: 첫 화면 사진 — 오늘 행사 사진이 적으면 이번 주 행사 포스터로 · 1.0.17: 자료·사진 못 불러올 때 화면 다듬기, 12월 행사 11건, 일정 화면 VISIT 전남광주 링크 · 1.0.16: 전체 메뉴 나들이 묶음에 🎪 축제 · 1.0.15: 전체 메뉴 나들이 묶음에 날씨 · 1.0.14: 오늘 열리는 것 날짜 탭 — 주말이 끼면 오늘·내일만, 평일 휴일이 있으면 휴일 탭 · 1.0.13: 주말 추천·무료는 권역 전체에서 고르고 표시 · 1.0.12: 주말 기준 3개로 줄이고 홈에서 겹치는 동네 고르기·주말 5곳 정리 · 1.0.11: 이번 주말 5곳 고르는 기준 + 기준 동네 · 1.0.10: 앱 사용설명서 최신 기능 반영 · 1.0.9: 단풍·벚꽃 명소를 지금 아니면 1년 칸 안으로 합침 · 1.0.8: 지금만 되는 것 칸에서 단풍 바로가기 버튼 뺌 · 1.0.7: 공식 누리집 링크는 화면마다 2개까지만 · 1.0.6: 권역별 공식 관광·문화 누리집(디어마이광주·광주문화재단·ACC·여수·순천·목포) · 1.0.5: 나들이·일정 아래 오매광주·남도여행길잡이·구석구석 연결 · 1.0.4: 절정 지난 단풍·벚꽃 명소 빼기 · 1.0.3: 앱 이름 띄어쓰기 '어디 가볼까' · 1.0.2: 저작권 등록번호(C-2026-061252) 맨 아래 표시 · 1.0.1: 큰 제목 안 설명 글씨가 커지던 것 바로잡음 · 2026-11-19 정식 시작 1.0 · 이후 작은 수정은 1.0.1, 1.0.2 … 기능이 바뀌면 1.1
 let NAV_READY = false, LEAVING = false;
 function navPush(st) { if (NAV_READY) history.pushState({ glm: 1, ...st, idx: ((history.state && history.state.idx) || 0) + 1 }, "") }
 /* 나가기: 앱보다 앞에 열려 있던 페이지가 있으면 그리로 돌아가고,
@@ -14658,6 +14741,7 @@ document.addEventListener("keydown",function(e){
     shelter:  [(m => m >= 5 && m <= 9 ? "🌡" : "🧣")(new Date().getMonth() + 1), "쉼터", "무더위·한파"],
     galleries:["🖼", "미술관·갤러리", ""],
     museums:  ["🏺", "박물관", ""],
+    goodprice:["💰", "착한가격업소", "싸고 믿을 만한 가게"],
     bakeries: ["🥐", "빵지순례", "제과점·빵집"],
     cafes:    ["🐶", "멍카페", "댕댕이랑"],
     cinemas:  ["🎬", "영화관", ""],
@@ -14681,11 +14765,11 @@ document.addEventListener("keydown",function(e){
     ["오늘 정하기", ["decide", "today", "weekend", "onlyNow", "culture"]],
     ["공연·전시", ["events", "stages", "popshows", "galleries", "museums"]],
     ["나들이", ["places", "festival", "kids", "weather", ...(SEASON_ON() ? ["season"] : []), "dayplan"]],   // 1.0.15: 날씨는 '나들이' 묶음으로 (나들이 전에 보는 것)
-    ["우리 동네", ["hood", "local", "markets", "care", "shelter"]],
-    ["먹고 쉬기", ["food", "bakeries", "cafes", "cinemas", "stays"]],
+    ["우리 동네", ["hood", "local", "goodprice", "markets", "care", "shelter"]],
+    ["먹고 쉬기", ["food", "goodprice", "bakeries", "cafes", "cinemas", "stays"]],
     ["지도·찜·도움말", ["map", "favorites", "notice", "manual", "review"]]
   ];
-  const BRK = { today: "오늘|열리는 것", onlyNow: "지금만|되는 것", culture: "문화가|있는 날", dayplan: "오늘|하루 코스", stages: "오늘 밤|뭐 들을랑가", popshows: "대중가수|공연", galleries: "미술관·|갤러리", hood: "동네서|시간 보내기", care: "문 연|약국·응급실" };
+  const BRK = { goodprice: "착한가격|업소", today: "오늘|열리는 것", onlyNow: "지금만|되는 것", culture: "문화가|있는 날", dayplan: "오늘|하루 코스", stages: "오늘 밤|뭐 들을랑가", popshows: "대중가수|공연", galleries: "미술관·|갤러리", hood: "동네서|시간 보내기", care: "문 연|약국·응급실" };
   const nmHtml = k => BRK[k] ? BRK[k].split("|").map(x => x.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))).join('<br class="amBr">') : M[k][1];
   const btn = k => { const [ic, nm, sub] = M[k]; return `<button type="button" data-go="${k}" class="${HOT.has(k) ? "mgHot" : ""}${k === "all" ? " mgAll" : ""}"><i aria-hidden="true">${ic}</i><span>${nmHtml(k)}</span>${sub && k !== "all" ? `<small>${sub}</small>` : ""}</button>` };
 
@@ -14741,7 +14825,7 @@ document.addEventListener("keydown",function(e){
   const KW = {
     events: "전시 공연 축제 행사 달력", stages: "공연장 무대 음악 국악 클래식 연극 뮤지컬", popshows: "가수 콘서트 팬미팅 아이돌",
     places: "나들이 산책 체험 공원 정원", kids: "아이 애들 아기 어린이 가족 키즈 키즈카페 실내놀이터 방방 트램폴린", indoor: "비 실내 우천 더위 추위",
-    hood: "동네 강좌 도서관 주민", local: "도서관 책 강좌", markets: "시장 장날 오일장 야시장", food: "밥 식당 맛집 한끼 먹을",
+    hood: "동네 강좌 도서관 주민", local: "도서관 책 강좌", markets: "시장 장날 오일장 야시장", food: "밥 식당 맛집 한끼 먹을", goodprice: "착한가격 착한가게 착한 가격 싼 저렴 가성비 물가 미용실 이발 세탁 목욕 짜장면 국밥 백반",
     map: "지도 가까운 근처 위치", festival: "축제 페스티벌 행사 박람회 불꽃 축제달력", weather: "날씨 옷차림 비 우산 미세먼지", care: "약국 응급실 병원 아플 아파 동물병원 24시동물병원 애견병원 강아지아파 고양이아파 반려동물 수의사", shelter: "쉼터 무더위 한파 더위 추위 폭염 경로당",
     galleries: "미술 그림 전시 갤러리", museums: "박물관 역사 유물", bakeries: "빵 제과 제빵 빵집 디저트", cafes: "강아지 개 반려견 카페 멍",
     cinemas: "영화 극장", stays: "숙소 호텔 잠 펜션 모텔", decide: "추천 코스 뭐하지", today: "오늘 행사", weekend: "주말 토요일 일요일",
