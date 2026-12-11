@@ -2056,7 +2056,7 @@ def build_goodprice():
             one = ("주요품목", "대표메뉴", "착한가격메뉴", "메뉴") if i == 1 else ()      # 착한가격업소 누리집 엑셀: 품목·가격이 한 칸씩
             m = _gp_pick(r, f"메뉴{i}", f"착한가격메뉴 품목{i}", f"착한가격품목{i}", f"품목{i}", f"대표메뉴{i}", f"주요품목{i}", *one)
             p = _gp_price(_gp_pick(r, f"가격{i}", f"착한가격메뉴 가격{i}", f"착한가격{i}", *(("가격", "착한가격") if i == 1 else ())))
-            if m:
+            if m and not re.fullmatch(r"[-–—·.\s]*|없음", m):
                 menus.append({"n": re.sub(r"\s+", " ", m)[:40], "p": p})
         kind = _gp_pick(r, "업종2(세분류)", "업종명", "업종", "업종1(대분류)", "구분") or "기타"
         tags = [t for t, cols in GP_TAGS if any(_gp_pick(r, c).upper() in ("O", "Y", "○", "●", "예") for c in cols)]
