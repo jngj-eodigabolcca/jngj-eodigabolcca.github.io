@@ -508,6 +508,16 @@ def merge_pet_places(manual: list) -> list:
 # update_data.py 가 만든 docs/data/goodprice.json 에 좌표만 채운다. 관광공사는 쓰지 않고(호출 한도 보호) OpenStreetMap 만.
 # 주소(도로명+건물번호)가 정확히 맞는 곳을 먼저, 안 되면 이름+같은 구·시·군. 못 찾으면 핀 없이 둔다(잘못된 핀보다 낫다).
 GP_MAX_LOOKUPS = 150        # 한 번 실행에 새로 찾는 곳 (1곳에 최대 2번 조회 · 약 5분)
+# 착한가격업소 엑셀 주소는 끝에 가게 이름·층수가 붙어 있어서('영랑로4길 4 강진칼국수', '무안중앙로 19 1층')
+# 도로명+건물번호까지만 잘라서 찾는다 (12-11 첫 실행: 자르지 않았더니 150곳 중 16곳만 찾음)
+GP_ADDR_ROAD = re.compile(r"^(.*?\S(?:로|길)\s?\d+(?:-\d+)?)(?=$|[\s,(])")
+GP_ADDR_LOT = re.compile(r"^(.*?\S(?:읍|면|동|리)\s+(?:산\s?)?\d+(?:-\d+)?)(?=$|[\s,(])")
+
+
+def gp_clean_addr(a: str) -> str:
+    a = (a or "").strip()
+    m = GP_ADDR_ROAD.match(a) or GP_ADDR_LOT.match(a)
+    return m.group(1) if m else a
 
 
 def fill_goodprice_coords(cache: dict, deadline: float) -> dict:
@@ -518,15 +528,19 @@ def fill_goodprice_coords(cache: dict, deadline: float) -> dict:
     looked = filled = 0
     out = []
     for x in gp["items"]:
-        key = "gp|" + re.sub(r"\s+", "", (x.get("name") or "") + "|" + (x.get("address") or ""))
+        key = "gp2|" + re.sub(r"\s+", "", (x.get("name") or "") + "|" + (x.get("address") or ""))
         hit = cache.get(key)
+        if hit is None:                                  # 주소 자르기 전(gp|)에 찾아 둔 곳은 그대로 쓰고, 못 찾은 곳은 새로 찾는다
+            old = cache.get("gp|" + key[4:])
+            if old and not old.get("miss"):
+                hit = cache[key] = old
         stale = hit and hit.get("miss") and (
             datetime.strptime(u.TODAY_ISO, "%Y-%m-%d") - datetime.strptime(hit["miss"], "%Y-%m-%d")).days >= RETRY_MISS_DAYS
         if (hit is None or stale) and looked < GP_MAX_LOOKUPS and time.time() < deadline and osm_calls < MAX_OSM_LOOKUPS:
             looked += 1
             q = dict(x)
             # OpenStreetMap 은 통합특별시 이름을 아직 몰라서 옛 이름으로 묻는다
-            q["address"] = re.sub(r"^전남광주(?:통합)?특별시\s+", "광주광역시 " if x.get("district") in u.GJ_GU else "전라남도 ", x.get("address") or "")
+            q["address"] = gp_clean_addr(re.sub(r"^전남광주(?:통합)?특별시\s+", "광주광역시 " if x.get("district") in u.GJ_GU else "전라남도 ", x.get("address") or ""))
             try:
                 found = osm_find(q)
                 hit = {**found, "checked": u.TODAY_ISO} if found else {"miss": u.TODAY_ISO}
