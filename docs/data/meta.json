@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:52:48+09:00",
+  "updated_at": "2026-12-15T02:58:43+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 71,
       "ok": true,
-      "count": 78,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 71건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": false,
-      "count": 0,
-      "message": "수집 실패 · 지난 자료 27건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
+      "ok": true,
+      "count": 44,
+      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 26건 포함 · 긴 전시 조회 실패(지난 자료 14건 유지))"
     },
     {
       "id": "gma",
@@ -48,8 +48,8 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 16,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 13건 (API 10790행))"
+      "count": 14,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 11건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
     }
   ],
   "api_status": [
@@ -70,16 +70,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 71,
       "ok": true,
-      "count": 78,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 71건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": false,
-      "count": 0,
-      "message": "수집 실패 · 지난 자료 27건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
+      "ok": true,
+      "count": 44,
+      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 26건 포함 · 긴 전시 조회 실패(지난 자료 14건 유지))"
     },
     {
       "id": "gma",
@@ -99,17 +99,17 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 16,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 13건 (API 10790행))"
+      "count": 14,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 11건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
     }
   ],
   "counts": {
-    "total": 143,
-    "auto": 122,
+    "total": 142,
+    "auto": 121,
     "manual": 21
   },
   "manual_count": 94,
-  "events_count": 143,
+  "events_count": 142,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
@@ -120,8 +120,8 @@
     "message": "착한가격업소 1096곳 (전남광주통합특별시 착한가격업소 현황(26.12.기준).xlsx)"
   },
   "shelters": {
-    "count": 19951,
-    "message": "cold: 9750곳 · 좌표 9750 · 시간 1652 (전국 63306줄 · 64쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10201곳 · 좌표 10201 · 시간 134 (전국 68601줄 · 69쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 19949,
+    "message": "cold: 9748곳 · 좌표 9748 · 시간 1656 (전국 63654줄 · 64쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10201곳 · 좌표 10201 · 시간 134 (전국 68601줄 · 69쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-14T23:23:29+09:00",
+      "fetched_at": "2026-12-15T03:22:44+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -170,8 +170,8 @@
     "programs": {
       "name": "평생학습 강좌",
       "ok": true,
-      "count": 249,
-      "fetched_at": "2026-12-14T23:23:29+09:00",
+      "count": 248,
+      "fetched_at": "2026-12-15T03:22:44+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-14T23:23:35+09:00",
-    "tourapi_calls": 72,
-    "osm_lookups": 330,
+    "checked_at": "2026-12-15T03:22:46+09:00",
+    "tourapi_calls": 39,
+    "osm_lookups": 320,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -247,7 +247,7 @@
       },
       "goodprice": {
         "total": 1096,
-        "with_coords": 120,
+        "with_coords": 149,
         "looked_up": 150
       }
     }
@@ -259,6 +259,6 @@
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-14T23:23:33+09:00"
+    "checked_at": "2026-12-15T03:22:45+09:00"
   }
 }

@@ -84,11 +84,11 @@
     "image": "",
     "lat": 35.1285716,
     "lng": 126.930911,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 동구)",
     "url": "http://www.donggumc.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "축제",
       "지역 행사",
@@ -116,11 +116,11 @@
     "image": "",
     "lat": 34.47970566,
     "lng": 126.2685771,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 진도군)",
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "공연",
       "지역 공연",
@@ -156,7 +156,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "detailAt": "2026-12-07",
@@ -219,7 +219,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "id": "omae-10663",
@@ -246,7 +246,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "detailAt": "2026-12-07",
@@ -300,11 +300,11 @@
     "image": "",
     "lat": 35.131965,
     "lng": 126.8598511,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 서구)",
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "공연",
       "지역 공연",
@@ -337,7 +337,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "detailAt": "2026-12-08",
@@ -365,7 +365,7 @@
     "url": "https://naju.museum.go.kr/prog/spclexht/B/kor/sub02_02_01/view.do?spclExhtId=SPCLEXHT_00000000046",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -398,38 +398,38 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
-    "detailAt": "2026-12-13",
-    "id": "culture-402291",
-    "apiId": "402291",
-    "category": "음악",
-    "subtype": "음악/콘서트",
+    "detailAt": "2026-12-15",
+    "id": "culture-394071",
+    "apiId": "394071",
+    "category": "공연",
+    "subtype": "기타",
     "title": "[대관공연] 캔들라이트 콘서트(8-12월)",
     "venue": "국립아시아문화전당 극장2",
     "venueId": "acc",
     "district": "동구",
     "address": "전남광주통합특별시 동구 문화전당로 38 국립아시아문화전당",
-    "date": "2026-08-01 ~ 2026-12-26",
+    "date": "2026-08-01 ~ 2026-12-25",
     "time": "시간은 공식 원문에서 확인",
-    "price": "A구역 50,000원 / B구역 40,000원 / C구역 30,500원",
+    "price": "A구역 50,000원 B구역 40,000원 C구역 30,500원",
     "contact": "080-352-8774",
     "description": "",
     "status": "진행중",
     "start": "2026-08-01",
-    "end": "2026-12-26",
-    "image": "https://www.culture.go.kr/upload/rdf/26/10/rdf_2026101421172279332.jpg",
+    "end": "2026-12-25",
+    "image": "https://www.culture.go.kr/upload/rdf/26/08/rdf_202608192124639913.jpg",
     "lat": 35.14704938925195,
     "lng": 126.92005723156174,
     "source": "한국문화정보원 문화정보",
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000009776",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
-      "음악",
-      "음악/콘서트",
+      "공연",
+      "기타",
       "광주"
     ]
   },
@@ -609,7 +609,7 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=76",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남"
@@ -641,7 +641,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "id": "omae-10629",
@@ -669,7 +669,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "id": "omae-10625",
@@ -697,7 +697,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "id": "omae-10624",
@@ -725,7 +725,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "id": "omae-10542",
@@ -752,7 +752,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "detailAt": "2026-12-08",
@@ -811,7 +811,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "detailAt": "2026-12-08",
@@ -904,7 +904,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -1012,7 +1012,7 @@
     "url": "https://www.cfsc.or.kr/contents/news/news0103.asp#id=645",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -1045,7 +1045,7 @@
     "url": "https://www.cfsc.or.kr/contents/news/news0103.asp#id=646",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -1173,7 +1173,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "detailAt": "2026-12-08",
@@ -1338,7 +1338,7 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=77",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남"
@@ -1370,7 +1370,7 @@
     "url": "https://blog.naver.com/kr_gallery/224491012868",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -1436,7 +1436,7 @@
     "url": "http://www.deyoungmuseum.co.kr",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "광주"
@@ -1533,7 +1533,7 @@
     "url": "https://gmap.gwangju.go.kr/",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "광주",
@@ -1625,11 +1625,11 @@
     "image": "",
     "lat": 34.9799445,
     "lng": 127.5875087,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 광양시)",
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -1656,11 +1656,11 @@
     "image": "",
     "lat": 34.9799445,
     "lng": 127.5875087,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 광양시)",
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -1693,7 +1693,7 @@
     "url": "https://ticket.yes24.com/Perf/60897",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "음악",
       "음악/콘서트",
@@ -1824,7 +1824,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-14"
+    "verified": "2026-12-15"
   },
   {
     "id": "std-b08d82411466",
@@ -1846,11 +1846,11 @@
     "image": "",
     "lat": 35.13102954,
     "lng": 126.8806152,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 서구)",
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "축제",
       "지역 행사",
@@ -2108,37 +2108,6 @@
     ]
   },
   {
-    "id": "std-d4845f8bf781",
-    "category": "축제",
-    "subtype": "지역 행사",
-    "title": "다원 소통왕 말자할매 더재즈쇼",
-    "venue": "무안군승달문화예술회관",
-    "venueId": null,
-    "district": "무안군",
-    "address": "전남광주통합특별시 무안군 무안읍 창포로 8",
-    "date": "2026-12-18 ~ 2026-12-18",
-    "time": "19:20",
-    "price": "유료",
-    "contact": "061-450-4090",
-    "description": "다원",
-    "status": "예정",
-    "start": "2026-12-18",
-    "end": "2026-12-18",
-    "image": "",
-    "lat": 34.9902301312,
-    "lng": 126.472277381,
-    "source": "공공데이터포털 공연행사 표준데이터",
-    "url": "http://www.muan.go.kr/culture",
-    "origin": "auto",
-    "api": "stdevents",
-    "verified": "2026-12-14",
-    "tags": [
-      "축제",
-      "지역 행사",
-      "전남"
-    ]
-  },
-  {
     "detailAt": "2026-12-14",
     "id": "kopis-PF307564",
     "apiId": "PF307564",
@@ -2344,11 +2313,11 @@
     "image": "",
     "lat": 34.9799445,
     "lng": 127.5875087,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 광양시)",
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -2812,11 +2781,11 @@
     "image": "",
     "lat": 34.9799445,
     "lng": 127.5875087,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 광양시)",
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "축제",
       "지역 행사",
@@ -2844,11 +2813,11 @@
     "image": "",
     "lat": 35.30226604,
     "lng": 126.7678845,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 장성군)",
     "url": "https://www.jangseong.go.kr/home/www/openinfo/openinfo_15/openinfo_15_01",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "축제",
       "지역 행사",
@@ -3125,11 +3094,11 @@
     "image": "",
     "lat": 34.9799445,
     "lng": 127.5875087,
-    "source": "공공데이터포털 공연행사 표준데이터",
+    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 광양시)",
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-14",
+    "verified": "2026-12-15",
     "tags": [
       "전시",
       "전남",
@@ -3162,7 +3131,7 @@
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000010330",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-13",
+    "verified": "2026-12-15",
     "tags": [
       "음악",
       "음악/콘서트",
