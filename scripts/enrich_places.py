@@ -520,6 +520,175 @@ def gp_clean_addr(a: str) -> str:
     return m.group(1) if m else a
 
 
+# ───────── 💰 착한가격업소 좌표: 소상공인시장진흥공단 상가(상권)정보 (2026-12-15) ─────────
+# OpenStreetMap 에는 지방 작은 가게가 거의 없어(12-11~14: 735곳 중 149곳) 공공데이터를 먼저 쓴다.
+#   공공데이터포털 「소상공인시장진흥공단_상가(상권)정보」(data.go.kr 15012005) 활용신청 → 기존 DATA_GO_KR_KEY 그대로.
+#   시·군·구 하나의 영업 중 가게 전부(이름·도로명주소·지번주소·경도·위도)를 1,000곳씩 받아,
+#   ① 도로명주소(건물번호까지)가 같고 이름도 비슷한 가게 ② 같은 시·군·구에서 이름이 똑같은 가게(한 곳뿐일 때)
+#   ③ 도로명주소가 같은 건물 — 순서로 맞춘다. 결과는 place_cache.json 에 가게별로만 남긴다(전체 목록은 저장 안 함).
+#   한 번 실행에 몇 개 시·군·구씩 나눠서 하고, 못 찾은 가게는 SBIZ_RETRY_DAYS 뒤(새 분기 자료)에 다시 본다.
+SBIZ_URL = "https://apis.data.go.kr/B553077/api/open/sdsc2/"
+SBIZ_RETRY_DAYS = 90
+SBIZ_MAX_PAGES = 120            # 한 번 실행에 받는 쪽수(1쪽 1,000곳) — 하루 호출 한도 10,000건에 한참 못 미침
+SBIZ_CODE = {"동구": "29110", "서구": "29140", "남구": "29155", "북구": "29170", "광산구": "29200",
+             "목포시": "46110", "여수시": "46130", "순천시": "46150", "나주시": "46170", "광양시": "46230",
+             "담양군": "46710", "곡성군": "46720", "구례군": "46730", "고흥군": "46770", "보성군": "46780",
+             "화순군": "46790", "장흥군": "46800", "강진군": "46810", "해남군": "46820", "영암군": "46830",
+             "무안군": "46840", "함평군": "46860", "영광군": "46870", "장성군": "46880", "완도군": "46890",
+             "진도군": "46900", "신안군": "46910"}
+SBIZ_SIDO = re.compile(r"^\s*(전남광주(?:통합)?특별시|광주광역시|광주시|광주|전라남도|전남)\s+")
+
+
+def sbiz_addr(a: str, district: str = "") -> str:
+    """'광주광역시 북구 영랑로4길 4 2층' → '북구영랑로4길4' (시·도 이름·층수·가게 이름 빼고 띄어쓰기 없이)"""
+    a = SBIZ_SIDO.sub("", (a or "").strip())
+    a = gp_clean_addr(a)
+    if district and not a.startswith(district):
+        a = f"{district} {a}"
+    return re.sub(r"\s+", "", a)
+
+
+def sbiz_name(n: str) -> str:
+    n = re.sub(r"\(.*?\)|\[.*?\]", "", n or "")
+    n = re.sub(r"(본점|지점|[가-힣]{1,6}점)$", "", n.strip())
+    return re.sub(r"[\s·.,'\"&\-]+", "", n).lower()
+
+
+def sbiz_similar(a: str, b: str) -> bool:
+    if not a or not b:
+        return False
+    if a in b or b in a:
+        return True
+    s, t = (a, b) if len(a) <= len(b) else (b, a)
+    return any(s[i:i + 3] in t for i in range(len(s) - 2)) if len(s) >= 3 else False
+
+
+def sbiz_pages(params: dict, op: str, max_pages: int, budget_end: float):
+    """한 조건(시·군·구 코드 또는 사각형)의 가게를 쪽마다 내놓는다. (가게목록, 전체건수, 받은쪽수)"""
+    out, total, page = [], -1, 0
+    while page < max_pages and time.time() < budget_end:
+        page += 1
+        q = {"serviceKey": u.DATA_KEY, "numOfRows": "1000", "pageNo": str(page), "type": "json", **params}
+        raw = u.http_get(SBIZ_URL + op + "?" + urllib.parse.urlencode(q), timeout=40).decode("utf-8", "replace")
+        if raw.lstrip().startswith("<"):                        # 오류는 XML 로 온다 (인증키·활용신청 문제 등)
+            msg = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
+            if re.search(r"\b03\b|NODATA|NO_DATA|조회된 데이터가 없", msg):
+                break
+            raise RuntimeError(u.scrub(msg[:200]))
+        j = json.loads(raw)
+        body = j.get("body") or (j.get("response") or {}).get("body") or {}
+        head = j.get("header") or (j.get("response") or {}).get("header") or {}
+        if str(head.get("resultCode", "00")) not in ("00", "0"):
+            if str(head.get("resultCode")) == "03":
+                break
+            raise RuntimeError(u.scrub(f"{head.get('resultCode')} {head.get('resultMsg', '')}"))
+        items = body.get("items") or []
+        if isinstance(items, dict):
+            items = items.get("item") or []
+        if isinstance(items, dict):
+            items = [items]
+        try:
+            total = int(body.get("totalCount", total))
+        except (TypeError, ValueError):
+            pass
+        out.extend(items)
+        if not items or (total >= 0 and page * 1000 >= total):
+            break
+        time.sleep(0.2)
+    return out, total, page
+
+
+def sbiz_match(x: dict, stores: list):
+    """착한가격업소 한 곳 ↔ 그 시·군·구 가게 목록. 찾으면 (lat, lng, 방법)"""
+    dist = x.get("district") or ""
+    want_a = sbiz_addr(x.get("address") or "", dist)
+    want_n = sbiz_name(x.get("name") or "")
+    by_addr, by_name = [], []
+    for s in stores:
+        try:
+            lat, lng = float(s.get("lat")), float(s.get("lon"))
+        except (TypeError, ValueError):
+            continue
+        sn = sbiz_name((s.get("bizesNm") or "") + (s.get("brchNm") or ""))
+        sn0 = sbiz_name(s.get("bizesNm") or "")
+        same_addr = want_a and (sbiz_addr(s.get("rdnmAdr") or "", dist) == want_a or sbiz_addr(s.get("lnoAdr") or "", dist) == want_a)
+        if same_addr:
+            by_addr.append((lat, lng, sbiz_similar(want_n, sn) or sbiz_similar(want_n, sn0)))
+        elif want_n and len(want_n) >= 2 and (want_n == sn or want_n == sn0):
+            by_name.append((lat, lng))
+    named = [a for a in by_addr if a[2]]
+    if named:
+        return named[0][0], named[0][1], "소상공인 상가정보(주소+이름)"
+    if len(by_name) == 1:
+        return by_name[0][0], by_name[0][1], "소상공인 상가정보(이름)"
+    if by_addr:
+        return by_addr[0][0], by_addr[0][1], "소상공인 상가정보(같은 건물)"
+    return None
+
+
+def sbiz_fill(items: list, cache: dict, deadline: float) -> dict:
+    """좌표가 아직 없는 착한가격업소를 시·군·구별로 묶어 상가정보에서 찾는다. 결과는 cache['gp3|…']"""
+    if not u.DATA_KEY:
+        return {"skipped": "인증키 없음"}
+    today = datetime.strptime(u.TODAY_ISO, "%Y-%m-%d")
+    need = {}
+    for x in items:
+        key = "gp3|" + re.sub(r"\s+", "", (x.get("name") or "") + "|" + (x.get("address") or ""))
+        h = cache.get(key)
+        if h and not h.get("miss"):
+            continue
+        if h and h.get("miss") and (today - datetime.strptime(h["miss"], "%Y-%m-%d")).days < SBIZ_RETRY_DAYS:
+            continue
+        need.setdefault(x.get("district") or "", []).append((key, x))
+    stats = {"districts": 0, "pages": 0, "found": 0, "missed": 0, "left_districts": 0, "notes": []}
+    end = min(deadline, time.time() + 9 * 60)
+    pages_left = SBIZ_MAX_PAGES
+    for dist, todo in sorted(need.items(), key=lambda kv: -len(kv[1])):
+        if time.time() > end or pages_left <= 0:
+            stats["left_districts"] += 1
+            continue
+        code = SBIZ_CODE.get(dist)
+        try:
+            stores, total, pages = ([], 0, 0)
+            if code:
+                stores, total, pages = sbiz_pages({"divId": "signguCd", "key": code}, "storeListInDong", pages_left, end)
+            if not stores and DISTRICT_CENTER.get(dist):       # 통합 뒤 시·군·구 코드가 바뀌었을 때: 그 지역 사각형으로
+                c = DISTRICT_CENTER[dist]
+                d = 0.07 if dist in u.GJ_GU else 0.22
+                stores, total, p2 = sbiz_pages({"minx": c[1] - d, "miny": c[0] - d, "maxx": c[1] + d, "maxy": c[0] + d},
+                                               "storeListInRectangle", pages_left - pages, end)
+                pages += p2
+                stats["notes"].append(f"{dist}: 코드 {code or '없음'} 결과 없음 → 사각형으로 {len(stores)}곳")
+        except Exception as ex:
+            msg = u.scrub(str(ex))[:160]
+            stats["notes"].append(f"{dist}: {msg}")
+            if re.search(r"SERVICE_KEY|ACCESS_DENIED|PERMISSION|등록되지|활용", msg):
+                stats["error"] = "상가정보 API 활용신청이 필요하거나 인증키 문제: " + msg
+                break
+            continue
+        pages_left -= pages
+        stats["pages"] += pages
+        if not stores:                                          # 한 곳도 못 받았으면 '못 찾음'으로 적지 않고 다음 실행 때 다시
+            stats["left_districts"] += 1
+            stats["notes"].append(f"{dist}: 상가정보에서 받은 가게가 없음 → 다음 실행 때 다시")
+            continue
+        if total >= 0 and len(stores) < total:                  # 이번에 다 못 받았으면 결과를 남기지 않고 다음에
+            stats["left_districts"] += 1
+            stats["notes"].append(f"{dist}: {len(stores)}/{total}곳만 받음 → 다음 실행 때")
+            continue
+        stats["districts"] += 1
+        for key, x in todo:
+            m = sbiz_match(x, stores)
+            if m and near_district(m[0], m[1], dist):
+                cache[key] = {"lat": round(m[0], 6), "lng": round(m[1], 6), "geoSrc": m[2], "checked": u.TODAY_ISO}
+                stats["found"] += 1
+            else:
+                cache[key] = {"miss": u.TODAY_ISO}
+                stats["missed"] += 1
+    stats["notes"] = stats["notes"][:12]
+    return stats
+
+
 def fill_goodprice_coords(cache: dict, deadline: float) -> dict:
     path = u.DATA_DIR / "goodprice.json"
     gp = u.read_json(path, None)
@@ -527,7 +696,16 @@ def fill_goodprice_coords(cache: dict, deadline: float) -> dict:
         return {}
     looked = filled = 0
     out = []
+    try:                                                    # ① 소상공인 상가정보 (공공데이터) 먼저
+        sb = sbiz_fill(gp["items"], cache, deadline)
+    except Exception as ex:
+        sb = {"error": u.scrub(str(ex))[:200]}
+    print(f"  💰 착한가격업소 상가정보 대조: {sb}", flush=True)
     for x in gp["items"]:
+        sbh = cache.get("gp3|" + re.sub(r"\s+", "", (x.get("name") or "") + "|" + (x.get("address") or "")))
+        if sbh and not sbh.get("miss") and sbh.get("lat"):     # 상가정보에서 찾았으면 그걸 쓰고 지도(OSM) 조회는 안 함
+            y = dict(x); y["lat"], y["lng"], y["geoSrc"] = sbh["lat"], sbh["lng"], sbh.get("geoSrc", "")
+            filled += 1; out.append(y); continue
         key = "gp2|" + re.sub(r"\s+", "", (x.get("name") or "") + "|" + (x.get("address") or ""))
         hit = cache.get(key)
         if hit is None:                                  # 주소 자르기 전(gp|)에 찾아 둔 곳은 그대로 쓰고, 못 찾은 곳은 새로 찾는다
@@ -554,7 +732,7 @@ def fill_goodprice_coords(cache: dict, deadline: float) -> dict:
         out.append(y)
     gp["items"] = out
     u.write_json(path, gp)
-    return {"total": len(out), "with_coords": filled, "looked_up": looked}
+    return {"total": len(out), "with_coords": filled, "looked_up": looked, "sbiz": sb}
 
 
 def main():
