@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T04:26:33+09:00",
+  "updated_at": "2026-12-16T17:03:59+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -26,9 +26,9 @@
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": true,
-      "count": 44,
-      "message": "정상 수집 (기간별 조회 · 12쪽 읽음 · 진행 중이던 것 27건 포함 · 긴 전시 조회 실패(지난 자료 13건 유지))"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 24건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
     },
     {
       "id": "gma",
@@ -48,8 +48,8 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 14,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 11건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
+      "count": 16,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 13건 (API 10790행))"
     }
   ],
   "api_status": [
@@ -77,9 +77,9 @@
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": true,
-      "count": 44,
-      "message": "정상 수집 (기간별 조회 · 12쪽 읽음 · 진행 중이던 것 27건 포함 · 긴 전시 조회 실패(지난 자료 13건 유지))"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 24건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
     },
     {
       "id": "gma",
@@ -99,29 +99,29 @@
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 14,
-      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 11건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
+      "count": 16,
+      "message": "정상 수집 (문화축제 3건 (API 1390행) · 공연행사 13건 (API 10790행))"
     }
   ],
   "counts": {
-    "total": 145,
-    "auto": 124,
+    "total": 146,
+    "auto": 125,
     "manual": 21
   },
   "manual_count": 94,
-  "events_count": 145,
+  "events_count": 146,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
-    "count": 168,
-    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3250 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
+    "count": 169,
+    "message": "키즈카페 169곳 (인허가 96 + 놀이시설 새로 73 · 좌표 73 (받은 줄 3252 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "goodprice": {
     "count": 1096,
     "message": "착한가격업소 1096곳 (전남광주통합특별시 착한가격업소 현황(26.12.기준).xlsx)"
   },
   "shelters": {
-    "count": 20008,
-    "message": "cold: 9813곳 · 좌표 9813 · 시간 1720 (전국 63854줄 · 64쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10195곳 · 좌표 10195 · 시간 133 (전국 68946줄 · 69쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 20073,
+    "message": "cold: 9813곳 · 좌표 9813 · 시간 1720 (전국 63854줄 · 64쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10260곳 · 좌표 10260 · 시간 133 (전국 69121줄 · 70쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-16T04:57:00+09:00",
+      "fetched_at": "2026-12-16T17:32:46+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 248,
-      "fetched_at": "2026-12-16T04:57:00+09:00",
+      "fetched_at": "2026-12-16T17:32:46+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,10 +204,10 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-16T04:57:03+09:00",
-    "tourapi_calls": 13,
-    "osm_lookups": 257,
-    "wiki_lookups": 1,
+    "checked_at": "2026-12-16T17:32:50+09:00",
+    "tourapi_calls": 7,
+    "osm_lookups": 130,
+    "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
       "venues": {
@@ -247,8 +247,8 @@
       },
       "goodprice": {
         "total": 1096,
-        "with_coords": 267,
-        "looked_up": 150,
+        "with_coords": 280,
+        "looked_up": 68,
         "sbiz": {
           "districts": 0,
           "pages": 0,
@@ -256,14 +256,14 @@
           "missed": 0,
           "left_districts": 0,
           "notes": [
-            "여수시: Remote end closed connection without response",
+            "여수시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "서구: Remote end closed connection without response",
             "남구: Remote end closed connection without response",
-            "목포시: Remote end closed connection without response",
+            "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
@@ -273,13 +273,13 @@
       }
     }
   },
-  "kopis_last_try": "2026-12-16T04:26:33+09:00",
-  "kopis_last_ok": "2026-12-16T04:26:33+09:00",
+  "kopis_last_try": "2026-12-16T17:03:59+09:00",
+  "kopis_last_ok": "2026-12-16T17:03:59+09:00",
   "pet_places": {
     "ok": true,
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-16T04:57:01+09:00"
+    "checked_at": "2026-12-16T17:32:48+09:00"
   }
 }
