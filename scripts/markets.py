@@ -45,6 +45,22 @@ def ckey(name: str, district: str) -> str:
     return c
 
 
+def std_keys(name: str, district: str) -> list[str]:
+    """12.17: '녹차골보성향토시장(보성읍5일시장)'처럼 괄호 속에 옛 이름이 있으면 그 이름으로도 대조
+    (전에는 괄호를 떼고 '녹차골보성향토'만 봐서, 앱에 있던 '보성읍5일시장'과 따로 두 번 나왔음)"""
+    sd = short_district(district)
+    ks = []
+    texts = [name or ""] + [re.sub(r"^(구|옛|舊)\s*", "", t.strip()) for t in re.findall(r"\(([^)]+)\)", name or "")]   # '(구 완도5일시장)' → '완도5일시장'
+    for t in texts:
+        k = ckey(t, district)
+        if k and k not in ks:
+            ks.append(k)
+        # '보성읍5일시장'(읍) · '완도5일시장'(완도) 처럼 5일장이 읍내 이름뿐이면 같은 장으로 본다 (상설·종합시장은 제외)
+        if re.search(r"5\s*일|오일", t) and k in ("읍", sd):
+            ks += [x for x in ("읍", sd) if x not in ks]
+    return ks
+
+
 def similar(a: str, b: str) -> bool:
     if a == b:
         return True
@@ -96,8 +112,9 @@ def std_markets(existing: list[dict]) -> list[dict]:
         if not district:
             continue
         c = ckey(name, district)
-        if any(similar(c, k) for k in have.get(district, set())):
-            continue                                    # 이미 앱에 있는 시장
+        ks = std_keys(name, district)
+        if any(similar(k2, k) for k2 in ks for k in have.get(district, set())):
+            continue                                    # 이미 앱에 있는 시장 (괄호 속 옛 이름까지 대조)
         key = district + c
         if key in seen:
             continue
@@ -320,7 +337,8 @@ def fix_market_coords(venues: list[dict]) -> list[dict]:
         lat, lng = u.to_float(p("위도", "latitude")), u.to_float(p("경도", "longitude"))
         district = u.district_from_addr(addr or "")
         if name and district and lat and lng and 33.9 < lat < 35.6 and 125.0 < lng < 127.95:
-            idx.setdefault(district, []).append((ckey(name, district), lat, lng))
+            for k in std_keys(name, district):
+                idx.setdefault(district, []).append((k, lat, lng))
     fixed = 0
     out = []
     for v in venues:

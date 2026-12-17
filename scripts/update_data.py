@@ -2004,6 +2004,8 @@ GP_TAGS = [("주차", ("주차여부", "주차")), ("포장", ("포장여부", "
            ("지역화폐", ("지역화폐(지류형)", "지역화폐(모바일형)", "지역화폐(카드형)"))]
 GP_DISTRICTS = set(GJ_GU) | {"담양군", "화순군", "나주시", "장성군", "순천시", "여수시", "광양시", "보성군", "구례군", "곡성군", "고흥군",
                               "목포시", "무안군", "신안군", "영암군", "해남군", "진도군", "완도군", "강진군", "장흥군", "함평군", "영광군"}
+GP_GJ = set(GJ_GU) | {"담양군", "화순군", "나주시", "장성군"}            # 앱의 광주권
+GP_YS = {"순천시", "여수시", "광양시", "보성군", "구례군", "곡성군", "고흥군"}     # 앱의 순천여수권 (나머지는 무안목포권)
 GP_TOWN = {"삼향읍": "무안군", "청계면": "무안군", "일로읍": "무안군", "무안읍": "무안군", "현경면": "무안군", "망운면": "무안군", "해제면": "무안군", "운남면": "무안군", "몽탄면": "무안군"}
 
 
@@ -2071,6 +2073,23 @@ def build_goodprice():
         })
     if not items:
         return 0, f"{fname}: 광주·전남 업소를 못 찾음 (지난 결과 유지)"
+    # 12.17: 새 파일의 모양이 이상하면 덮어쓰지 않음 (행사 자료처럼 형식·수량 급감 검사)
+    prev = read_json(OUT_GOODPRICE, {})
+    prev_items = prev.get("items") if isinstance(prev, dict) else None
+    prev_n = len(prev_items) if isinstance(prev_items, list) else 0
+    priced = sum(1 for v in items if any(isinstance(x.get("p"), int) and x["p"] > 0 for x in v["menus"]))
+    regions = {"gj": 0, "ys": 0, "mp": 0}
+    for v in items:
+        regions["gj" if v["district"] in GP_GJ else ("ys" if v["district"] in GP_YS else "mp")] += 1
+    bad = ""
+    if priced < len(items) * 0.5:
+        bad = f"가격이 읽힌 업소가 {priced}/{len(items)}곳뿐 — 칸 이름이 바뀐 듯"
+    elif prev_n >= 200 and len(items) < prev_n * 0.6:
+        bad = f"업소 수가 {prev_n}곳 → {len(items)}곳으로 크게 줄어듦"
+    elif prev_n >= 200 and min(regions.values()) == 0:
+        bad = "한 권역의 업소가 0곳 — " + " · ".join(f"{k} {n}" for k, n in regions.items())
+    if bad:
+        return (prev_n or None), f"착한가격업소 새 파일 검사 실패: {bad} ({fname}) → 지난 결과 {prev_n}곳 유지"
     m = re.search(r"(20\d{2})[.\-_]?(\d{2})[.\-_]?(\d{2})", fname)
     m2 = re.search(r"(?<!\d)(\d{2})\.(\d{1,2})\.?\s*기준", fname)        # '…현황26.12.기준.xlsx'
     basis = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else (f"20{m2.group(1)}-{int(m2.group(2)):02d}" if m2 else "")
