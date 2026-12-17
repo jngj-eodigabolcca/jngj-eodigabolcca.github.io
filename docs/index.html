@@ -41,6 +41,7 @@
       홈 순서(메뉴→오늘 뭐하지→오늘 열리는 것→놓치면 끝나요→지금만) · 동네 고르기 한 줄 · 크리밍 말귀 넓히기(creamNormalize·creamAsk).
       오른쪽 '더 보기'·하단 '빠른메뉴' 손잡이는 화면에서만 뺐고 버튼·동작은 남아 있음(전체 메뉴가 그대로 눌러 씀). 메뉴 목록은 이 블록의 M·GLANCE·GROUPS 한곳에서 고침
       '오늘 뭐하지?' 안 추천 입구 4개(지금 바로·조건 골라·크리밍한테·하루 코스)를 탭으로 합침(decideTab) · 동네 고르기 한 줄은 '지금 바로' 아래로 · 지금만 되는 것은 3개 + 'N개 더 보기'
+   · 2026-12-17 약국·응급실 정보 확인 안내 보강: 화면 위쪽에 '신고된 정보라 다를 수 있으니 가기 전에 전화로 확인' 안내 상자(자료 확인 시각 포함) · 응급실 칸에 병상·진료 사정 안내와 E-Gen·119 안내 · 영업 표시 '지금 열려 있어요'→'지금 영업시간이에요'(신고 기준) · 크리밍 안내에도 확인 문구
    · 2026-12-10 보안 보강: 외부 스크립트 경로 제한, JSON 수신 용량·시간·구조 제한, 외부 URL 검증, 공유 링크 오류 방지. · 2026-12-10 보안 보강 보완: 내장 포스터 SVG 그림(그림 태그 전용)은 허용, 링크용 data: 주소는 계속 차단. 이 앱은 이 파일 하나가 원본이에요.
    · 2026-12-08 1.0 이관 기준판으로 버전 번호를 1.0으로 정리 (1.0.24 첫 방문 안내·검색창 요령, 1.0.25 주소 없는 광주 행사 권역 표시·설명서 보강까지 포함)
    · 2026-12-08 1.0.23 수신 형식·날짜 검사(잘못된 날짜 일정 제외), 수집량 급감·출처 간 정보 차이·자료 미수신을 #admin·#check에서 확인 · 겹친 일정은 직접 확인한 쪽을 남기되 빈 링크·요금·시간·사진은 자동 자료로 채움 · 시민 화면 경고는 예전처럼 최신 자료 미수신·수집 지연일 때만
@@ -11654,7 +11655,7 @@ function recommend(t, forced = null, fixedMeal = null) {
   if (!forced && /약국|응급실|응급|병원|의원|소아과|아파|아플|열이\s*나|쉼터/.test(s) && !/동물\s*병원|애견|반려/.test(s)) {
     const sh = /쉼터|한파|무더위|폭염/.test(s), m = new Date().getMonth() + 1, kind = sh ? (/한파|추위|추운/.test(s) ? "cold" : /무더위|폭염|더위|더운/.test(s) ? "heat" : (m >= 5 && m <= 9 ? "heat" : "cold")) : "med";
     $("#answer").innerHTML = `<div class="aiList"><div class="alHead"><b>${sh ? "🏠 가까운 쉼터" : "🏥 문 연 약국·병원·응급실"}</b></div>
-     <p class="pfNote">${sh ? "지금 권역의 쉼터를 사는 동네 가까운 순으로 보여드릴게요." : "밤엔 심야약국, 주말·공휴일엔 당번약국과 문 여는 병·의원, 그리고 가까운 응급실을 보여드릴게요. 급하면 119예요."}</p>
+     <p class="pfNote">${sh ? "지금 권역의 쉼터를 사는 동네 가까운 순으로 보여드릴게요." : "밤엔 심야약국, 주말·공휴일엔 당번약국과 문 여는 병·의원, 그리고 가까운 응급실을 보여드릴게요. 영업시간은 바뀔 수 있으니 가기 전에 전화로 확인하세요. 급하면 119예요."}</p>
      <p class="pfNote"><button class="btn" type="button" onclick="openCare('${kind}')">${sh ? "🏠 쉼터 보기" : "🏥 약국·응급실 보기"} →</button></p></div>`;
     window.openCare?.(kind); return;
   }
@@ -15380,6 +15381,10 @@ document.addEventListener("keydown",function(e){
 .careTabs button.on{background:#1f3d73;border-color:#1f3d73;color:#fff}
 .careWhere{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted,#6b6b6b)}
 .care119{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#fdecea;border:1px solid #f3c2bc;color:#7d1d12;font-size:13.5px;font-weight:700}
+.careWarn{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1px solid #f0d58a;color:#5b4300;font-size:13px;line-height:1.55}
+.careWarn small{display:block;margin-top:3px;font-size:11.5px;opacity:.8}
+:root[data-theme="dark"] .careWarn{background:#33290f;border-color:#6b5520;color:#f3dfa6}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .careWarn{background:#33290f;border-color:#6b5520;color:#f3dfa6}}
 .care119 a{flex:0 0 auto;padding:6px 12px;border-radius:999px;background:#d93a26;color:#fff;text-decoration:none;font-weight:800}
 .careList{display:grid;gap:8px}
 .careItem{padding:11px 12px;border-radius:12px;border:1px solid var(--line2,#e3e3e3);background:var(--card,#fff);display:grid;gap:3px}
@@ -15462,7 +15467,7 @@ document.addEventListener("keydown",function(e){
   const ranked = (list, at, maxKm) => list.filter(x => +x.lat && +x.lng).map(x => [x, dist(at, { lat: +x.lat, lng: +x.lng })]).filter(([, d]) => d <= maxKm).sort((a, b) => a[1] - b[1]);
 
   const itemHtml = (x, d, st, extraTel) => `<div class="careItem${st && !st.open ? " isClosed" : ""}">${st && !st.open ? `<span class="closedTag">🔒 지금 닫혀 있어요</span>` : ""}<b>${E(x.name)}</b>
-    <small>${E(dTxt(d))}${st ? ` · <span class="careSt ${st.open ? (st.soon ? "soon" : "open") : "closed"}">${st.open ? (st.soon ? "곧 닫아요 · " : "지금 열려 있어요 · ") : ""}${E(st.txt)}</span>` : ""}</small>
+    <small>${E(dTxt(d))}${st ? ` · <span class="careSt ${st.open ? (st.soon ? "soon" : "open") : "closed"}">${st.open ? (st.soon ? "곧 닫아요 · " : "지금 영업시간이에요 · ") : ""}${E(st.txt)}</span>` : ""}</small>
     ${x.address ? `<small>📍 ${E(x.address)}</small>` : ""}${x.note ? `<small>${E(x.note)}</small>` : ""}
     <div class="careBtns">${extraTel ? `<a class="tel" href="${telHref(extraTel)}">📞 응급실 ${E(extraTel)}</a>` : ""}${x.tel ? `<a class="${extraTel ? "" : "tel"}" href="${telHref(x.tel)}">📞 ${extraTel ? "대표" : "전화"} ${E(x.tel)}</a>` : ""}<a target="_blank" rel="noopener noreferrer" href="${E(mapLink(x.name + " " + (x.address || "")))}">지도 ↗</a></div></div>`;
   const links = arr => `<div class="careLinks">${arr.map(([t, s, u]) => `<a target="_blank" rel="noopener noreferrer" href="${E(u)}"><b>${t} ↗</b><small>${s}</small></a>`).join("")}</div>`;
@@ -15542,7 +15547,7 @@ document.addEventListener("keydown",function(e){
     }
     if (CARE.er.length) {
       const er = ranked(CARE.er, at, 40).slice(0, 3);
-      h += `<h3>🏥 가까운 응급실 <small style="font-weight:600">· 24시간</small></h3>`;
+      h += `<h3>🏥 가까운 응급실 <small style="font-weight:600">· 24시간</small></h3><p class="careNote" style="margin-top:-4px">병상이 차 있거나 진료과 사정으로 바로 진료가 어려울 수 있어요. 출발 전 응급실에 전화하거나 <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener noreferrer">E-Gen</a>에서 실시간 병상을 확인하세요. 위급하면 119가 맞는 병원으로 안내해요.</p>`;
       h += er.length ? `<div class="careList">${er.map(([x, d]) => itemHtml({ ...x, note: x.level || "" }, d, null, x.erTel)).join("")}</div>` : `<p class="careEmpty">40km 안에 등록된 응급실이 없어요.</p>`;
     }
     { const n2 = kstNow(), d2 = n2.getUTCDay(), m2 = n2.getUTCHours() * 60 + n2.getUTCMinutes();
@@ -15568,7 +15573,8 @@ document.addEventListener("keydown",function(e){
       };
       const B = [["ph", "💊", "약국"], ["er", "🏥", "응급실"], ["cl", "🩺", "병·의원"], ["vet", "🐾", "동물병원"]].filter(([k]) => has[k]);
       const bar = `<nav class="careJump" aria-label="바로가기">${B.map(([k, e, t]) => `<button type="button" data-cj="${k}" onclick="careJump('${k}', this)"><span>${e}</span>${t}</button>`).join("")}</nav>`;
-      h = h.replace(/(<div class="care119">[\s\S]*?<\/div>)/, "$1" + bar);
+      const warn = (CARE.ph.length || CARE.er.length || (CARE.cl || []).length) ? `<div class="careWarn" role="note">⚠️ 공공데이터에 <b>신고된</b> 영업시간·진료 정보예요. 휴무나 변경이 늦게 반영될 수 있으니 <b>가기 전에 꼭 전화로 확인</b>하세요.${src ? `<small>자료 확인: ${E(src)}</small>` : ""}</div>` : "";   // 2026-12-17 확인 안내 위로
+      h = h.replace(/(<div class="care119">[\s\S]*?<\/div>)/, "$1" + bar + warn);
     }
     if (CARE.ph.length || CARE.er.length) h += `<p class="careNote">신고된 영업시간이라 실제와 다를 수 있어요. 가기 전에 전화로 확인하세요.${src ? `<br>출처: 국립중앙의료원 약국·병의원·응급의료기관 정보 · ${E(src)} 확인` : ""}</p>`;
     return h;
