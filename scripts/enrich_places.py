@@ -563,13 +563,24 @@ def sbiz_similar(a: str, b: str) -> bool:
     return any(s[i:i + 3] in t for i in range(len(s) - 2)) if len(s) >= 3 else False
 
 
-def sbiz_pages(params: dict, op: str, max_pages: int, budget_end: float):
+def sbiz_get(url: str) -> str:
+    """기관 서버가 연결을 끊는 일이 잦아 한 번 더 시도"""
+    for k in range(2):
+        try:
+            return u.http_get(url, timeout=40).decode("utf-8", "replace")
+        except Exception as ex:
+            if k or not re.search(r"closed|reset|timed? ?out|Temporary|503|502", str(ex), re.I):
+                raise
+            time.sleep(3)
+
+
+def sbiz_pages(params: dict, op: str, max_pages: int, budget_end: float, rows: int = 1000):
     """한 조건(시·군·구 코드 또는 사각형)의 가게를 쪽마다 내놓는다. (가게목록, 전체건수, 받은쪽수)"""
     out, total, page = [], -1, 0
     while page < max_pages and time.time() < budget_end:
         page += 1
-        q = {"serviceKey": u.DATA_KEY, "numOfRows": "1000", "pageNo": str(page), "type": "json", **params}
-        raw = u.http_get(SBIZ_URL + op + "?" + urllib.parse.urlencode(q), timeout=40).decode("utf-8", "replace")
+        q = {"serviceKey": u.DATA_KEY, "numOfRows": str(rows), "pageNo": str(page), "type": "json", **params}
+        raw = sbiz_get(SBIZ_URL + op + "?" + urllib.parse.urlencode(q))
         if raw.lstrip().startswith("<"):                        # 오류는 XML 로 온다 (인증키·활용신청 문제 등)
             msg = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)).strip()
             if re.search(r"\b03\b|NODATA|NO_DATA|조회된 데이터가 없", msg):
@@ -592,7 +603,7 @@ def sbiz_pages(params: dict, op: str, max_pages: int, budget_end: float):
         except (TypeError, ValueError):
             pass
         out.extend(items)
-        if not items or (total >= 0 and page * 1000 >= total):
+        if not items or (total >= 0 and page * rows >= total):
             break
         time.sleep(0.2)
     return out, total, page
@@ -649,16 +660,28 @@ def sbiz_fill(items: list, cache: dict, deadline: float) -> dict:
             continue
         code = SBIZ_CODE.get(dist)
         try:
-            stores, total, pages = ([], 0, 0)
-            if code:
-                stores, total, pages = sbiz_pages({"divId": "signguCd", "key": code}, "storeListInDong", pages_left, end)
-            if not stores and DISTRICT_CENTER.get(dist):       # 통합 뒤 시·군·구 코드가 바뀌었을 때: 그 지역 사각형으로
+            stores, total, pages, why = [], 0, 0, ""
+            if code:                                            # ① 시·군·구 코드로 (12.16: 1000줄이 거절되면 500줄로)
+                for rows in (1000, 500):
+                    try:
+                        stores, total, p1 = sbiz_pages({"divId": "signguCd", "key": code}, "storeListInDong",
+                                                       pages_left, end, rows)
+                        pages += p1
+                        break
+                    except RuntimeError as ex:
+                        why = u.scrub(str(ex))[:80]
+                        pages += 1
+                        if not re.search(r"INVALID_REQUEST_PARAMETER|\b10\b", why):
+                            raise
+            if not stores and DISTRICT_CENTER.get(dist):       # ② 코드가 안 되면(통합 뒤 코드 변경 등) 그 지역 사각형으로
                 c = DISTRICT_CENTER[dist]
                 d = 0.07 if dist in u.GJ_GU else 0.22
                 stores, total, p2 = sbiz_pages({"minx": c[1] - d, "miny": c[0] - d, "maxx": c[1] + d, "maxy": c[0] + d},
-                                               "storeListInRectangle", pages_left - pages, end)
+                                               "storeListInRectangle", pages_left - pages, end, 500)
                 pages += p2
-                stats["notes"].append(f"{dist}: 코드 {code or '없음'} 결과 없음 → 사각형으로 {len(stores)}곳")
+                stats["notes"].append(f"{dist}: 코드 {code or '없음'} {why or '결과 없음'} → 사각형으로 {len(stores)}곳")
+            elif stores:
+                stats.setdefault("ok_by", "시군구코드")
         except Exception as ex:
             msg = u.scrub(str(ex))[:160]
             stats["notes"].append(f"{dist}: {msg}")
