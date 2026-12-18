@@ -1411,6 +1411,13 @@ def omae_calendar():
         start, end = f"{y1:04d}-{m1:02d}-{d1:02d}", f"{y2:04d}-{m2:02d}-{d2:02d}"
         if end < TODAY_ISO or RECRUIT_RE.search(title) or re.search(r"모집|공모|신청\s*안내", title):
             continue
+        # 2026-12-18: 원본 입력 실수 막기 — 제목은 '2026 송년공연'인데 시작일이 2023-03-18로 올라온 일이 있었음.
+        #  제목의 연도보다 두 달 넘게 이른 시작일은 믿지 않고, 시작일 없이 '~ 끝나는 날'로만 둔다.
+        ty = re.search(r"(?:^|[^0-9])(20[2-9]\d)(?![0-9])", title)
+        date_txt = f"{m1:02d}.{d1:02d} — {m2:02d}.{d2:02d}"
+        if ty and end >= f"{ty.group(1)}-01-01" and (datetime(int(ty.group(1)), 1, 1) - datetime(y1, m1, d1)).days > 60:
+            log(f"  ⚠ 오매광주 시작일 의심 → 시작일 뺌: {title[:30]} ({start})")
+            start, date_txt = "", f"~ {m2:02d}.{d2:02d}"
         seq = (re.search(r"[?&]seq=(\d+)", href) or [None, None])[1]
         key = seq or norm_title(title) + start
         if key in seen:
@@ -1435,7 +1442,7 @@ def omae_calendar():
             "venue": venue or "장소는 원문에서 확인",
             "venueId": match_venue(venue) if venue else None,
             "district": district, "address": "", **({} if district else {"regionHint": "gj"}),
-            "date": f"{m1:02d}.{d1:02d} — {m2:02d}.{d2:02d}", "start": start, "end": end,
+            "date": date_txt, "start": start, "end": end,
             "time": "시간은 원문에서 확인", "price": "요금은 원문에서 확인",
             "status": "진행중" if start <= TODAY_ISO else "예정",
             "source": "오매광주 문화행사 캘린더(디어마이광주)", "url": url,
