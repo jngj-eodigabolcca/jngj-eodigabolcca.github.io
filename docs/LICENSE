@@ -26,7 +26,7 @@ Copyright (c) 2026 매직글러브(개발자). All rights reserved.
    - 지도: © OpenStreetMap contributors, Esri
    - 날씨: Open-Meteo, wttr.in
    - 일정 원문: 각 공공기관·공식 누리집
-   - 라이브러리: Leaflet, Leaflet.markercluster (BSD)
+   - 라이브러리: Leaflet, Leaflet.markercluster (BSD), GoatCounter count.js (ISC)
    - 글꼴: Pretendard, Black Han Sans, Jua (SIL OFL)
 
 이 서비스는 개인이 만든 비공식 안내 앱이며, 전남광주통합특별시(시청)의 공식 서비스가 아닙니다.

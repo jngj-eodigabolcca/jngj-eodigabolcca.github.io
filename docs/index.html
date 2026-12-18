@@ -102,11 +102,11 @@
   if (location.protocol === "https:") {
     var csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://gc.zgo.at/count.js",
+      "script-src 'self' 'unsafe-inline'",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' https://jngj-eodigabolcca.github.io https://api.open-meteo.com https://air-quality-api.open-meteo.com https://wttr.in https://photon.komoot.io https://gc.zgo.at https://*.goatcounter.com",
+      "connect-src 'self' https://jngj-eodigabolcca.github.io https://api.open-meteo.com https://air-quality-api.open-meteo.com https://wttr.in https://photon.komoot.io https://*.goatcounter.com",
       "media-src 'self' https:",
       "worker-src 'self'", "manifest-src 'self'",
       "frame-src 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'none'",
@@ -13371,7 +13371,7 @@ window.openArtistFollowQuick=function(){
   const GC_NAME = "jngj-eodigabolcca";
   if (!GC_NAME || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
   const s = document.createElement("script");
-  s.async = true; s.src = "https://gc.zgo.at/count.js";
+  s.async = true; s.src = "vendor/goatcounter-c031008/count.js";   // 2026-12-18: 바깥(gc.zgo.at) 대신 저장소에 넣은 사본(ISC 라이선스)을 씀 — 남의 서버 코드가 앱 안에서 돌지 않게
   s.dataset.goatcounter = `https://${GC_NAME}.goatcounter.com/count`;
   s.dataset.goatcounterSettings = JSON.stringify({ allow_frag: false });
   document.head.appendChild(s);
