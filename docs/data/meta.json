@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-19T13:57:05+09:00",
+  "updated_at": "2026-12-19T23:56:43+09:00",
   "auto_update": true,
   "sources": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 2,
+      "count": 1,
       "message": "정상 수집"
     },
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 72,
       "ok": true,
-      "count": 79,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 9시간 전 자료 72건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 39,
-      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 28건 포함 · 긴 전시 조회 실패(지난 자료 11건 유지))"
+      "count": 37,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 25건 포함 · 긴 전시 조회는 건너뜀)"
     },
     {
       "id": "gma",
@@ -57,7 +57,7 @@
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 2,
+      "count": 1,
       "message": "정상 수집"
     },
     {
@@ -70,16 +70,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 72,
       "ok": true,
-      "count": 79,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 9시간 전 자료 72건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 39,
-      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 28건 포함 · 긴 전시 조회 실패(지난 자료 11건 유지))"
+      "count": 37,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 25건 포함 · 긴 전시 조회는 건너뜀)"
     },
     {
       "id": "gma",
@@ -104,12 +104,12 @@
     }
   ],
   "counts": {
-    "total": 134,
-    "auto": 114,
+    "total": 132,
+    "auto": 112,
     "manual": 20
   },
   "manual_count": 94,
-  "events_count": 134,
+  "events_count": 132,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 169,
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-19T14:26:08+09:00",
+      "fetched_at": "2026-12-20T00:17:39+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 247,
-      "fetched_at": "2026-12-19T14:26:08+09:00",
+      "fetched_at": "2026-12-20T00:17:39+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-19T14:26:39+09:00",
-    "tourapi_calls": 70,
-    "osm_lookups": 36,
+    "checked_at": "2026-12-20T00:18:00+09:00",
+    "tourapi_calls": 27,
+    "osm_lookups": 12,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -218,11 +218,11 @@
         "with_image": 253
       },
       "restaurants": {
-        "total": 86,
-        "with_coords": 48,
+        "total": 75,
+        "with_coords": 37,
         "coords_filled": 37,
-        "hours_filled": 31,
-        "with_image": 18
+        "hours_filled": 20,
+        "with_image": 14
       },
       "bakeries": {
         "total": 15,
@@ -256,14 +256,14 @@
           "missed": 0,
           "left_districts": 0,
           "notes": [
-            "여수시: Remote end closed connection without response",
+            "여수시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "목포시: Remote end closed connection without response",
+            "남구: Remote end closed connection without response",
+            "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
@@ -276,9 +276,10 @@
   "kopis_last_try": "2026-12-19T13:57:05+09:00",
   "kopis_last_ok": "2026-12-19T13:57:05+09:00",
   "pet_places": {
-    "ok": false,
-    "message": "Remote end closed connection without response",
-    "checked_at": "2026-12-19T14:26:29+09:00",
-    "count": 1
+    "ok": true,
+    "count": 1,
+    "api_calls": 1,
+    "scanned": 69,
+    "checked_at": "2026-12-20T00:17:59+09:00"
   }
 }
