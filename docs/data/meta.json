@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T23:56:43+09:00",
+  "updated_at": "2026-12-20T13:46:49+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "count": 72,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 9시간 전 자료 72건 사용"
+      "count": 70,
+      "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 37,
-      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 25건 포함 · 긴 전시 조회는 건너뜀)"
+      "count": 23,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 17건 포함 · 긴 전시 조회는 건너뜀)"
     },
     {
       "id": "gma",
@@ -41,7 +41,7 @@
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
       "ok": true,
-      "count": 22,
+      "count": 17,
       "message": "정상 수집"
     },
     {
@@ -70,16 +70,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "count": 72,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 9시간 전 자료 72건 사용"
+      "count": 70,
+      "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 37,
-      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 25건 포함 · 긴 전시 조회는 건너뜀)"
+      "count": 23,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 17건 포함 · 긴 전시 조회는 건너뜀)"
     },
     {
       "id": "gma",
@@ -92,7 +92,7 @@
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
       "ok": true,
-      "count": 22,
+      "count": 17,
       "message": "정상 수집"
     },
     {
@@ -104,12 +104,12 @@
     }
   ],
   "counts": {
-    "total": 132,
-    "auto": 112,
-    "manual": 20
+    "total": 114,
+    "auto": 97,
+    "manual": 17
   },
   "manual_count": 94,
-  "events_count": 132,
+  "events_count": 114,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 169,
@@ -121,7 +121,7 @@
   },
   "shelters": {
     "count": 20204,
-    "message": "cold: 9879곳 · 좌표 9879 · 시간 1786 (전국 64794줄 · 65쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10325곳 · 좌표 10325 · 시간 134 (전국 70012줄 · 71쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "message": "cold: 9879곳 · 좌표 9879 · 시간 1786 (전국 64796줄 · 65쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10325곳 · 좌표 10325 · 시간 134 (전국 70014줄 · 71쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-20T00:17:39+09:00",
+      "fetched_at": "2026-12-20T14:11:57+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 247,
-      "fetched_at": "2026-12-20T00:17:39+09:00",
+      "fetched_at": "2026-12-20T14:11:57+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-20T00:18:00+09:00",
-    "tourapi_calls": 27,
-    "osm_lookups": 12,
+    "checked_at": "2026-12-20T14:12:27+09:00",
+    "tourapi_calls": 16,
+    "osm_lookups": 6,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -218,11 +218,11 @@
         "with_image": 253
       },
       "restaurants": {
-        "total": 75,
-        "with_coords": 37,
+        "total": 86,
+        "with_coords": 48,
         "coords_filled": 37,
-        "hours_filled": 20,
-        "with_image": 14
+        "hours_filled": 31,
+        "with_image": 18
       },
       "bakeries": {
         "total": 15,
@@ -260,9 +260,9 @@
             "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "순천시: Remote end closed connection without response",
             "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "남구: Remote end closed connection without response",
+            "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
@@ -273,13 +273,12 @@
       }
     }
   },
-  "kopis_last_try": "2026-12-19T13:57:05+09:00",
-  "kopis_last_ok": "2026-12-19T13:57:05+09:00",
+  "kopis_last_try": "2026-12-20T13:46:49+09:00",
+  "kopis_last_ok": "2026-12-20T13:46:49+09:00",
   "pet_places": {
-    "ok": true,
-    "count": 1,
-    "api_calls": 1,
-    "scanned": 69,
-    "checked_at": "2026-12-20T00:17:59+09:00"
+    "ok": false,
+    "message": "Remote end closed connection without response",
+    "checked_at": "2026-12-20T14:12:16+09:00",
+    "count": 1
   }
 }
