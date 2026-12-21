@@ -1394,8 +1394,36 @@ OMAE_VENUE = [   # 제목에 들어 있는 이름으로 장소를 알아낸다
 ]
 
 
+def omae_probe(page):
+    """2026-12-21 확인용: 캘린더가 다른 날짜를 어떻게 불러오는지 실행 기록에 남긴다 (자료는 바꾸지 않음).
+    확인이 끝나면 이 함수와 부르는 줄을 지운다."""
+    try:
+        log("  🔎 [오매광주 구조 확인] 시작")
+        pats = [r"이전\s*달|다음\s*달|이전\s*날|다음\s*날|prev|next",
+                r"<form\b[^>]*>", r"<input\b[^>]*type=[\"']?hidden[^>]*>",
+                r"onclick=\"[^\"]{0,160}\"", r"(?:sdate|edate|s_date|e_date|ymd|toDate|searchDate|p_date|year|month|day)\s*[=:]",
+                r"function\s+\w*(?:[Dd]ate|[Mm]onth|[Dd]ay|[Cc]al|go|move)\w*\s*\("]
+        seen = 0
+        for pat in pats:
+            for m in re.finditer(pat, page, re.I):
+                a, b = max(0, m.start() - 120), min(len(page), m.end() + 200)
+                snip = re.sub(r"\s+", " ", page[a:b])
+                log(f"   · [{pat[:18]}] {snip[:320]}")
+                seen += 1
+                if seen >= 40:
+                    break
+            if seen >= 40:
+                break
+        for m in re.finditer(r'<script\b[^>]*src="([^"]+)"', page, re.I):
+            log(f"   · script src: {m.group(1)[:160]}")
+        log(f"  🔎 [오매광주 구조 확인] 끝 (페이지 {len(page):,}자)")
+    except Exception as e:
+        log(f"  🔎 [오매광주 구조 확인] 실패: {e}")
+
+
 def omae_calendar():
     page = http_get(OMAE_URL, timeout=25).decode("utf-8", "replace")
+    omae_probe(page)
     out, seen = [], set()
     date_re = re.compile(r"(20\d\d)[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})\.?\s*[~∼\-]\s*(20\d\d)[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})")
     for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
