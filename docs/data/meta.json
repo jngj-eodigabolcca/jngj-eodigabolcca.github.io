@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21T13:57:00+09:00",
+  "updated_at": "2026-12-21T14:29:03+09:00",
   "auto_update": true,
   "sources": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 5,
+      "count": 3,
       "message": "정상 수집"
     },
     {
@@ -27,8 +27,8 @@
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 27,
-      "message": "정상 수집 (기간별 조회 · 11쪽 읽음 · 진행 중이던 것 17건 포함 · 긴 전시 조회는 건너뜀)"
+      "count": 24,
+      "message": "정상 수집 (기간별 조회 · 11쪽 읽음 · 진행 중이던 것 15건 포함 · 긴 전시 조회 실패(지난 자료 2건 유지))"
     },
     {
       "id": "gma",
@@ -57,7 +57,7 @@
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 5,
+      "count": 3,
       "message": "정상 수집"
     },
     {
@@ -78,8 +78,8 @@
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 27,
-      "message": "정상 수집 (기간별 조회 · 11쪽 읽음 · 진행 중이던 것 17건 포함 · 긴 전시 조회는 건너뜀)"
+      "count": 24,
+      "message": "정상 수집 (기간별 조회 · 11쪽 읽음 · 진행 중이던 것 15건 포함 · 긴 전시 조회 실패(지난 자료 2건 유지))"
     },
     {
       "id": "gma",
@@ -129,13 +129,13 @@
       "ok": false,
       "count": 46,
       "fetched_at": "2026-12-10T23:35:53+09:00",
-      "message": "수집 실패 · 지난 자료 유지 (Remote end closed connection without response)"
+      "message": "수집 실패 · 지난 자료 유지 (<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>)"
     },
     "libraries": {
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-21T14:22:31+09:00",
+      "fetched_at": "2026-12-21T14:54:53+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 247,
-      "fetched_at": "2026-12-21T14:22:31+09:00",
+      "fetched_at": "2026-12-21T14:54:53+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,8 +204,8 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-21T14:22:51+09:00",
-    "tourapi_calls": 3,
+    "checked_at": "2026-12-21T14:55:22+09:00",
+    "tourapi_calls": 4,
     "osm_lookups": 3,
     "wiki_lookups": 0,
     "unfinished": false,
@@ -263,7 +263,7 @@
             "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "목포시: Remote end closed connection without response",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
@@ -273,13 +273,12 @@
       }
     }
   },
-  "kopis_last_try": "2026-12-21T13:57:00+09:00",
-  "kopis_last_ok": "2026-12-21T13:57:00+09:00",
+  "kopis_last_try": "2026-12-21T14:29:03+09:00",
+  "kopis_last_ok": "2026-12-21T14:29:03+09:00",
   "pet_places": {
-    "ok": true,
-    "count": 1,
-    "api_calls": 1,
-    "scanned": 69,
-    "checked_at": "2026-12-21T14:22:50+09:00"
+    "ok": false,
+    "message": "Remote end closed connection without response",
+    "checked_at": "2026-12-21T14:55:12+09:00",
+    "count": 1
   }
 }
