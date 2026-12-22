@@ -55,7 +55,7 @@
     "url": "http://www.donggumc.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-22",
+    "verified": "2026-12-23",
     "tags": [
       "축제",
       "지역 행사",
@@ -87,7 +87,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-22",
+    "verified": "2026-12-23",
     "tags": [
       "공연",
       "지역 공연",
@@ -123,7 +123,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "id": "gma-939",
@@ -153,7 +153,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "id": "omae-10287",
@@ -180,7 +180,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "id": "omae-9889",
@@ -208,7 +208,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "detailAt": "2026-12-16",
@@ -520,7 +520,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "id": "gma-957",
@@ -549,7 +549,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -925,7 +925,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "detailAt": "2026-12-18",
@@ -1027,37 +1027,6 @@
     ]
   },
   {
-    "id": "std-acb22a10f8b2",
-    "category": "전시",
-    "subtype": "전시",
-    "title": "탐미회 한국화 전시전",
-    "venue": "광양문화예술회관",
-    "venueId": null,
-    "district": "광양시",
-    "address": "전남광주통합특별시 광양시 광양읍 향교길 9-30",
-    "date": "2026-12-12 ~ 2026-12-22",
-    "time": "10:00",
-    "price": "무료",
-    "contact": "",
-    "description": "전시",
-    "status": "진행중",
-    "start": "2026-12-12",
-    "end": "2026-12-22",
-    "image": "",
-    "lat": 34.9799445,
-    "lng": 127.5875087,
-    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 광양시)",
-    "url": "https://www.data.go.kr/",
-    "origin": "auto",
-    "api": "stdevents",
-    "verified": "2026-12-22",
-    "tags": [
-      "전시",
-      "전남",
-      "무료"
-    ]
-  },
-  {
     "detailAt": "2026-12-19",
     "id": "culture-414135",
     "apiId": "414135",
@@ -1151,7 +1120,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-22"
+    "verified": "2026-12-23"
   },
   {
     "status": "예정",
@@ -1299,7 +1268,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-22",
+    "verified": "2026-12-23",
     "tags": [
       "전시",
       "전남",
@@ -1363,39 +1332,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-22"
-  },
-  {
-    "id": "std-33b5b08973ce",
-    "category": "축제",
-    "subtype": "지역 행사",
-    "title": "2026년 12월 문화가 있는 날 영화상영",
-    "venue": "장성문화예술회관 대공연장",
-    "venueId": null,
-    "district": "장성군",
-    "address": "전남광주통합특별시 장성군 장성읍 문화로 110",
-    "date": "2026-12-22 ~ 2026-12-22",
-    "time": "19:00",
-    "price": "무료",
-    "contact": "061-390-8578",
-    "description": "영화상영",
-    "status": "진행중",
-    "start": "2026-12-22",
-    "end": "2026-12-22",
-    "image": "",
-    "lat": 35.30226604,
-    "lng": 126.7678845,
-    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 장성군)",
-    "url": "https://www.jangseong.go.kr/home/www/openinfo/openinfo_15/openinfo_15_01",
-    "origin": "auto",
-    "api": "stdevents",
-    "verified": "2026-12-22",
-    "tags": [
-      "축제",
-      "지역 행사",
-      "전남",
-      "무료"
-    ]
+    "verified": "2026-12-23"
   },
   {
     "detailAt": "2026-12-19",
@@ -1427,70 +1364,6 @@
       "공연",
       "연극",
       "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-16",
-    "id": "kopis-PF308390",
-    "apiId": "PF308390",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "백설공주 [완도]",
-    "venue": "완도문화예술의전당",
-    "venueId": null,
-    "district": "완도군",
-    "address": "전남광주통합특별시 완도군 완도읍 개포로159번길 55",
-    "date": "2026-12-22 ~ 2026-12-22",
-    "time": "화요일(19:00)",
-    "price": "전석 10,000원",
-    "age": "만 5세 이상",
-    "cast": "",
-    "runtime": "50분",
-    "status": "공연중",
-    "start": "2026-12-22",
-    "end": "2026-12-22",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308390_261207_154406.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/67491",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-22",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-12-20",
-    "id": "kopis-PF307371",
-    "apiId": "PF307371",
-    "category": "음악",
-    "subtype": "대중음악",
-    "title": "해남군 송년콘서트",
-    "venue": "해남문화예술회관",
-    "venueId": null,
-    "district": "해남군",
-    "address": "전남광주통합특별시 해남군 해남읍 군청길 4",
-    "date": "2026-12-22 ~ 2026-12-22",
-    "time": "화요일(19:00)",
-    "price": "전석 10,000원",
-    "age": "8세 이상",
-    "cast": "조현준, 조원흠, 박지웅, 정혜린",
-    "runtime": "2시간",
-    "status": "공연중",
-    "start": "2026-12-22",
-    "end": "2026-12-22",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307371_261125_101211.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://booking.naver.com/booking/12/bizes/619928",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-22",
-    "tags": [
-      "공연",
-      "대중음악",
-      "전남"
     ]
   },
   {
@@ -1660,7 +1533,7 @@
     "price": "무료",
     "contact": "",
     "description": "전시",
-    "status": "예정",
+    "status": "진행중",
     "start": "2026-12-23",
     "end": "2026-12-24",
     "image": "",
@@ -1670,7 +1543,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-22",
+    "verified": "2026-12-23",
     "tags": [
       "전시",
       "전남",
