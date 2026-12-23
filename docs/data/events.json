@@ -55,7 +55,7 @@
     "url": "http://www.donggumc.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-23",
+    "verified": "2026-12-24",
     "tags": [
       "축제",
       "지역 행사",
@@ -87,7 +87,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-23",
+    "verified": "2026-12-24",
     "tags": [
       "공연",
       "지역 공연",
@@ -123,7 +123,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "id": "gma-939",
@@ -153,7 +153,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "id": "omae-10287",
@@ -180,7 +180,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "id": "omae-9889",
@@ -208,7 +208,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "detailAt": "2026-12-16",
@@ -520,7 +520,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "id": "gma-957",
@@ -549,7 +549,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -925,7 +925,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "detailAt": "2026-12-18",
@@ -1086,7 +1086,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "status": "예정",
@@ -1234,7 +1234,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-23",
+    "verified": "2026-12-24",
     "tags": [
       "전시",
       "전남",
@@ -1298,7 +1298,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-23"
+    "verified": "2026-12-24"
   },
   {
     "detailAt": "2026-12-19",
@@ -1331,63 +1331,6 @@
       "연극",
       "광주"
     ]
-  },
-  {
-    "detailAt": "2026-12-19",
-    "id": "kopis-PF304693",
-    "apiId": "PF304693",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "ACC 브런치콘서트 플러스: 크리스마스 뮤지컬 갈라 콘서트, 앙코르 (12월)",
-    "venue": "국립아시아문화전당",
-    "venueId": "acc",
-    "district": "동구",
-    "address": "",
-    "date": "2026-12-23 ~ 2026-12-23",
-    "time": "시간은 KOPIS에서 확인",
-    "price": "가격은 KOPIS에서 확인",
-    "age": "",
-    "cast": "",
-    "runtime": "",
-    "status": "공연중",
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF304693_261028_133823.png",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304693",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-23",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "광주"
-    ]
-  },
-  {
-    "status": "예정",
-    "verified": "2026-12-07",
-    "source": "순천시 축제/행사 (2026.12.7 확인)",
-    "url": "https://sc.go.kr/tour/festival/0001/",
-    "id": "extra-sc-yeonhyang-lib-xmas-classic-2026",
-    "category": "음악",
-    "subtype": "클래식",
-    "title": "도서관에서 함께 즐기는 「크리스마스 클래식 음악회」",
-    "venue": "연향도서관 극장 연(지하1층)",
-    "district": "순천시",
-    "address": "전남 순천시 연향동",
-    "date": "12.23(수)",
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "time": "시간은 순천시 누리집 확인",
-    "price": "무료(도서관 행사)",
-    "verify": "도서관 크리스마스 음악회",
-    "tags": [
-      "공연",
-      "도서관",
-      "크리스마스"
-    ],
-    "origin": "manual"
   },
   {
     "detailAt": "2026-12-19",
@@ -1454,38 +1397,6 @@
     ]
   },
   {
-    "detailAt": "2026-12-16",
-    "id": "kopis-PF308338",
-    "apiId": "PF308338",
-    "category": "음악",
-    "subtype": "한국음악(국악)",
-    "title": "전남광주통합특별시립국악단 창단 40주년 기획공연: 다시, 너머, 잇다 [장성]",
-    "venue": "장성문화예술회관",
-    "venueId": null,
-    "district": "장성군",
-    "address": "전남광주통합특별시 장성군 장성읍 문화로 110",
-    "date": "2026-12-23 ~ 2026-12-23",
-    "time": "수요일(19:00)",
-    "price": "전석무료",
-    "age": "6세 이상",
-    "cast": "김현섭, 박이식, 김태수, 이영아 등",
-    "runtime": "2시간",
-    "status": "공연중",
-    "start": "2026-12-23",
-    "end": "2026-12-23",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308338_261207_135722.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://jsac.moonhwain.net/rsvc/rsv_pm.html?b_id=jsac&p_idx=199",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-23",
-    "tags": [
-      "공연",
-      "한국음악(국악)",
-      "전남"
-    ]
-  },
-  {
     "id": "std-51e369b8a67d",
     "category": "전시",
     "subtype": "전시",
@@ -1509,7 +1420,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-23",
+    "verified": "2026-12-24",
     "tags": [
       "전시",
       "전남",
@@ -2943,7 +2854,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-23",
+    "verified": "2026-12-24",
     "tags": [
       "축제",
       "전남"
@@ -3301,7 +3212,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-23",
+    "verified": "2026-12-24",
     "tags": [
       "축제",
       "광주"
