@@ -55,7 +55,7 @@
     "url": "http://www.donggumc.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-24",
+    "verified": "2026-12-25",
     "tags": [
       "축제",
       "지역 행사",
@@ -87,7 +87,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-24",
+    "verified": "2026-12-25",
     "tags": [
       "공연",
       "지역 공연",
@@ -123,7 +123,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "id": "gma-939",
@@ -153,7 +153,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "id": "omae-10287",
@@ -180,7 +180,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "id": "omae-9889",
@@ -208,10 +208,10 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
-    "detailAt": "2026-12-16",
+    "detailAt": "2026-12-25",
     "id": "culture-385584",
     "apiId": "385584",
     "category": "전시",
@@ -236,7 +236,7 @@
     "url": "https://naju.museum.go.kr/prog/spclexht/B/kor/sub02_02_01/view.do?spclExhtId=SPCLEXHT_00000000046",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "전남",
@@ -244,35 +244,35 @@
     ]
   },
   {
-    "detailAt": "2026-12-21",
-    "id": "culture-394071",
-    "apiId": "394071",
-    "category": "공연",
-    "subtype": "기타",
+    "detailAt": "2026-12-25",
+    "id": "culture-402291",
+    "apiId": "402291",
+    "category": "음악",
+    "subtype": "음악/콘서트",
     "title": "[대관공연] 캔들라이트 콘서트(8-12월)",
     "venue": "국립아시아문화전당 극장2",
     "venueId": "acc",
     "district": "동구",
     "address": "전남광주통합특별시 동구 문화전당로 38 국립아시아문화전당",
-    "date": "2026-08-01 ~ 2026-12-25",
+    "date": "2026-08-01 ~ 2026-12-26",
     "time": "시간은 공식 원문에서 확인",
-    "price": "A구역 50,000원 B구역 40,000원 C구역 30,500원",
+    "price": "A구역 50,000원 / B구역 40,000원 / C구역 30,500원",
     "contact": "080-352-8774",
     "description": "",
     "status": "진행중",
     "start": "2026-08-01",
-    "end": "2026-12-25",
-    "image": "https://www.culture.go.kr/upload/rdf/26/08/rdf_202608192124639913.jpg",
+    "end": "2026-12-26",
+    "image": "https://www.culture.go.kr/upload/rdf/26/10/rdf_2026101421172279332.jpg",
     "lat": 35.14704938925195,
     "lng": 126.92005723156174,
     "source": "한국문화정보원 문화정보",
     "url": "https://www.acc.go.kr/main/performance.do?PID=0102&action=Read&bnkey=EM_0000009776",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
-      "공연",
-      "기타",
+      "음악",
+      "음악/콘서트",
       "광주"
     ]
   },
@@ -394,7 +394,7 @@
     "imageCredit": "ACC 행사 안내용 비주얼"
   },
   {
-    "detailAt": "2026-12-16",
+    "detailAt": "2026-12-25",
     "id": "culture-401101",
     "apiId": "401101",
     "category": "전시",
@@ -419,7 +419,7 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=76",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "전남"
@@ -427,7 +427,7 @@
   },
   {
     "regionHint": "gj",
-    "detailAt": "2026-12-17",
+    "detailAt": "2026-12-25",
     "id": "culture-405026",
     "apiId": "405026",
     "category": "행사",
@@ -452,7 +452,7 @@
     "url": "https://gjartmuse.jeonnam-gwangju.go.kr/pj/pjEducate.php?pageID=artmuse0405000000&action=view&cat=210&seq=4095",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "행사",
       "교육·체험",
@@ -462,7 +462,7 @@
   },
   {
     "regionHint": "gj",
-    "detailAt": "2026-12-17",
+    "detailAt": "2026-12-25",
     "id": "culture-405027",
     "apiId": "405027",
     "category": "행사",
@@ -487,7 +487,7 @@
     "url": "https://gjartmuse.jeonnam-gwangju.go.kr/pj/pjEducate.php?pageID=artmuse0405000000&action=view&cat=210&seq=4094",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "행사",
       "교육·체험",
@@ -520,7 +520,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "id": "gma-957",
@@ -549,7 +549,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -600,7 +600,7 @@
     "aliases": "첫 홈경기 개막 한국도로공사 페퍼스 배구"
   },
   {
-    "detailAt": "2026-12-16",
+    "detailAt": "2026-12-25",
     "id": "culture-410367",
     "apiId": "410367",
     "category": "전시",
@@ -609,11 +609,11 @@
     "venue": "순천문화재단",
     "venueId": null,
     "district": "순천시",
-    "address": "전남광주통합특별시 순천시 중앙로 95 순천문화재단",
+    "address": "",
     "date": "2026-11-11 ~ 2026-12-26",
     "time": "시간은 공식 원문에서 확인",
-    "price": "무료",
-    "contact": "061-746-2917",
+    "price": "가격은 공식 원문에서 확인",
+    "contact": "",
     "description": "",
     "status": "진행중",
     "start": "2026-11-11",
@@ -622,18 +622,17 @@
     "lat": 34.954239201002,
     "lng": 127.483657980481,
     "source": "한국문화정보원 문화정보",
-    "url": "https://www.cfsc.or.kr/contents/news/news0103.asp#id=645",
+    "url": "",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
-      "전남",
-      "무료"
+      "전남"
     ]
   },
   {
-    "detailAt": "2026-12-16",
+    "detailAt": "2026-12-25",
     "id": "culture-410369",
     "apiId": "410369",
     "category": "전시",
@@ -642,11 +641,11 @@
     "venue": "순천창작예술촌 장안창작마당",
     "venueId": null,
     "district": "순천시",
-    "address": "전남광주통합특별시 순천시 금곡길 43 장안식당",
+    "address": "",
     "date": "2026-11-11 ~ 2026-12-31",
     "time": "시간은 공식 원문에서 확인",
-    "price": "무료",
-    "contact": "061-755-3128",
+    "price": "가격은 공식 원문에서 확인",
+    "contact": "",
     "description": "",
     "status": "진행중",
     "start": "2026-11-11",
@@ -655,14 +654,13 @@
     "lat": 34.95473868667956,
     "lng": 127.4804476289397,
     "source": "한국문화정보원 문화정보",
-    "url": "https://www.cfsc.or.kr/contents/news/news0103.asp#id=646",
+    "url": "",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
-      "전남",
-      "무료"
+      "전남"
     ]
   },
   {
@@ -834,7 +832,7 @@
     }
   },
   {
-    "detailAt": "2026-12-16",
+    "detailAt": "2026-12-25",
     "id": "culture-412064",
     "apiId": "412064",
     "category": "전시",
@@ -859,14 +857,14 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=77",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "전남"
     ]
   },
   {
-    "detailAt": "2026-12-16",
+    "detailAt": "2026-12-25",
     "id": "culture-409420",
     "apiId": "409420",
     "category": "전시",
@@ -875,11 +873,11 @@
     "venue": "KR갤러리",
     "venueId": null,
     "district": "목포시",
-    "address": "",
+    "address": "전남광주통합특별시 목포시 평화로 38 6층",
     "date": "2026-12-01 ~ 2026-12-30",
     "time": "시간은 공식 원문에서 확인",
-    "price": "가격은 공식 원문에서 확인",
-    "contact": "",
+    "price": "무료관람",
+    "contact": "KR갤러리 0507-1329-9061",
     "description": "",
     "status": "진행중",
     "start": "2026-12-01",
@@ -888,13 +886,14 @@
     "lat": 34.7946688364308,
     "lng": 126.42957612320845,
     "source": "한국문화정보원 문화정보",
-    "url": "",
+    "url": "https://blog.naver.com/kr_gallery/224491012868",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
-      "전남"
+      "전남",
+      "무료"
     ]
   },
   {
@@ -925,7 +924,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "detailAt": "2026-12-18",
@@ -953,10 +952,43 @@
     "url": "http://www.deyoungmuseum.co.kr",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-25",
+    "id": "culture-414779",
+    "apiId": "414779",
+    "category": "전시",
+    "subtype": "전시",
+    "title": "북구청갤러리 기획초대전 '최순임개인전_환상여행도'",
+    "venue": "광주시 문화시설관리 (광주 북구청 내)",
+    "venueId": null,
+    "district": "북구",
+    "address": "전남광주통합특별시 북구 우치로 77 광주시 문화시설관리",
+    "date": "2026-12-07 ~ 2026-12-31",
+    "time": "시간은 공식 원문에서 확인",
+    "price": "무료",
+    "contact": "062-410-8000",
+    "description": "",
+    "status": "진행중",
+    "start": "2026-12-07",
+    "end": "2026-12-31",
+    "image": "https://www.culture.go.kr/upload/rdf/26/12/rdf_2026122321172584594.jpg",
+    "lat": 35.17428520763415,
+    "lng": 126.91210197511352,
+    "source": "한국문화정보원 문화정보",
+    "url": "https://bukgu.gwangju.kr/board.es?mid=a70504020100&bid=0261&act=view&list_no=137&mid=a70504020100&bid=0261&nPage=1&b_list=10&orderby=&dept_code=&tag=&step_yn=&list_no=137&act=view&_csrf=b4da3194-d8ed-4752-b3ea-c04c8a721598&keyField=&keyWord=",
+    "origin": "auto",
+    "api": "culture",
+    "verified": "2026-12-25",
+    "tags": [
+      "전시",
+      "광주",
+      "무료"
     ]
   },
   {
@@ -985,7 +1017,7 @@
     "url": "https://gmap.gwangju.go.kr/",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "광주",
@@ -1018,7 +1050,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010454",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "광주",
@@ -1051,7 +1083,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010391",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "광주",
@@ -1086,7 +1118,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "status": "예정",
@@ -1234,7 +1266,7 @@
     "url": "https://www.data.go.kr/",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-24",
+    "verified": "2026-12-25",
     "tags": [
       "전시",
       "전남",
@@ -1298,7 +1330,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-24"
+    "verified": "2026-12-25"
   },
   {
     "detailAt": "2026-12-19",
@@ -1397,130 +1429,35 @@
     ]
   },
   {
-    "id": "std-51e369b8a67d",
-    "category": "전시",
-    "subtype": "전시",
-    "title": "피노키오 유아스쿨 전시회",
-    "venue": "광양문화예술회관",
-    "venueId": null,
-    "district": "광양시",
-    "address": "전남광주통합특별시 광양시 광양읍 향교길 9-30",
-    "date": "2026-12-23 ~ 2026-12-24",
-    "time": "10:00",
-    "price": "무료",
-    "contact": "",
-    "description": "전시",
-    "status": "진행중",
-    "start": "2026-12-23",
-    "end": "2026-12-24",
-    "image": "",
-    "lat": 34.9799445,
-    "lng": 127.5875087,
-    "source": "공공데이터포털 공연행사 표준데이터 (전남광주통합특별시 광양시)",
-    "url": "https://www.data.go.kr/",
-    "origin": "auto",
-    "api": "stdevents",
-    "verified": "2026-12-24",
-    "tags": [
-      "전시",
-      "전남",
-      "무료"
-    ]
-  },
-  {
-    "detailAt": "2026-12-16",
-    "id": "culture-408721",
-    "apiId": "408721",
-    "category": "음악",
-    "subtype": "음악/콘서트",
-    "title": "2026 ACC 송년음악회",
-    "venue": "국립아시아문화전당 극장1",
-    "venueId": "acc",
-    "district": "동구",
-    "address": "",
-    "date": "2026-12-24 ~ 2026-12-24",
+    "detailAt": "2026-12-25",
+    "id": "culture-411056",
+    "apiId": "411056",
+    "category": "공연",
+    "subtype": "뮤지컬/오페라",
+    "title": "[광주] 썸데이",
+    "venue": "광주예술의전당",
+    "venueId": "artcenter",
+    "district": "북구",
+    "address": "전남광주통합특별시 북구 북문대로 60 광주예술의전당",
+    "date": "2026-12-24 ~ 2026-12-26",
     "time": "시간은 공식 원문에서 확인",
-    "price": "가격은 공식 원문에서 확인",
-    "contact": "",
+    "price": "R석 60,000원, S석 40,000원",
+    "contact": "1588-7890",
     "description": "",
-    "status": "예정",
+    "status": "진행중",
     "start": "2026-12-24",
-    "end": "2026-12-24",
-    "image": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/d33d94016d2a4c0a9c8c20fd2560f63d.png",
-    "lat": 35.14704938925195,
-    "lng": 126.92005723156174,
+    "end": "2026-12-26",
+    "image": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/75a44e27105d473680d9e7a29aba8794.jpg",
+    "lat": 35.17820701521892,
+    "lng": 126.88143572402265,
     "source": "한국문화정보원 문화정보",
-    "url": "",
+    "url": "https://www.ticketlink.co.kr/product/66162",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-23",
-    "tags": [
-      "음악",
-      "음악/콘서트",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-17",
-    "id": "kopis-PF308619",
-    "apiId": "PF308619",
-    "category": "음악",
-    "subtype": "서양음악(클래식)",
-    "title": "The Kandle [전남 광주]",
-    "venue": "빛고을아트스페이스",
-    "venueId": "bitgoeul",
-    "district": "남구",
-    "address": "전남광주통합특별시 남구 천변좌로338번길 7 (구동)",
-    "date": "2026-12-24 ~ 2026-12-24",
-    "time": "목요일(19:00)",
-    "price": "VIP석 40,000원",
-    "age": "만 5세 이상",
-    "cast": "",
-    "runtime": "1시간",
-    "status": "공연중",
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308619_261209_151529.png",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://booking.naver.com/booking/12/bizes/907446",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-24",
+    "verified": "2026-12-25",
     "tags": [
       "공연",
-      "서양음악(클래식)",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-24",
-    "id": "kopis-PF308975",
-    "apiId": "PF308975",
-    "category": "음악",
-    "subtype": "대중음악",
-    "title": "도플러 DOPPLER Live at Boehemian",
-    "venue": "보헤미안 소극장",
-    "venueId": null,
-    "district": "동구",
-    "address": "전남광주통합특별시 동구 문화전당로 43 (광산동)",
-    "date": "2026-12-24 ~ 2026-12-24",
-    "time": "목요일(17:00)",
-    "price": "전석 5,000원",
-    "age": "만 7세 이상",
-    "cast": "장유현, 문성훈, 김동엽, 표승주",
-    "runtime": "1시간 30분",
-    "status": "공연중",
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308975_261215_132526.png",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://unspick.com/shows/27b18b3b-48eb-4c03-8aec-a969599a38b3",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-24",
-    "tags": [
-      "공연",
-      "대중음악",
+      "뮤지컬/오페라",
       "광주"
     ]
   },
@@ -1618,38 +1555,6 @@
       "공연",
       "연극",
       "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-20",
-    "id": "kopis-PF303753",
-    "apiId": "PF303753",
-    "category": "음악",
-    "subtype": "대중음악",
-    "title": "정동하 x 알리 SONG: THE BATTLE OF LEGENDS [순천]",
-    "venue": "순천문화예술회관",
-    "venueId": null,
-    "district": "순천시",
-    "address": "전남광주통합특별시 순천시 삼산로 16 (석현동)",
-    "date": "2026-12-24 ~ 2026-12-24",
-    "time": "목요일(19:00)",
-    "price": "VIP석 132,000원, R석 121,000원, S석 110,000원",
-    "age": "만 7세 이상",
-    "cast": "정동하, 조용진",
-    "runtime": "1시간 40분",
-    "status": "공연중",
-    "start": "2026-12-24",
-    "end": "2026-12-24",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303753_261019_140514.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/66339",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-24",
-    "tags": [
-      "공연",
-      "대중음악",
-      "전남"
     ]
   },
   {
@@ -2343,6 +2248,44 @@
     "origin": "manual"
   },
   {
+    "detailAt": "2026-12-25",
+    "id": "tour-3444186",
+    "apiId": "3444186",
+    "category": "축제",
+    "subtype": "관광공사 행사",
+    "title": "스마일 완도 희망 해맞이 행사",
+    "venue": "완토리니",
+    "district": "완도군",
+    "address": "전남광주통합특별시 완도군 신지면 명사십리길 85-207",
+    "date": "2027-01-01 ~ 2027-01-01",
+    "time": "06:00~09:00",
+    "price": "무료",
+    "age": "",
+    "program": "1. 신년 행사 - 새해 풍물 길놀이, 새해 희망 콘서트, 희망 신년 타고 2. 해맞이 행사 - 2027 해맞이 카운트 다운, 일출 감상 퍼포먼스 3. 부대 행사 - 새해 소망 이벤트, 특산품 판매, 차 나눔, 핫팩 나눔 등",
+    "booking": "",
+    "parking": "",
+    "spendtime": "",
+    "sponsor": "완도군",
+    "status": "예정",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "image": "https://tong.visitkorea.or.kr/cms/resource/37/4289537_image2_1.jpeg",
+    "lat": 34.3279370883,
+    "lng": 126.8154014375,
+    "contact": "061-550-5433",
+    "description": "",
+    "source": "한국관광공사 TourAPI",
+    "url": "",
+    "origin": "auto",
+    "api": "tourapi",
+    "venueId": null,
+    "verified": "2026-12-25",
+    "tags": [
+      "축제",
+      "전남"
+    ]
+  },
+  {
     "detailAt": "2026-12-20",
     "id": "kopis-PF301683",
     "apiId": "PF301683",
@@ -2854,7 +2797,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-24",
+    "verified": "2026-12-25",
     "tags": [
       "축제",
       "전남"
@@ -3177,44 +3120,6 @@
     "tags": [
       "공연",
       "뮤지컬",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-23",
-    "id": "tour-2614198",
-    "apiId": "2614198",
-    "category": "축제",
-    "subtype": "관광공사 행사",
-    "title": "2027 ACE Fair",
-    "venue": "서구",
-    "district": "서구",
-    "address": "전남광주통합특별시 서구 상무누리로 30",
-    "date": "2027-09-23 ~ 2027-09-26",
-    "time": "공식 상세 확인",
-    "price": "공식 상세 확인",
-    "age": "",
-    "program": "",
-    "booking": "",
-    "parking": "",
-    "spendtime": "",
-    "sponsor": "",
-    "status": "예정",
-    "start": "2027-09-23",
-    "end": "2027-09-26",
-    "image": "https://tong.visitkorea.or.kr/cms/resource/34/4147834_image2_1.jpg",
-    "lat": 35.1468884464,
-    "lng": 126.8405217823,
-    "contact": "062-611-2242",
-    "description": "",
-    "source": "한국관광공사 TourAPI",
-    "url": "",
-    "origin": "auto",
-    "api": "tourapi",
-    "venueId": null,
-    "verified": "2026-12-24",
-    "tags": [
-      "축제",
       "광주"
     ]
   },
