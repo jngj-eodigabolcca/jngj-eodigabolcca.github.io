@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-24T01:29:32+09:00",
+  "updated_at": "2026-12-24T14:54:50+09:00",
   "auto_update": true,
   "sources": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
-      "ok": true,
-      "count": 6,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 2건 유지 (<urlopen error timed out>)"
     },
     {
       "id": "watch",
@@ -19,46 +19,46 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "count": 57,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 10시간 전 자료 57건 사용"
+      "count": 59,
+      "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": false,
       "count": 0,
-      "message": "수집 실패 · 지난 자료 14건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
+      "message": "수집 실패 · 지난 자료 14건 유지 (문화정보원 area 호출 실패 → area2/PageNo: <urlopen error timed out> | area2/PageNo-tp: <urlopen error timed out> | area2/pageNo: <urlopen error timed out>)"
     },
     {
       "id": "gma",
       "name": "광주시립미술관 전시",
-      "ok": true,
-      "count": 5,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 5건 유지 (<urlopen error timed out>)"
     },
     {
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
-      "ok": true,
-      "count": 14,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 4건 유지 (<urlopen error timed out>)"
     },
     {
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
       "count": 8,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 5건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
+      "message": "정상 수집 (문화축제 3건 (전국문화축제표준데이터.csv · API 실패 (<urlopen error timed out>)) · 공연행사 5건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error timed out>)))"
     }
   ],
   "api_status": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
-      "ok": true,
-      "count": 6,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 2건 유지 (<urlopen error timed out>)"
     },
     {
       "id": "watch",
@@ -70,37 +70,37 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "count": 57,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 10시간 전 자료 57건 사용"
+      "count": 59,
+      "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": false,
       "count": 0,
-      "message": "수집 실패 · 지난 자료 14건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
+      "message": "수집 실패 · 지난 자료 14건 유지 (문화정보원 area 호출 실패 → area2/PageNo: <urlopen error timed out> | area2/PageNo-tp: <urlopen error timed out> | area2/pageNo: <urlopen error timed out>)"
     },
     {
       "id": "gma",
       "name": "광주시립미술관 전시",
-      "ok": true,
-      "count": 5,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 5건 유지 (<urlopen error timed out>)"
     },
     {
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
-      "ok": true,
-      "count": 14,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 4건 유지 (<urlopen error timed out>)"
     },
     {
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
       "count": 8,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 5건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
+      "message": "정상 수집 (문화축제 3건 (전국문화축제표준데이터.csv · API 실패 (<urlopen error timed out>)) · 공연행사 5건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error timed out>)))"
     }
   ],
   "counts": {
@@ -113,15 +113,15 @@
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 169,
-    "message": "키즈카페 169곳 (인허가 96 + 놀이시설 새로 73 · 좌표 73 (받은 줄 3243 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
+    "message": "키즈카페 169곳 (인허가 96 + 놀이시설 자료 실패: <urlopen error timed out> · 지난 자료 73곳 유지)"
   },
   "goodprice": {
     "count": 1096,
     "message": "착한가격업소 1096곳 (전남광주통합특별시 착한가격업소 현황(26.12.기준).xlsx)"
   },
   "shelters": {
-    "count": 20645,
-    "message": "cold: 10094곳 · 좌표 10094 · 시간 1886 (전국 65370줄 · 66쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10551곳 · 좌표 10551 · 시간 135 (전국 70597줄 · 71쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 0,
+    "message": "쉼터 수집 실패: 공유플랫폼 접속 안 됨 (https·http 모두 시도) · <urlopen error timed out>"
   },
   "local": {
     "holidays": {
@@ -129,13 +129,13 @@
       "ok": false,
       "count": 46,
       "fetched_at": "2026-12-10T23:35:53+09:00",
-      "message": "수집 실패 · 지난 자료 유지 (Remote end closed connection without response)"
+      "message": "수집 실패 · 지난 자료 유지 (<urlopen error timed out>)"
     },
     "libraries": {
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-24T01:49:33+09:00",
+      "fetched_at": "2026-12-24T15:30:37+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 247,
-      "fetched_at": "2026-12-24T01:49:33+09:00",
+      "fetched_at": "2026-12-24T15:30:37+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-24T01:49:56+09:00",
-    "tourapi_calls": 8,
-    "osm_lookups": 3,
+    "checked_at": "2026-12-24T15:31:18+09:00",
+    "tourapi_calls": 1,
+    "osm_lookups": 0,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -218,11 +218,11 @@
         "with_image": 253
       },
       "restaurants": {
-        "total": 79,
-        "with_coords": 41,
+        "total": 75,
+        "with_coords": 37,
         "coords_filled": 37,
-        "hours_filled": 24,
-        "with_image": 16
+        "hours_filled": 20,
+        "with_image": 14
       },
       "bakeries": {
         "total": 15,
@@ -254,32 +254,26 @@
           "pages": 0,
           "found": 0,
           "missed": 0,
-          "left_districts": 0,
+          "left_districts": 20,
           "notes": [
-            "여수시: Remote end closed connection without response",
-            "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "해남군: 10 INVALID_REQUEST_PARAMETER_ERROR"
+            "여수시: <urlopen error timed out>",
+            "북구: <urlopen error timed out>",
+            "광산구: <urlopen error timed out>",
+            "광양시: <urlopen error timed out>",
+            "순천시: <urlopen error timed out>",
+            "서구: <urlopen error timed out>",
+            "남구: <urlopen error timed out>"
           ]
         }
       }
     }
   },
-  "kopis_last_try": "2026-12-23T14:50:08+09:00",
-  "kopis_last_ok": "2026-12-23T14:50:08+09:00",
+  "kopis_last_try": "2026-12-24T14:54:50+09:00",
+  "kopis_last_ok": "2026-12-24T14:54:50+09:00",
   "pet_places": {
-    "ok": true,
-    "count": 1,
-    "api_calls": 1,
-    "scanned": 69,
-    "checked_at": "2026-12-24T01:49:54+09:00"
+    "ok": false,
+    "message": "<urlopen error timed out>",
+    "checked_at": "2026-12-24T15:30:58+09:00",
+    "count": 1
   }
 }
