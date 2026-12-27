@@ -55,7 +55,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "지역 공연",
@@ -91,7 +91,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "id": "gma-939",
@@ -121,7 +121,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "id": "omae-10287",
@@ -148,7 +148,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "id": "omae-9498",
@@ -175,7 +175,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "detailAt": "2026-12-25",
@@ -386,7 +386,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "id": "omae-10665",
@@ -413,7 +413,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -497,38 +497,6 @@
   },
   {
     "detailAt": "2026-12-20",
-    "id": "kopis-PF306535",
-    "apiId": "PF306535",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "루돌프와 쏟아진 동화책 [여수]",
-    "venue": "상상플레이스 여순광점(여수 웅천 트리마제벨마레 2305호)",
-    "venueId": null,
-    "district": "여수시",
-    "address": "전남광주통합특별시 여수시 여문문화1길 36 (여서동)",
-    "date": "2026-11-14 ~ 2026-12-27",
-    "time": "토요일 ~ 일요일(14:00), HOL(14:00,15:00)",
-    "price": "전석 15,000원",
-    "age": "전체 관람가",
-    "cast": "임성탁, 박유선, 유슬기, 김율우, 장석훈, 손다연, 백다영",
-    "runtime": "45분",
-    "status": "공연중",
-    "start": "2026-11-14",
-    "end": "2026-12-27",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF306535_261116_145008.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://booking.naver.com/booking/12/bizes/1771868",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-27",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-12-20",
     "id": "kopis-PF304289",
     "apiId": "PF304289",
     "category": "공연",
@@ -589,38 +557,6 @@
       "공연",
       "서커스/마술",
       "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-12-22",
-    "id": "kopis-PF305130",
-    "apiId": "PF305130",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "빨간 모자 [광주]",
-    "venue": "레미어린이극장 [광주수완]",
-    "venueId": null,
-    "district": "광산구",
-    "address": "전남광주통합특별시 광산구 장신로 98 (장덕동)",
-    "date": "2026-11-26 ~ 2026-12-27",
-    "time": "토요일 ~ 일요일(12:00,14:00,16:00), HOL(12:00,14:00,16:00)",
-    "price": "전석 30,000원",
-    "age": "전체 관람가",
-    "cast": "문린, 이영재, 김슬기, 한수린, 이정환",
-    "runtime": "55분",
-    "status": "공연중",
-    "start": "2026-11-26",
-    "end": "2026-12-27",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305130_261102_154224.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://booking.naver.com/booking/12/bizes/263658",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-27",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "광주"
     ]
   },
   {
@@ -756,7 +692,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "detailAt": "2026-12-26",
@@ -950,7 +886,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-27"
+    "verified": "2026-12-28"
   },
   {
     "detailAt": "2026-12-26",
@@ -984,31 +920,6 @@
       "광주",
       "무료"
     ]
-  },
-  {
-    "status": "예정",
-    "verified": "2026-12-07",
-    "source": "뉴시스 '전남광주 연말 문화행사' (2026.12.5 확인)",
-    "url": "https://m.news.nate.com/view/20261205n04812",
-    "id": "extra-gj-acc-winter-festa-2026",
-    "category": "축제",
-    "subtype": "크리스마스",
-    "title": "ACC 윈터 페스타",
-    "venue": "국립아시아문화전당 아시아문화광장",
-    "district": "동구",
-    "address": "광주 동구 문화전당로 38",
-    "date": "12.18~12.27",
-    "start": "2026-12-18",
-    "end": "2026-12-27",
-    "time": "운영 시간은 ACC 누리집 확인",
-    "price": "무료(일부 체험 확인)",
-    "verify": "대형 트리·눈 내리는 연출·회전목마, 지역 소상공인 크리스마스 마켓",
-    "tags": [
-      "축제",
-      "크리스마스",
-      "가족"
-    ],
-    "origin": "manual"
   },
   {
     "detailAt": "2026-12-27",
@@ -1136,166 +1047,6 @@
     "tags": [
       "공연",
       "연극",
-      "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-12-27",
-    "id": "kopis-PF293691",
-    "apiId": "PF293691",
-    "category": "공연",
-    "subtype": "연극",
-    "title": "라이어 3탄: 튀어 [광주]",
-    "venue": "5.18기념문화센터",
-    "venueId": "518center",
-    "district": "서구",
-    "address": "전남광주통합특별시 서구 내방로 152 (쌍촌동)",
-    "date": "2026-12-22 ~ 2026-12-27",
-    "time": "화요일 ~ 목요일(19:30), 토요일(14:00,18:00), 일요일(14:00), HOL(14:00,18:00)",
-    "price": "R석 49,000원",
-    "age": "만 7세 이상",
-    "cast": "",
-    "runtime": "1시간 40분",
-    "status": "공연중",
-    "start": "2026-12-22",
-    "end": "2026-12-27",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF293691_260615_123015.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://www.ticketlink.co.kr/product/63785",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-27",
-    "tags": [
-      "공연",
-      "연극",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-27",
-    "id": "kopis-PF305379",
-    "apiId": "PF305379",
-    "category": "공연",
-    "subtype": "연극",
-    "title": "뷰티풀라이프 [광주]",
-    "venue": "빛고을시민문화관",
-    "venueId": "bitgoeul",
-    "district": "남구",
-    "address": "전남광주통합특별시 남구 천변좌로338번길 7 (구동)",
-    "date": "2026-12-23 ~ 2026-12-27",
-    "time": "수요일 ~ 목요일(19:30), 토요일(15:00,18:00), 일요일(15:00), HOL(15:00,18:00)",
-    "price": "전석 80,000원",
-    "age": "만 8세 이상",
-    "cast": "윤다훈, 문희경, 신정윤, 마수연",
-    "runtime": "1시간 30분",
-    "status": "공연중",
-    "start": "2026-12-23",
-    "end": "2026-12-27",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305379_261104_102129.gif",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/67617",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-27",
-    "tags": [
-      "공연",
-      "연극",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-27",
-    "id": "kopis-PF293701",
-    "apiId": "PF293701",
-    "category": "공연",
-    "subtype": "연극",
-    "title": "아모르파티 [광주]",
-    "venue": "빛고을시민문화관",
-    "venueId": "bitgoeul",
-    "district": "남구",
-    "address": "전남광주통합특별시 남구 천변좌로338번길 7 (구동)",
-    "date": "2026-12-23 ~ 2026-12-27",
-    "time": "수요일 ~ 목요일(19:30), 금요일(14:00,18:00), 토요일(14:00,18:00), 일요일(14:00)",
-    "price": "R석 49,000원",
-    "age": "만 7세 이상",
-    "cast": "김주황, 박천재, 곽민호, 박지현, 이미정, 김단율, 이슬기 등",
-    "runtime": "1시간 30분",
-    "status": "공연중",
-    "start": "2026-12-23",
-    "end": "2026-12-27",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF293701_260622_133337.gif",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/63794",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-27",
-    "tags": [
-      "공연",
-      "연극",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-25",
-    "id": "kopis-PF308617",
-    "apiId": "PF308617",
-    "category": "음악",
-    "subtype": "서양음악(클래식)",
-    "title": "산타특공대: 크리스마스를 구하라!",
-    "venue": "국립아시아문화전당",
-    "venueId": "acc",
-    "district": "동구",
-    "address": "전남광주통합특별시 동구 문화전당로 38 (광산동)",
-    "date": "2026-12-25 ~ 2026-12-27",
-    "time": "금요일(16:00), 토요일(11:00,15:00), 일요일(14:00)",
-    "price": "전석 20,000원",
-    "age": "3세 이상",
-    "cast": "이채현, 이시은, 강민송, 김성호, 오승규, 정민규, 배성은 등",
-    "runtime": "",
-    "status": "공연중",
-    "start": "2026-12-25",
-    "end": "2026-12-27",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308617_261209_151335.png",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://www.accf.or.kr/main/product/detail/ko/459",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-27",
-    "tags": [
-      "공연",
-      "서양음악(클래식)",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-22",
-    "id": "kopis-PF303705",
-    "apiId": "PF303705",
-    "category": "공연",
-    "subtype": "서커스/마술",
-    "title": "스크루지의 크리스마스캐롤 [여수]",
-    "venue": "여수시민회관",
-    "venueId": null,
-    "district": "여수시",
-    "address": "전남광주통합특별시 여수시 좌수영로 69 (광무동)",
-    "date": "2026-12-26 ~ 2026-12-27",
-    "time": "토요일 ~ 일요일(11:00,14:00,16:00)",
-    "price": "전석 40,000원",
-    "age": "24개월 이상",
-    "cast": "",
-    "runtime": "55분",
-    "status": "공연중",
-    "start": "2026-12-26",
-    "end": "2026-12-27",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF303705_261019_121442.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/66421",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-27",
-    "tags": [
-      "공연",
-      "서커스/마술",
       "전남"
     ]
   },
@@ -1490,7 +1241,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "축제",
       "전남"
@@ -2008,7 +1759,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "축제",
       "전남"
