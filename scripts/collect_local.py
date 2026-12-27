@@ -265,6 +265,24 @@ def collect_libraries():
 
 # ───────── 3) 공휴일 (한국천문연구원 특일정보) ─────────
 # 공공데이터포털 '한국천문연구원_특일 정보' 활용신청 필요. 선거일·임시공휴일·대체공휴일까지 공식 반영.
+def _get_retry(url):
+    # 2026-12-28: 공공데이터포털이 가끔 응답 없이 연결을 끊어서(Remote end closed…) 몇 번 더 시도, 안 되면 http로도 시도
+    last = None
+    for i, uu in enumerate([url, url, url.replace("https://", "http://", 1)]):
+        try:
+            return u.http_get(uu, timeout=30).decode("utf-8", "replace").strip()
+        except Exception as e:
+            last = e
+            time.sleep(3 * (i + 1))
+    raise last
+
+
+def _holidays_cover_next_year(path):
+    data = u.read_json(path, {}) or {}
+    nxt = str(u.NOW.year + 1)
+    return sum(1 for k in data if str(k).startswith(nxt)) >= 10
+
+
 def collect_holidays():
     out = {}
     for year in (u.NOW.year, u.NOW.year + 1):
@@ -272,7 +290,7 @@ def collect_holidays():
             params = {"serviceKey": u.DATA_KEY, "solYear": str(year), "solMonth": f"{month:02d}",
                       "_type": "json", "numOfRows": "50"}
             url = "https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?" + urllib.parse.urlencode(params)
-            text = u.http_get(url).decode("utf-8", "replace").strip()
+            text = _get_retry(url)
             if not text.startswith("{"):
                 m = re.search(r"<(?:returnAuthMsg|resultMsg)>([^<]+)", text)
                 raise RuntimeError(m.group(1) if m else text[:150])
@@ -316,6 +334,17 @@ def main():
                            "fields": keys[:40]}       # 첫 실행 때 항목 이름 확인용
         except Exception as e:
             prev = local.get(stem, {})
+            if stem == "holidays" and _holidays_cover_next_year(path):
+                # 공휴일은 1년에 몇 번만 바뀌고, 내년 것까지 이미 받아 둔 상태면 앱엔 문제없음 → 빨간불 대신 정상 표시
+                local[stem] = {"name": label, "ok": True, "count": prev.get("count", 0),
+                               "fetched_at": prev.get("fetched_at"),
+                               "checked_at": u.NOW.isoformat(timespec="seconds"),
+                               "message": u.scrub(f"이번엔 서버 응답 없음 · 내년 공휴일까지 이미 받아 둔 자료 사용 ({str(e)[:120]})")}
+                print(label, json.dumps({k: v for k, v in local[stem].items() if k != "fields"}, ensure_ascii=False), flush=True)
+                meta = u.read_json(u.OUT_META, {})
+                meta["local"] = local
+                u.write_json(u.OUT_META, meta)
+                continue
             local[stem] = {"name": label, "ok": False, "count": prev.get("count", 0),
                            "fetched_at": prev.get("fetched_at"),
                            "message": u.scrub(f"수집 실패 · 지난 자료 유지 ({str(e)[:200]})")}
