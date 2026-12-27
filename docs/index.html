@@ -13526,7 +13526,7 @@ window.openArtistFollowQuick=function(){
     const upH=H(M.updated_at);
     row(light(upH,14,26),"자동 일정 업데이트",ago(upH),"하루 두 번(9:10·18:10) 돌아야 정상");
     (M.sources||[]).forEach(s=>row(s.ok?"🟢":"🔴","· "+s.name,(s.count??0)+"건",s.message||""));
-    Object.values(M.local||{}).forEach(l=>{const h=H(l.fetched_at);row(!l.ok?"🔴":light(h,24*8,24*15),"· "+l.name,(l.count??0)+"건 · "+ago(h),l.message||"주 1회 갱신")});
+    Object.values(M.local||{}).forEach(l=>{const h=H(l.fetched_at),hc=H(l.checked_at||l.fetched_at);row(!l.ok?"🔴":light(hc,24*8,24*15),"· "+l.name,(l.count??0)+"건 · "+ago(h),l.message||"주 1회 갱신")});
     const pf=M.place_fill||{}, ph=H(pf.checked_at), vl=(pf.lists||{}).venues||{};
     row(pf.unfinished?"🟡":light(ph,14,26),"장소 정보 보강",ago(ph),`장소 ${vl.total??V.length}곳 · 좌표 ${vl.with_coords??"?"} · 사진 ${vl.with_image??"?"}${pf.unfinished?" · 시간 부족으로 일부 다음 회차로":""}`);
     const mk=V.filter(v=>String(v.id||"").startsWith("mk-")).length, mu=V.filter(v=>String(v.id||"").startsWith("mu-")).length;
