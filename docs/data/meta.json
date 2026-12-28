@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T15:03:01+09:00",
+  "updated_at": "2026-12-28T19:20:29+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "ok": true,
       "count": 33,
-      "message": "정상 수집"
+      "ok": true,
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 33건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 18,
-      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 13건 포함 · 긴 전시 조회 실패(지난 자료 0건 유지))"
+      "count": 14,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 13건 포함 · 긴 전시 조회는 건너뜀 · 쪽 넘기기 안 됨(첫 쪽만))"
     },
     {
       "id": "gma",
@@ -49,7 +49,7 @@
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
       "count": 4,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
+      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (API 10774행))"
     }
   ],
   "api_status": [
@@ -70,16 +70,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "ok": true,
       "count": 33,
-      "message": "정상 수집"
+      "ok": true,
+      "message": "하루 한 번만 받아요 · 4시간 전 자료 33건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 18,
-      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 13건 포함 · 긴 전시 조회 실패(지난 자료 0건 유지))"
+      "count": 14,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 13건 포함 · 긴 전시 조회는 건너뜀 · 쪽 넘기기 안 됨(첫 쪽만))"
     },
     {
       "id": "gma",
@@ -100,20 +100,20 @@
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
       "count": 4,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
+      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (API 10774행))"
     }
   ],
   "counts": {
-    "total": 77,
-    "auto": 57,
+    "total": 78,
+    "auto": 58,
     "manual": 20
   },
   "manual_count": 94,
-  "events_count": 77,
+  "events_count": 78,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
-    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3242 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
+    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3241 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "goodprice": {
     "count": 1096,
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-28T15:30:17+09:00",
+      "fetched_at": "2026-12-28T19:42:18+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 245,
-      "fetched_at": "2026-12-28T15:30:17+09:00",
+      "fetched_at": "2026-12-28T19:42:18+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-28T15:31:48+09:00",
-    "tourapi_calls": 21,
-    "osm_lookups": 12,
+    "checked_at": "2026-12-28T19:42:22+09:00",
+    "tourapi_calls": 12,
+    "osm_lookups": 6,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -218,11 +218,11 @@
         "with_image": 253
       },
       "restaurants": {
-        "total": 75,
-        "with_coords": 37,
+        "total": 79,
+        "with_coords": 41,
         "coords_filled": 37,
-        "hours_filled": 20,
-        "with_image": 14
+        "hours_filled": 24,
+        "with_image": 16
       },
       "bakeries": {
         "total": 15,
@@ -257,13 +257,13 @@
           "left_districts": 0,
           "notes": [
             "여수시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "북구: Remote end closed connection without response",
+            "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "순천시: Remote end closed connection without response",
             "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "목포시: Remote end closed connection without response",
+            "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
@@ -278,8 +278,8 @@
   "pet_places": {
     "ok": true,
     "count": 1,
-    "api_calls": 2,
+    "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-28T15:31:46+09:00"
+    "checked_at": "2026-12-28T19:42:20+09:00"
   }
 }
