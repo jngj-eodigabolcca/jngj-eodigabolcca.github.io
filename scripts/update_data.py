@@ -1374,7 +1374,7 @@ def gma_exhibitions():
 
 # ───────── 오매광주 문화행사 캘린더 (디어마이광주 행사 포함) ─────────
 # 2026-12-07: 광주문화재단·ACC·구청의 무료 전시·공연이 공공 API에 없어 손으로 넣어 왔다.
-#   오매광주 캘린더는 디어마이광주에 올라온 행사를 '오늘 열리는 것' 위주로 모아 보여 주고,
+#   오매광주 캘린더는 디어마이광주에 올라온 행사를 고른 날짜(기본은 오늘) 하루치씩 보여 주고,
 #   목록이 일반 글자(HTML)로 들어 있어 그대로 읽는다. 상세 정보(장소·요금)는 원문 링크에서 확인.
 OMAE_URL = "https://tour.gwangju.go.kr/home/tour/culture/calendar.cs?m=319"
 OMAE_CATE = {"0301": ("공연", "공연"), "0302": ("전시", "전시"), "0303": ("축제", "행사·축제"),
@@ -1394,37 +1394,62 @@ OMAE_VENUE = [   # 제목에 들어 있는 이름으로 장소를 알아낸다
 ]
 
 
-def omae_probe(page):
-    """2026-12-21 확인용: 캘린더가 다른 날짜를 어떻게 불러오는지 실행 기록에 남긴다 (자료는 바꾸지 않음).
-    확인이 끝나면 이 함수와 부르는 줄을 지운다."""
+OMAE_DAYS = 7      # 오늘 + 앞으로 7일. 하루짜리 연주회·북토크도 며칠 전부터 앱에 보이게
+
+
+def omae_day_url(d):
+    """캘린더에서 날짜를 눌렀을 때와 같은 주소 (curYear·curMonth·curDate — 2026-12-28 실행 기록으로 확인)"""
+    return f"{OMAE_URL}&curDate={d.day}&curMonth={d.month}&curYear={d.year}&click="
+
+
+def omae_page_date(page):
+    """받은 페이지가 며칠 자 화면인지 (숨은 입력칸 값). 못 읽으면 None"""
+    v = {}
+    for tag in re.findall(r"<input\b[^>]*>", page, re.I):
+        n = re.search(r"name=[\"'](curDate|curMonth|curYear)[\"']", tag)
+        x = re.search(r"value=[\"'](\d+)[\"']", tag)
+        if n and x:
+            v[n.group(1)] = int(x.group(1))
     try:
-        log("  🔎 [오매광주 구조 확인] 시작")
-        pats = [r"이전\s*달|다음\s*달|이전\s*날|다음\s*날|prev|next",
-                r"<form\b[^>]*>", r"<input\b[^>]*type=[\"']?hidden[^>]*>",
-                r"onclick=\"[^\"]{0,160}\"", r"(?:sdate|edate|s_date|e_date|ymd|toDate|searchDate|p_date|year|month|day)\s*[=:]",
-                r"function\s+\w*(?:[Dd]ate|[Mm]onth|[Dd]ay|[Cc]al|go|move)\w*\s*\("]
-        seen = 0
-        for pat in pats:
-            for m in re.finditer(pat, page, re.I):
-                a, b = max(0, m.start() - 120), min(len(page), m.end() + 200)
-                snip = re.sub(r"\s+", " ", page[a:b])
-                log(f"   · [{pat[:18]}] {snip[:320]}")
-                seen += 1
-                if seen >= 40:
-                    break
-            if seen >= 40:
-                break
-        for m in re.finditer(r'<script\b[^>]*src="([^"]+)"', page, re.I):
-            log(f"   · script src: {m.group(1)[:160]}")
-        log(f"  🔎 [오매광주 구조 확인] 끝 (페이지 {len(page):,}자)")
-    except Exception as e:
-        log(f"  🔎 [오매광주 구조 확인] 실패: {e}")
+        return datetime(v["curYear"], v["curMonth"], v["curDate"]).date()
+    except (KeyError, ValueError):
+        return None
 
 
 def omae_calendar():
-    page = http_get(OMAE_URL, timeout=25).decode("utf-8", "replace")
-    omae_probe(page)
+    """오늘 화면을 읽고, 이어서 앞으로 7일 화면을 하루씩 읽는다.
+    앞날 화면을 못 받아도 그때까지 읽은 것은 그대로 쓴다(오늘 것만 읽던 예전보다 나빠지지 않게)."""
+    today_page = http_get(OMAE_URL, timeout=25).decode("utf-8", "replace")
     out, seen = [], set()
+    omae_parse(today_page, out, seen)
+    counts, fails = [f"오늘 {len(out)}"], 0
+    for i in range(1, OMAE_DAYS + 1):
+        d = (NOW + timedelta(days=i)).date()
+        time.sleep(1)                                  # 누리집에 부담 주지 않게 천천히
+        try:
+            page = http_get(omae_day_url(d), timeout=25).decode("utf-8", "replace")
+        except Exception as e:
+            fails += 1
+            log(f"  ⚠ 오매광주 {d:%m.%d} 화면을 못 받음: {e}")
+            if fails >= 2:
+                break
+            continue
+        if omae_page_date(page) != d:                  # 다른 날짜 화면이 오면 방식이 바뀐 것 → 그만 묻고 단서만 남김
+            fn = re.search(r"function\s+fn_clickDate\b.{0,500}", page, re.S)
+            log(f"  ⚠ 오매광주 날짜 이동이 안 됨 ({d:%m.%d} 요청 → {omae_page_date(page)}) "
+                + re.sub(r"\s+", " ", fn.group(0) if fn else "")[:400])
+            break
+        before = len(out)
+        omae_parse(page, out, seen)
+        counts.append(f"{d:%m.%d} +{len(out) - before}")
+    log("  · 오매광주 날짜별 새 행사: " + " · ".join(counts))
+    if not out:
+        raise RuntimeError("오매광주 캘린더에서 행사를 읽지 못함 (누리집 구조가 바뀌었을 수 있음)")
+    return out
+
+
+def omae_parse(page, out, seen):
+    """캘린더 화면 한 장에서 행사를 읽어 out 에 더한다 (seen: 이미 읽은 행사)"""
     date_re = re.compile(r"(20\d\d)[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})\.?\s*[~∼\-]\s*(20\d\d)[.\-/]\s*(\d{1,2})[.\-/]\s*(\d{1,2})")
     for m in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S | re.I):
         href, inner = html.unescape(m.group(1)), m.group(2)
@@ -1477,9 +1502,6 @@ def omae_calendar():
             "tags": [t for t in dict.fromkeys([cat, sub, region_tag(district) if district else "광주"]) if t],
             "origin": "auto", "api": "omae", "verified": TODAY_ISO,
         })
-    if not out:
-        raise RuntimeError("오매광주 캘린더에서 행사를 읽지 못함 (누리집 구조가 바뀌었을 수 있음)")
-    return out
 
 
 def smart_event_key(e):
