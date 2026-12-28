@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-28T01:01:35+09:00",
+  "updated_at": "2026-12-28T15:03:01+09:00",
   "auto_update": true,
   "sources": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 3,
+      "count": 6,
       "message": "정상 수집"
     },
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "count": 40,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 10시간 전 자료 40건 사용"
+      "count": 33,
+      "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": false,
-      "count": 0,
-      "message": "수집 실패 · 지난 자료 11건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
+      "ok": true,
+      "count": 18,
+      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 13건 포함 · 긴 전시 조회 실패(지난 자료 0건 유지))"
     },
     {
       "id": "gma",
@@ -57,7 +57,7 @@
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 3,
+      "count": 6,
       "message": "정상 수집"
     },
     {
@@ -70,16 +70,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "count": 40,
       "ok": true,
-      "message": "하루 한 번만 받아요 · 10시간 전 자료 40건 사용"
+      "count": 33,
+      "message": "정상 수집"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
-      "ok": false,
-      "count": 0,
-      "message": "수집 실패 · 지난 자료 11건 유지 (문화정보원 period 호출 실패 → period2/PageNo: Remote end closed connection without response)"
+      "ok": true,
+      "count": 18,
+      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 13건 포함 · 긴 전시 조회 실패(지난 자료 0건 유지))"
     },
     {
       "id": "gma",
@@ -104,12 +104,12 @@
     }
   ],
   "counts": {
-    "total": 65,
-    "auto": 55,
-    "manual": 10
+    "total": 77,
+    "auto": 57,
+    "manual": 20
   },
   "manual_count": 94,
-  "events_count": 65,
+  "events_count": 77,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
@@ -120,22 +120,22 @@
     "message": "착한가격업소 1096곳 (전남광주통합특별시 착한가격업소 현황(26.12.기준).xlsx)"
   },
   "shelters": {
-    "count": 0,
-    "message": "쉼터 수집 실패: 공유플랫폼 접속 안 됨 (https·http 모두 시도) · Remote end closed connection without response"
+    "count": 21153,
+    "message": "cold: 10354곳 · 좌표 10354 · 시간 2146 (전국 66127줄 · 67쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10799곳 · 좌표 10799 · 시간 137 (전국 71311줄 · 72쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
       "name": "공휴일",
-      "ok": false,
+      "ok": true,
       "count": 46,
-      "fetched_at": "2026-12-10T23:35:53+09:00",
-      "message": "수집 실패 · 지난 자료 유지 (Remote end closed connection without response)"
+      "fetched_at": "2026-12-28T15:30:17+09:00",
+      "fields": []
     },
     "libraries": {
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-28T01:15:42+09:00",
+      "fetched_at": "2026-12-28T15:30:17+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 245,
-      "fetched_at": "2026-12-28T01:15:42+09:00",
+      "fetched_at": "2026-12-28T15:30:17+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-28T01:16:11+09:00",
-    "tourapi_calls": 32,
-    "osm_lookups": 242,
+    "checked_at": "2026-12-28T15:31:48+09:00",
+    "tourapi_calls": 21,
+    "osm_lookups": 12,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -218,11 +218,11 @@
         "with_image": 253
       },
       "restaurants": {
-        "total": 79,
-        "with_coords": 41,
+        "total": 75,
+        "with_coords": 37,
         "coords_filled": 37,
-        "hours_filled": 24,
-        "with_image": 16
+        "hours_filled": 20,
+        "with_image": 14
       },
       "bakeries": {
         "total": 15,
@@ -248,7 +248,7 @@
       "goodprice": {
         "total": 1096,
         "with_coords": 285,
-        "looked_up": 109,
+        "looked_up": 0,
         "sbiz": {
           "districts": 0,
           "pages": 0,
@@ -257,13 +257,13 @@
           "left_districts": 0,
           "notes": [
             "여수시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "북구: Remote end closed connection without response",
             "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "서구: Remote end closed connection without response",
+            "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "목포시: Remote end closed connection without response",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
@@ -273,12 +273,13 @@
       }
     }
   },
-  "kopis_last_try": "2026-12-27T14:30:37+09:00",
-  "kopis_last_ok": "2026-12-27T14:30:37+09:00",
+  "kopis_last_try": "2026-12-28T15:03:01+09:00",
+  "kopis_last_ok": "2026-12-28T15:03:01+09:00",
   "pet_places": {
-    "ok": false,
-    "message": "Remote end closed connection without response",
-    "checked_at": "2026-12-28T01:16:01+09:00",
-    "count": 1
+    "ok": true,
+    "count": 1,
+    "api_calls": 2,
+    "scanned": 69,
+    "checked_at": "2026-12-28T15:31:46+09:00"
   }
 }

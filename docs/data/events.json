@@ -24,7 +24,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/832376",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서커스/마술",
@@ -203,7 +203,7 @@
     "url": "https://naju.museum.go.kr/prog/spclexht/B/kor/sub02_02_01/view.do?spclExhtId=SPCLEXHT_00000000046",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "전남",
@@ -353,7 +353,7 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=76",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "전남"
@@ -489,14 +489,14 @@
     "url": "",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "전남"
     ]
   },
   {
-    "detailAt": "2026-12-20",
+    "detailAt": "2026-12-28",
     "id": "kopis-PF304289",
     "apiId": "PF304289",
     "category": "공연",
@@ -520,7 +520,7 @@
     "url": "http://www.ticketlink.co.kr/product/66413",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "연극",
@@ -552,12 +552,39 @@
     "url": "https://booking.naver.com/booking/12/bizes/1771906",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서커스/마술",
       "전남"
     ]
+  },
+  {
+    "id": "omae-10565",
+    "apiId": "10565",
+    "category": "축제",
+    "subtype": "행사·축제",
+    "title": "ACC 윈터 페스타(ACC Winter Festa)",
+    "venue": "국립아시아문화전당",
+    "venueId": "acc",
+    "district": "동구",
+    "address": "",
+    "date": "11.28 — 12.29",
+    "start": "2026-11-28",
+    "end": "2026-12-29",
+    "time": "시간은 원문에서 확인",
+    "price": "요금은 원문에서 확인",
+    "status": "진행중",
+    "source": "오매광주 문화행사 캘린더(디어마이광주)",
+    "url": "https://dmgj.kr/event.es?mid=a10303000000&p_cate=0303&category=0303000000&act=view&seq=10565",
+    "tags": [
+      "축제",
+      "행사·축제",
+      "광주"
+    ],
+    "origin": "auto",
+    "api": "omae",
+    "verified": "2026-12-28"
   },
   {
     "id": "gj-yangnim-xmas-2026",
@@ -600,6 +627,32 @@
     }
   },
   {
+    "id": "extra-gj-518-xmas-culture-fest-2026",
+    "category": "축제",
+    "subtype": "성탄 축제",
+    "title": "2026 빛고을 성탄문화축제",
+    "venue": "5·18민주광장",
+    "district": "동구",
+    "address": "광주 동구 금남로 일원 5·18민주광장",
+    "date": "~1.31",
+    "start": "2026-11-29",
+    "end": "2027-01-31",
+    "time": "저녁 트리 점등 (연말까지 캐럴 거리공연)",
+    "price": "무료 (야외)",
+    "verify": "대형 성탄트리와 캐럴 거리공연이 있는 도심 광장 겨울 축제",
+    "tags": [
+      "축제",
+      "크리스마스",
+      "무료",
+      "야외"
+    ],
+    "source": "노컷뉴스 '전남광주 곳곳 크리스마스 불빛' (2026.12.8)",
+    "url": "https://www.nocutnews.co.kr/news/6618493",
+    "status": "진행중",
+    "verified": "2026-12-28",
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-25",
     "id": "culture-412064",
     "apiId": "412064",
@@ -625,11 +678,38 @@
     "url": "https://minhwamuseum.com/g5/bbs/board.php?bo_table=exhibition&wr_id=77",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "전남"
     ]
+  },
+  {
+    "id": "extra-gj-songjeong-station-lights-2026",
+    "category": "행사",
+    "subtype": "빛 조형물",
+    "title": "광주송정역 성탄트리·빛 조형물 「광산의 시간을 빛으로 잇다」",
+    "venue": "광주송정역 광장",
+    "district": "광산구",
+    "address": "광주 광산구 상무대로 201 광주송정역 일원",
+    "date": "12.1~1.3",
+    "start": "2026-12-01",
+    "end": "2027-01-03",
+    "time": "저녁 점등",
+    "price": "무료 (야외)",
+    "verify": "광산구 21개 동 주민이 꾸민 집 모양 조명·트리 21개 · 기차 벽화 포토존",
+    "tags": [
+      "행사",
+      "크리스마스",
+      "포토존",
+      "무료",
+      "야외"
+    ],
+    "source": "MTN '광주송정역 빛 조형물로 겨울철 문화공간 조성' (2026.11.27)",
+    "url": "https://news.mtn.co.kr/article/2026112709542116291",
+    "status": "진행중",
+    "verified": "2026-12-28",
+    "origin": "manual"
   },
   {
     "detailAt": "2026-12-25",
@@ -657,7 +737,7 @@
     "url": "https://blog.naver.com/kr_gallery/224491012868",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "전남",
@@ -695,6 +775,61 @@
     "verified": "2026-12-28"
   },
   {
+    "id": "extra-gj-bitgoeul-winter-lights-2026",
+    "category": "축제",
+    "subtype": "경관조명",
+    "title": "2026 빛고을 겨울축제 경관조명",
+    "venue": "빛고을시민문화관 광장·희경루 일원",
+    "district": "남구",
+    "address": "광주 남구 구성로 145 빛고을시민문화관",
+    "date": "12.4~12.31",
+    "start": "2026-12-04",
+    "end": "2026-12-31",
+    "time": "저녁 점등",
+    "price": "무료 (야외)",
+    "contact": "광주문화재단",
+    "verify": "광주문화재단 겨울축제 트리·경관조명, 연말까지 운영",
+    "tags": [
+      "축제",
+      "야경",
+      "무료",
+      "야외"
+    ],
+    "source": "노컷뉴스 '전남광주 곳곳 크리스마스 불빛' (2026.12.8)",
+    "url": "https://www.nocutnews.co.kr/news/6618493",
+    "status": "진행중",
+    "verified": "2026-12-28",
+    "origin": "manual"
+  },
+  {
+    "id": "extra-sc-garden-xmas-world-2026",
+    "category": "축제",
+    "subtype": "겨울 정원 축제",
+    "title": "순천만국가정원 「세계의 정원이 크리스마스를 만나다」",
+    "venue": "순천만국가정원",
+    "district": "순천시",
+    "address": "전남 순천시 국가정원1호길 47",
+    "date": "12.4~1.24",
+    "start": "2026-12-04",
+    "end": "2027-01-24",
+    "time": "09:00~20:00 (입장 19:00 마감) · 매월 마지막 주 월요일 휴원",
+    "price": "성인 10,000원 · 청소년 7,000원 · 어린이 5,000원 / 17시 이후 야간권 반값",
+    "verify": "정원 곳곳 크리스마스 조명·트리 · 저녁엔 야간권이 저렴",
+    "tags": [
+      "축제",
+      "크리스마스",
+      "야경",
+      "가족",
+      "유료",
+      "야외"
+    ],
+    "source": "여행을 말하다 '순천만국가정원 크리스마스 축제' (2026.12.23)",
+    "url": "https://www.telltrip.com/festival/suncheonman-national-garden-christmas-festival-announced/",
+    "status": "진행중",
+    "verified": "2026-12-28",
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-26",
     "id": "culture-412909",
     "apiId": "412909",
@@ -720,7 +855,7 @@
     "url": "http://www.deyoungmuseum.co.kr",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "광주"
@@ -752,7 +887,7 @@
     "url": "https://bukgu.gwangju.kr/board.es?mid=a70504020100&bid=0261&act=view&list_no=137&mid=a70504020100&bid=0261&nPage=1&b_list=10&orderby=&dept_code=&tag=&step_yn=&list_no=137&act=view&_csrf=b4da3194-d8ed-4752-b3ea-c04c8a721598&keyField=&keyWord=",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "광주",
@@ -760,7 +895,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-19",
+    "detailAt": "2026-12-28",
     "id": "culture-413202",
     "apiId": "413202",
     "category": "전시",
@@ -785,7 +920,7 @@
     "url": "https://gmap.gwangju.go.kr/",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "광주",
@@ -793,7 +928,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-19",
+    "detailAt": "2026-12-28",
     "id": "culture-414135",
     "apiId": "414135",
     "category": "전시",
@@ -818,7 +953,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010454",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "광주",
@@ -826,7 +961,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-19",
+    "detailAt": "2026-12-28",
     "id": "culture-414136",
     "apiId": "414136",
     "category": "전시",
@@ -851,7 +986,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010391",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "광주",
@@ -914,7 +1049,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010421",
     "origin": "auto",
     "api": "culture",
-    "verified": "2026-12-26",
+    "verified": "2026-12-28",
     "tags": [
       "전시",
       "광주",
@@ -946,7 +1081,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015907",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "연극",
@@ -954,7 +1089,7 @@
     ]
   },
   {
-    "status": "예정",
+    "status": "진행중",
     "verified": "2026-12-07",
     "source": "남도여행길잡이 2026 전남 지역축제 현황",
     "url": "https://www.namdokorea.com/content/view.do?menuCd=T007005002",
@@ -1043,7 +1178,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768029",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "연극",
@@ -1075,12 +1210,39 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017084",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서양음악(클래식)",
       "전남"
     ]
+  },
+  {
+    "id": "extra-mp-new-year-bell-2027",
+    "category": "행사",
+    "subtype": "타종식",
+    "title": "2027 정미년 새해맞이 타종식",
+    "venue": "유달산 시민종각·노적봉 일원",
+    "district": "목포시",
+    "address": "전남 목포시 유달산 노적봉 일원",
+    "date": "12.31~1.1",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "time": "12.31 23:00 ~ 1.1 00:45",
+    "price": "무료",
+    "verify": "카운트다운·33타 타종, 시립예술단 공연, 불꽃 연출, 떡국 나눔",
+    "tags": [
+      "행사",
+      "새해",
+      "타종",
+      "무료",
+      "야외"
+    ],
+    "source": "남도일보 '목포시, 연말연시 축제 풍성' (2026.12.23)",
+    "url": "https://www.namdonews.com/news/articleView.html?idxno=933090",
+    "status": "예정",
+    "verified": "2026-12-28",
+    "origin": "manual"
   },
   {
     "detailAt": "2026-12-27",
@@ -1107,7 +1269,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768088",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "대중음악",
@@ -1139,12 +1301,38 @@
     "url": "https://booking.naver.com/booking/12/bizes/263658",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
       "광주"
     ]
+  },
+  {
+    "id": "extra-ys-jangcheok-sunset-2026",
+    "category": "행사",
+    "subtype": "해넘이",
+    "title": "여수 소라면 장척마을 해넘이",
+    "venue": "소라면 장척마을",
+    "district": "여수시",
+    "address": "전남 여수시 소라면 장척마을 일원",
+    "date": "12.31",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "time": "일몰 무렵 (올해 마지막 일몰 17시 20분대)",
+    "price": "무료",
+    "verify": "향일암 일출제와 함께 여는 분산 행사의 해넘이 · 세부 시간은 여수시 확인",
+    "tags": [
+      "행사",
+      "해넘이",
+      "무료",
+      "야외"
+    ],
+    "source": "전남일보 '첫 해 어디서 맞을까…완도·여수·고흥 해맞이 명소 3선' (2026.12.25)",
+    "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000097858",
+    "status": "예정",
+    "verified": "2026-12-28",
+    "origin": "manual"
   },
   {
     "id": "mp-haenam-sun-2026",
@@ -1210,6 +1398,61 @@
     "origin": "manual"
   },
   {
+    "id": "extra-gh-namyeol-sunrise-2027",
+    "category": "행사",
+    "subtype": "해맞이",
+    "title": "2027 고흥 남열 해맞이 행사",
+    "venue": "남열해돋이해수욕장 일원",
+    "district": "고흥군",
+    "address": "전남 고흥군 영남면 남열리 남열해돋이해수욕장",
+    "date": "1.1",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "time": "새해 첫날 일출 전후",
+    "price": "무료",
+    "verify": "고흥군 주최 새해 해맞이 · 혼잡 예상, 세부 시간은 고흥군 확인",
+    "tags": [
+      "행사",
+      "해맞이",
+      "새해",
+      "무료",
+      "야외"
+    ],
+    "source": "전남일보 '첫 해 어디서 맞을까…완도·여수·고흥 해맞이 명소 3선' (2026.12.25)",
+    "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000097858",
+    "status": "예정",
+    "verified": "2026-12-28",
+    "origin": "manual"
+  },
+  {
+    "id": "extra-gy-seomjin-sky-sunrise-2027",
+    "category": "행사",
+    "subtype": "해맞이",
+    "title": "섬진강별빛스카이 새해 해맞이 특별 운영",
+    "venue": "섬진강별빛스카이 (망덕포구)",
+    "district": "광양시",
+    "address": "전남 광양시 진월면 망덕포구 일원",
+    "date": "1.1",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "time": "07:00 조기 개장 (일출 약 07:37)",
+    "price": "짚와이어 성인 25,000원 · 청소년 20,000원 · 어린이 10,000원 · 광양시민 50% 할인",
+    "contact": "061-772-8980",
+    "verify": "평소보다 2시간 일찍 열어 짚와이어로 섬진강 위 해맞이 · 배알도 해운정도 일출 명소",
+    "tags": [
+      "행사",
+      "해맞이",
+      "체험",
+      "유료",
+      "야외"
+    ],
+    "source": "서울신문 '광양시, 섬진강별빛스카이에서 해맞이 행사' (2026.12.25)",
+    "url": "https://go.seoul.co.kr/news/newsView.php?id=20261225500093",
+    "status": "예정",
+    "verified": "2026-12-28",
+    "origin": "manual"
+  },
+  {
     "detailAt": "2026-12-25",
     "id": "tour-3444186",
     "apiId": "3444186",
@@ -1248,7 +1491,59 @@
     ]
   },
   {
-    "detailAt": "2026-12-20",
+    "id": "extra-ys-distributed-sunrise-2027",
+    "category": "행사",
+    "subtype": "해맞이",
+    "title": "여수 새해 분산일출제 (오동도·무술목 등 21곳)",
+    "venue": "오동도·무술목 등 21곳",
+    "district": "여수시",
+    "address": "전남 여수시 오동도·돌산 무술목 등",
+    "date": "1.1",
+    "start": "2027-01-01",
+    "end": "2027-01-01",
+    "time": "일출 전후 (일출 약 07:36)",
+    "price": "무료",
+    "verify": "향일암 인파를 피해 동네 가까이에서 · 떡국·따뜻한 음료 나눔",
+    "tags": [
+      "행사",
+      "해맞이",
+      "새해",
+      "무료",
+      "야외"
+    ],
+    "source": "더팩트 '여수 향일암서 새해맞이 일출제' (2026.12.23)",
+    "url": "https://news.tf.co.kr/read/ogmeta/2404591.htm",
+    "status": "예정",
+    "verified": "2026-12-28",
+    "origin": "manual"
+  },
+  {
+    "id": "extra-gh-haechangman-oyster-2027",
+    "category": "축제",
+    "subtype": "먹거리 축제",
+    "title": "제2회 해창만 고흥 굴 축제",
+    "venue": "해창만 오토캠핑장 일원",
+    "district": "고흥군",
+    "address": "전남 고흥군 포두면 해창만 오토캠핑장 일원",
+    "date": "1.2",
+    "start": "2027-01-02",
+    "end": "2027-01-02",
+    "time": "세부 시간은 고흥군 확인",
+    "price": "입장 무료 (먹거리 별도)",
+    "verify": "고흥 특산 굴을 주제로 한 하루 축제",
+    "tags": [
+      "축제",
+      "먹거리",
+      "야외"
+    ],
+    "source": "이뉴스투데이 '고흥군, 제6회 안전관리실무위원회 개최' (2026.12.16)",
+    "url": "http://www.enewstoday.co.kr/news/articleView.html?idxno=2505008",
+    "status": "예정",
+    "verified": "2026-12-28",
+    "origin": "manual"
+  },
+  {
+    "detailAt": "2026-12-28",
     "id": "kopis-PF301683",
     "apiId": "PF301683",
     "category": "음악",
@@ -1272,7 +1567,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1741288",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "대중음악",
@@ -1304,7 +1599,7 @@
     "url": "http://www.ticketlink.co.kr/product/67260",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1336,7 +1631,7 @@
     "url": "http://www.ticketlink.co.kr/product/66809",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "대중음악",
@@ -1368,7 +1663,7 @@
     "url": "http://www.ticketlink.co.kr/product/67247",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1400,7 +1695,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1800452",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "연극",
@@ -1432,7 +1727,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015446",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1464,7 +1759,7 @@
     "url": "https://www.accf.or.kr/main/product/detail/ko/462",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "무용(서양/한국무용)",
@@ -1496,7 +1791,7 @@
     "url": "http://www.ticketlink.co.kr/product/67573",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1528,7 +1823,7 @@
     "url": "http://www.ticketlink.co.kr/product/67379",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1560,7 +1855,7 @@
     "url": "http://www.ticketlink.co.kr/product/67501",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1592,7 +1887,7 @@
     "url": "http://www.ticketlink.co.kr/product/66820",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1624,7 +1919,7 @@
     "url": "http://www.ticketlink.co.kr/product/67094",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1656,7 +1951,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015949",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "대중음악",
@@ -1688,7 +1983,7 @@
     "url": "https://www.accf.or.kr/main/product/detailChildren/ko/463",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "대중음악",
@@ -1720,7 +2015,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014991",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1790,7 +2085,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1801948",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1822,7 +2117,7 @@
     "url": "http://www.ticketlink.co.kr/product/66837",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1854,7 +2149,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1791980",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1886,7 +2181,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017589",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1918,7 +2213,7 @@
     "url": "http://www.ticketlink.co.kr/product/66634",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1950,7 +2245,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1039392",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "대중무용",
@@ -1982,7 +2277,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768424",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2014,7 +2309,7 @@
     "url": "http://www.ticketlink.co.kr/product/66838",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "서커스/마술",
@@ -2046,7 +2341,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1770894",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2078,10 +2373,48 @@
     "url": "https://booking.naver.com/booking/12/bizes/1783549",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-27",
+    "verified": "2026-12-28",
     "tags": [
       "공연",
       "뮤지컬",
+      "광주"
+    ]
+  },
+  {
+    "detailAt": "2026-12-28",
+    "id": "tour-2614198",
+    "apiId": "2614198",
+    "category": "축제",
+    "subtype": "관광공사 행사",
+    "title": "2027 ACE Fair",
+    "venue": "김대중컨벤션센터",
+    "district": "서구",
+    "address": "전남광주통합특별시 서구 상무누리로 30",
+    "date": "2027-09-23 ~ 2027-09-26",
+    "time": "10:00~17:00",
+    "price": "[현장등록] - 성인 10,000원 - 청소년 5,000원 - 어린이/경로(65세이상)/장애인/유공자 무료[단체참관]- 사무국 문의",
+    "age": "전 연령",
+    "program": "- 메인 프로그램 : 문화콘텐츠 전시회 - 부대 행사 및 프로그램 : 라이선싱 수출 상담회 / 학술행사 / 크리에이터·아티스트가 참여하는 무대 이벤트 / 일러스트레이션페어 / 쥬씨 페스티벌 / 세모귀 마켓 / 보드게임존 / 버블쇼 등",
+    "booking": "",
+    "parking": "",
+    "spendtime": "",
+    "sponsor": "문화체육관광부, 전남광주통합특별시",
+    "status": "예정",
+    "start": "2027-09-23",
+    "end": "2027-09-26",
+    "image": "https://tong.visitkorea.or.kr/cms/resource/34/4147834_image2_1.jpg",
+    "lat": 35.1468884464,
+    "lng": 126.8405217823,
+    "contact": "062-611-2242",
+    "description": "",
+    "source": "한국관광공사 TourAPI",
+    "url": "",
+    "origin": "auto",
+    "api": "tourapi",
+    "venueId": "kdj",
+    "verified": "2026-12-28",
+    "tags": [
+      "축제",
       "광주"
     ]
   },
