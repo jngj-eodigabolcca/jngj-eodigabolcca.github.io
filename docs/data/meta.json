@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T04:57:53+09:00",
+  "updated_at": "2026-12-29T15:56:54+09:00",
   "auto_update": true,
   "sources": [
     {
@@ -19,16 +19,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "ok": true,
       "count": 33,
-      "message": "정상 수집"
+      "ok": true,
+      "message": "하루 한 번만 받아요 · 10시간 전 자료 33건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 21,
-      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 15건 포함 · 긴 전시 조회 실패(지난 자료 2건 유지))"
+      "count": 24,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 14건 포함 · 긴 전시 조회는 건너뜀)"
     },
     {
       "id": "gma",
@@ -49,7 +49,7 @@
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
       "count": 4,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (API 10774행))"
+      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
     }
   ],
   "api_status": [
@@ -70,16 +70,16 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "ok": true,
       "count": 33,
-      "message": "정상 수집"
+      "ok": true,
+      "message": "하루 한 번만 받아요 · 10시간 전 자료 33건 사용"
     },
     {
       "id": "culture",
       "name": "문화정보원 전시·체험",
       "ok": true,
-      "count": 21,
-      "message": "정상 수집 (기간별 조회 · 10쪽 읽음 · 진행 중이던 것 15건 포함 · 긴 전시 조회 실패(지난 자료 2건 유지))"
+      "count": 24,
+      "message": "정상 수집 (기간별 조회 · 6쪽 읽음 · 진행 중이던 것 14건 포함 · 긴 전시 조회는 건너뜀)"
     },
     {
       "id": "gma",
@@ -100,7 +100,7 @@
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
       "count": 4,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (API 10774행))"
+      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (전국공연행사정보표준데이터.csv · API 실패 (<urlopen error _ssl.c:994: The handshake operation timed out>)))"
     }
   ],
   "counts": {
@@ -113,15 +113,15 @@
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
-    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3241 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
+    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3242 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "goodprice": {
     "count": 1096,
     "message": "착한가격업소 1096곳 (전남광주통합특별시 착한가격업소 현황(26.12.기준).xlsx)"
   },
   "shelters": {
-    "count": 21221,
-    "message": "cold: 10422곳 · 좌표 10422 · 시간 2212 (전국 66648줄 · 67쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10799곳 · 좌표 10799 · 시간 137 (전국 71311줄 · 72쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 21286,
+    "message": "cold: 10422곳 · 좌표 10422 · 시간 2212 (전국 66648줄 · 67쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 10864곳 · 좌표 10864 · 시간 137 (전국 71833줄 · 72쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-29T05:27:21+09:00",
+      "fetched_at": "2026-12-29T16:22:45+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -171,7 +171,7 @@
       "name": "평생학습 강좌",
       "ok": true,
       "count": 245,
-      "fetched_at": "2026-12-29T05:27:21+09:00",
+      "fetched_at": "2026-12-29T16:22:45+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-29T05:27:24+09:00",
-    "tourapi_calls": 36,
-    "osm_lookups": 319,
+    "checked_at": "2026-12-29T16:22:48+09:00",
+    "tourapi_calls": 18,
+    "osm_lookups": 114,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -248,7 +248,7 @@
       "goodprice": {
         "total": 1096,
         "with_coords": 285,
-        "looked_up": 150,
+        "looked_up": 52,
         "sbiz": {
           "districts": 0,
           "pages": 0,
@@ -260,14 +260,14 @@
             "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "순천시: Remote end closed connection without response",
-            "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "서구: Remote end closed connection without response",
             "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "무안군: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>",
+            "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "해남군: 10 INVALID_REQUEST_PARAMETER_ERROR"
+            "해남군: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
           ]
         }
       }
@@ -280,6 +280,6 @@
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-29T05:27:22+09:00"
+    "checked_at": "2026-12-29T16:22:47+09:00"
   }
 }
