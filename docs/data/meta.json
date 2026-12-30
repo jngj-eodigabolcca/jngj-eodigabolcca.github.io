@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-30T15:01:38+09:00",
+  "updated_at": "2026-12-31T01:56:36+09:00",
   "auto_update": true,
   "sources": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 5,
+      "count": 1,
       "message": "정상 수집"
     },
     {
@@ -19,9 +19,9 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "ok": true,
       "count": 35,
-      "message": "정상 수집"
+      "ok": true,
+      "message": "하루 한 번만 받아요 · 10시간 전 자료 35건 사용"
     },
     {
       "id": "culture",
@@ -41,7 +41,7 @@
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
       "ok": true,
-      "count": 6,
+      "count": 5,
       "message": "정상 수집"
     },
     {
@@ -57,7 +57,7 @@
       "id": "tourapi",
       "name": "관광공사 행사·축제",
       "ok": true,
-      "count": 5,
+      "count": 1,
       "message": "정상 수집"
     },
     {
@@ -70,9 +70,9 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
-      "ok": true,
       "count": 35,
-      "message": "정상 수집"
+      "ok": true,
+      "message": "하루 한 번만 받아요 · 10시간 전 자료 35건 사용"
     },
     {
       "id": "culture",
@@ -92,7 +92,7 @@
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
       "ok": true,
-      "count": 6,
+      "count": 5,
       "message": "정상 수집"
     },
     {
@@ -104,24 +104,24 @@
     }
   ],
   "counts": {
-    "total": 78,
-    "auto": 58,
+    "total": 73,
+    "auto": 53,
     "manual": 20
   },
   "manual_count": 94,
-  "events_count": 78,
+  "events_count": 73,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
-    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3241 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
+    "message": "키즈카페 168곳 (인허가 96 + 놀이시설 새로 72 · 좌표 72 (받은 줄 3240 · 항목 pfctSn,pfctNm,zip,lotnoAddr,lotnoDaddr,ronaAddr,ronaDaddr,instlYmd,clsgYmd,acptnYmd,etcSufa,exfcYn,fcar,instlPlaceCd,instlPlaceCdNm,dutyCd,dutyCdNm,prvtPblcYnCd,prvtPblcYnCdNm,operYnCd))"
   },
   "goodprice": {
     "count": 1096,
     "message": "착한가격업소 1096곳 (전남광주통합특별시 착한가격업소 현황(26.12.기준).xlsx)"
   },
   "shelters": {
-    "count": 21596,
-    "message": "cold: 10577곳 · 좌표 10577 · 시간 2368 (전국 66926줄 · 67쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 11019곳 · 좌표 11019 · 시간 137 (전국 72102줄 · 73쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 19970,
+    "message": "cold: 8951곳 · 좌표 8951 · 시간 2122 (전국 58000줄 · 58쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 11019곳 · 좌표 11019 · 시간 137 (전국 72102줄 · 73쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
   },
   "local": {
     "holidays": {
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-30T15:27:04+09:00",
+      "fetched_at": "2026-12-31T02:16:44+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -170,8 +170,8 @@
     "programs": {
       "name": "평생학습 강좌",
       "ok": true,
-      "count": 245,
-      "fetched_at": "2026-12-30T15:27:04+09:00",
+      "count": 244,
+      "fetched_at": "2026-12-31T02:16:44+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,10 +204,10 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-30T15:27:07+09:00",
-    "tourapi_calls": 12,
-    "osm_lookups": 4,
-    "wiki_lookups": 1,
+    "checked_at": "2026-12-31T02:16:47+09:00",
+    "tourapi_calls": 13,
+    "osm_lookups": 6,
+    "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
       "venues": {
@@ -261,8 +261,8 @@
             "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "남구: Remote end closed connection without response",
+            "서구: Remote end closed connection without response",
+            "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
@@ -280,6 +280,6 @@
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-30T15:27:05+09:00"
+    "checked_at": "2026-12-31T02:16:45+09:00"
   }
 }

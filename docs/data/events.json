@@ -55,7 +55,7 @@
     "url": "http://www.jindo.go.kr",
     "origin": "auto",
     "api": "stdevents",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "지역 공연",
@@ -91,7 +91,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-30"
+    "verified": "2026-12-31"
   },
   {
     "id": "gma-939",
@@ -121,7 +121,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-30"
+    "verified": "2026-12-31"
   },
   {
     "id": "omae-10287",
@@ -148,34 +148,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-30"
-  },
-  {
-    "id": "omae-9498",
-    "apiId": "9498",
-    "category": "행사",
-    "subtype": "교육·체험",
-    "title": "전남미술관 MTT 2026 하반기 인문학 아카데미",
-    "venue": "전남미술관",
-    "venueId": null,
-    "district": "광양시",
-    "address": "",
-    "date": "04.22 — 12.30",
-    "start": "2026-04-22",
-    "end": "2026-12-30",
-    "time": "시간은 원문에서 확인",
-    "price": "요금은 원문에서 확인",
-    "status": "진행중",
-    "source": "오매광주 문화행사 캘린더(디어마이광주)",
-    "url": "https://dmgj.kr/event.es?mid=a10304000000&p_cate=0304&category=0304000000&act=view&seq=9498",
-    "tags": [
-      "행사",
-      "교육·체험",
-      "전남"
-    ],
-    "origin": "auto",
-    "api": "omae",
-    "verified": "2026-12-30"
+    "verified": "2026-12-31"
   },
   {
     "detailAt": "2026-12-25",
@@ -386,7 +359,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-30"
+    "verified": "2026-12-31"
   },
   {
     "id": "omae-10665",
@@ -413,7 +386,7 @@
     ],
     "origin": "auto",
     "api": "omae",
-    "verified": "2026-12-30"
+    "verified": "2026-12-31"
   },
   {
     "time": "11.5(목) 창단 첫 홈경기 vs 한국도로공사 · 이후 홈경기 일정은 구단·KOVO 확인",
@@ -719,39 +692,6 @@
     "origin": "manual"
   },
   {
-    "detailAt": "2026-12-25",
-    "id": "culture-409420",
-    "apiId": "409420",
-    "category": "전시",
-    "subtype": "전시",
-    "title": "이도은 “청향의 뜰 : 먹빛으로 피어난 이야기”",
-    "venue": "KR갤러리",
-    "venueId": null,
-    "district": "목포시",
-    "address": "전남광주통합특별시 목포시 평화로 38 6층",
-    "date": "2026-12-01 ~ 2026-12-30",
-    "time": "시간은 공식 원문에서 확인",
-    "price": "무료관람",
-    "contact": "KR갤러리 0507-1329-9061",
-    "description": "",
-    "status": "진행중",
-    "start": "2026-12-01",
-    "end": "2026-12-30",
-    "image": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202611/9ad16743ae1e4e0183110eb775f93f43.png",
-    "lat": 34.7946688364308,
-    "lng": 126.42957612320845,
-    "source": "한국문화정보원 문화정보",
-    "url": "https://blog.naver.com/kr_gallery/224491012868",
-    "origin": "auto",
-    "api": "culture",
-    "verified": "2026-12-30",
-    "tags": [
-      "전시",
-      "전남",
-      "무료"
-    ]
-  },
-  {
     "id": "gma-963",
     "apiId": "963",
     "category": "전시",
@@ -779,7 +719,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-30"
+    "verified": "2026-12-31"
   },
   {
     "id": "extra-gj-bitgoeul-winter-lights-2026",
@@ -902,39 +842,6 @@
     ]
   },
   {
-    "detailAt": "2026-12-28",
-    "id": "culture-413202",
-    "apiId": "413202",
-    "category": "전시",
-    "subtype": "전시",
-    "title": "2026 디지털아트 컬처랩 쇼케이스 《오픈 랩(OPEN LAB)》",
-    "venue": "광주미디어아트 플랫폼",
-    "venueId": "gmap",
-    "district": "남구",
-    "address": "전남광주통합특별시 남구 천변좌로338번길 7 광주미디어아트 플랫폼",
-    "date": "2026-12-10 ~ 2026-12-30",
-    "time": "시간은 공식 원문에서 확인",
-    "price": "무료",
-    "contact": "070-4195-2507",
-    "description": "",
-    "status": "진행중",
-    "start": "2026-12-10",
-    "end": "2026-12-30",
-    "image": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/558d15fac53a477e9e733cdc817f71a5.png",
-    "lat": 35.14839069232047,
-    "lng": 126.90809133496894,
-    "source": "한국문화정보원 문화정보",
-    "url": "https://gmap.gwangju.go.kr/",
-    "origin": "auto",
-    "api": "culture",
-    "verified": "2026-12-30",
-    "tags": [
-      "전시",
-      "광주",
-      "무료"
-    ]
-  },
-  {
     "detailAt": "2026-12-29",
     "id": "culture-414135",
     "apiId": "414135",
@@ -1028,7 +935,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2026-12-30"
+    "verified": "2026-12-31"
   },
   {
     "status": "진행중",
@@ -1190,38 +1097,6 @@
       "공연",
       "연극",
       "전남"
-    ]
-  },
-  {
-    "detailAt": "2026-12-30",
-    "id": "kopis-PF309782",
-    "apiId": "PF309782",
-    "category": "음악",
-    "subtype": "서양음악(클래식)",
-    "title": "앙상블칸타빌레 송년음악회: 소리로 쓰는, 겨울밤 [전남 광주]",
-    "venue": "광주DM홀",
-    "venueId": null,
-    "district": "동구",
-    "address": "전남광주통합특별시 동구 중앙로148번길 11-27 (호남동)",
-    "date": "2026-12-30 ~ 2026-12-30",
-    "time": "수요일(19:30)",
-    "price": "전석무료",
-    "age": "7세 이상",
-    "cast": "박수현, 나도현, 강직, 강상, 김은민, 강하선, 강채명 등",
-    "runtime": "1시간 10분",
-    "status": "공연중",
-    "start": "2026-12-30",
-    "end": "2026-12-30",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309782_261230_110801.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "https://unspick.com/shows/623ba976-9d78-4be7-9783-a4a64539bfd4",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-30",
-    "tags": [
-      "공연",
-      "서양음악(클래식)",
-      "광주"
     ]
   },
   {
@@ -2024,7 +1899,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-23",
+    "detailAt": "2026-12-31",
     "id": "tour-4001518",
     "apiId": "4001518",
     "category": "축제",
@@ -2055,7 +1930,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "축제",
       "전남"
@@ -2410,44 +2285,6 @@
     "tags": [
       "공연",
       "대중음악",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-30",
-    "id": "tour-2614198",
-    "apiId": "2614198",
-    "category": "축제",
-    "subtype": "관광공사 행사",
-    "title": "2027 ACE Fair",
-    "venue": "서구",
-    "district": "서구",
-    "address": "전남광주통합특별시 서구 상무누리로 30",
-    "date": "2027-09-23 ~ 2027-09-26",
-    "time": "공식 상세 확인",
-    "price": "공식 상세 확인",
-    "age": "",
-    "program": "",
-    "booking": "",
-    "parking": "",
-    "spendtime": "",
-    "sponsor": "",
-    "status": "예정",
-    "start": "2027-09-23",
-    "end": "2027-09-26",
-    "image": "https://tong.visitkorea.or.kr/cms/resource/34/4147834_image2_1.jpg",
-    "lat": 35.1468884464,
-    "lng": 126.8405217823,
-    "contact": "062-611-2242",
-    "description": "",
-    "source": "한국관광공사 TourAPI",
-    "url": "",
-    "origin": "auto",
-    "api": "tourapi",
-    "venueId": null,
-    "verified": "2026-12-30",
-    "tags": [
-      "축제",
       "광주"
     ]
   },
