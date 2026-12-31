@@ -24,7 +24,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/832376",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서커스/마술",
@@ -527,7 +527,7 @@
     "url": "http://www.ticketlink.co.kr/product/66413",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "연극",
@@ -559,7 +559,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1771906",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1020,7 +1020,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015907",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "연극",
@@ -1092,11 +1092,43 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768029",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "연극",
       "전남"
+    ]
+  },
+  {
+    "detailAt": "2026-12-31",
+    "id": "kopis-PF309872",
+    "apiId": "PF309872",
+    "category": "공연",
+    "subtype": "뮤지컬",
+    "title": "호두까기 인형 [전남 광주]",
+    "venue": "롯데마트 [월드컵]",
+    "venueId": null,
+    "district": "서구",
+    "address": "전남광주통합특별시 서구 금화로 240 (풍암동)",
+    "date": "2026-12-30 ~ 2027-01-30",
+    "time": "토요일 ~ 일요일(12:00,14:00,16:00)",
+    "price": "전석 25,000원, 사전예약 18,000원",
+    "age": "전체 관람가",
+    "cast": "",
+    "runtime": "55분",
+    "status": "공연중",
+    "start": "2026-12-30",
+    "end": "2027-01-30",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309872_261231_114727.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "https://booking.naver.com/booking/12/bizes/1105823",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-31",
+    "tags": [
+      "공연",
+      "뮤지컬",
+      "광주"
     ]
   },
   {
@@ -1143,7 +1175,7 @@
     "age": "만 7세 이상",
     "cast": "김나영",
     "runtime": "2시간",
-    "status": "공연예정",
+    "status": "공연중",
     "start": "2026-12-31",
     "end": "2026-12-31",
     "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF305117_261102_151823.gif",
@@ -1151,7 +1183,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768088",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "대중음악",
@@ -1175,7 +1207,7 @@
     "age": "전체 관람가",
     "cast": "",
     "runtime": "55분",
-    "status": "공연예정",
+    "status": "공연중",
     "start": "2026-12-31",
     "end": "2027-01-31",
     "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307680_261127_141814.jpg",
@@ -1183,7 +1215,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/263658",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1307,6 +1339,38 @@
     "origin": "manual"
   },
   {
+    "detailAt": "2026-12-31",
+    "id": "kopis-PF309862",
+    "apiId": "PF309862",
+    "category": "공연",
+    "subtype": "뮤지컬",
+    "title": "방귀쟁이 며느리 [여수]",
+    "venue": "상상플레이스 여순광",
+    "venueId": null,
+    "district": "여수시",
+    "address": "전남광주통합특별시 여수시 여문문화1길 36 (여서동)",
+    "date": "2027-01-01 ~ 2027-02-14",
+    "time": "토요일 ~ 일요일(14:00), HOL(14:00)",
+    "price": "전석 15,000원",
+    "age": "전체 관람가",
+    "cast": "박유선, 임성탁, 유슬기, 손다연, 백다영",
+    "runtime": "45분",
+    "status": "공연예정",
+    "start": "2027-01-01",
+    "end": "2027-02-14",
+    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF309862_261231_111431.jpg",
+    "source": "KOPIS 공연예술통합전산망",
+    "url": "https://booking.naver.com/booking/12/bizes/1807289",
+    "origin": "auto",
+    "api": "kopis",
+    "verified": "2026-12-31",
+    "tags": [
+      "공연",
+      "뮤지컬",
+      "전남"
+    ]
+  },
+  {
     "id": "extra-gy-seomjin-sky-sunrise-2027",
     "category": "행사",
     "subtype": "해맞이",
@@ -1411,43 +1475,11 @@
     "url": "https://booking.naver.com/booking/12/bizes/1741288",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "대중음악",
       "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-30",
-    "id": "kopis-PF307631",
-    "apiId": "PF307631",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "호두까기 인형 [순천]",
-    "venue": "순천문화예술회관",
-    "venueId": null,
-    "district": "순천시",
-    "address": "전남광주통합특별시 순천시 삼산로 16 (석현동)",
-    "date": "2027-01-02 ~ 2027-01-02",
-    "time": "토요일(11:00,13:00,15:00)",
-    "price": "전석 50,000원",
-    "age": "전체 관람가",
-    "cast": "",
-    "runtime": "1시간",
-    "status": "공연예정",
-    "start": "2027-01-02",
-    "end": "2027-01-02",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF307631_261127_103825.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/67260",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-30",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "전남"
     ]
   },
   {
@@ -1475,43 +1507,11 @@
     "url": "http://www.ticketlink.co.kr/product/66809",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "대중음악",
       "광주"
-    ]
-  },
-  {
-    "detailAt": "2026-12-27",
-    "id": "kopis-PF308001",
-    "apiId": "PF308001",
-    "category": "공연",
-    "subtype": "뮤지컬",
-    "title": "호두까기 인형 [목포]",
-    "venue": "목포시민문화체육센터",
-    "venueId": null,
-    "district": "목포시",
-    "address": "전남광주통합특별시 목포시 부주로 312 (옥암동)",
-    "date": "2027-01-03 ~ 2027-01-03",
-    "time": "일요일(11:00,13:00,15:00)",
-    "price": "전석 50,000원",
-    "age": "전체 관람가",
-    "cast": "",
-    "runtime": "1시간",
-    "status": "공연예정",
-    "start": "2027-01-03",
-    "end": "2027-01-03",
-    "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF308001_261202_132108.jpg",
-    "source": "KOPIS 공연예술통합전산망",
-    "url": "http://www.ticketlink.co.kr/product/67247",
-    "origin": "auto",
-    "api": "kopis",
-    "verified": "2026-12-30",
-    "tags": [
-      "공연",
-      "뮤지컬",
-      "전남"
     ]
   },
   {
@@ -1539,7 +1539,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1800452",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "연극",
@@ -1571,7 +1571,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015446",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1603,7 +1603,7 @@
     "url": "https://www.accf.or.kr/main/product/detail/ko/462",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "무용(서양/한국무용)",
@@ -1635,7 +1635,7 @@
     "url": "http://www.ticketlink.co.kr/product/67573",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1667,7 +1667,7 @@
     "url": "http://www.ticketlink.co.kr/product/67379",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1699,7 +1699,7 @@
     "url": "http://www.ticketlink.co.kr/product/67501",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1731,7 +1731,7 @@
     "url": "http://www.ticketlink.co.kr/product/66820",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1763,7 +1763,7 @@
     "url": "http://www.ticketlink.co.kr/product/67094",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1795,7 +1795,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015949",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "대중음악",
@@ -1827,7 +1827,7 @@
     "url": "https://www.accf.or.kr/main/product/detailChildren/ko/463",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "대중음악",
@@ -1859,7 +1859,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014991",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1891,7 +1891,7 @@
     "url": "http://www.ticketlink.co.kr/product/67872",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1961,7 +1961,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1801948",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1993,7 +1993,7 @@
     "url": "http://www.ticketlink.co.kr/product/66837",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서커스/마술",
@@ -2025,7 +2025,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1791980",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2057,7 +2057,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017589",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -2089,7 +2089,7 @@
     "url": "http://www.ticketlink.co.kr/product/66634",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2121,7 +2121,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1039392",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "대중무용",
@@ -2153,7 +2153,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768424",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2185,7 +2185,7 @@
     "url": "http://www.ticketlink.co.kr/product/66838",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "서커스/마술",
@@ -2217,7 +2217,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1770894",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2249,7 +2249,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1783549",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "뮤지컬",
@@ -2281,7 +2281,7 @@
     "url": "https://www.2tm.co.kr/ticket/11161",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2026-12-30",
+    "verified": "2026-12-31",
     "tags": [
       "공연",
       "대중음악",
