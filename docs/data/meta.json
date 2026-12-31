@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-31T15:02:04+09:00",
+  "updated_at": "2027-01-01T02:06:30+09:00",
   "auto_update": true,
   "sources": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
-      "ok": false,
-      "count": 0,
-      "message": "수집 실패 · 지난 자료 1건 유지 (<urlopen error timed out>)"
+      "ok": true,
+      "count": 3,
+      "message": "정상 수집"
     },
     {
       "id": "watch",
@@ -19,9 +19,9 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 34,
       "ok": true,
-      "count": 37,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 11시간 전 자료 34건 사용"
     },
     {
       "id": "culture",
@@ -34,31 +34,31 @@
       "id": "gma",
       "name": "광주시립미술관 전시",
       "ok": true,
-      "count": 5,
+      "count": 4,
       "message": "정상 수집"
     },
     {
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
-      "ok": true,
-      "count": 5,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 2건 유지 (오매광주 캘린더에서 행사를 읽지 못함 (누리집 구조가 바뀌었을 수 있음))"
     },
     {
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 4,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
+      "count": 2,
+      "message": "정상 수집 (문화축제 2건 (API 1384행) · 공연행사 0건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
     }
   ],
   "api_status": [
     {
       "id": "tourapi",
       "name": "관광공사 행사·축제",
-      "ok": false,
-      "count": 0,
-      "message": "수집 실패 · 지난 자료 1건 유지 (<urlopen error timed out>)"
+      "ok": true,
+      "count": 3,
+      "message": "정상 수집"
     },
     {
       "id": "watch",
@@ -70,9 +70,9 @@
     {
       "id": "kopis",
       "name": "KOPIS 공연",
+      "count": 34,
       "ok": true,
-      "count": 37,
-      "message": "정상 수집"
+      "message": "하루 한 번만 받아요 · 11시간 전 자료 34건 사용"
     },
     {
       "id": "culture",
@@ -85,31 +85,31 @@
       "id": "gma",
       "name": "광주시립미술관 전시",
       "ok": true,
-      "count": 5,
+      "count": 4,
       "message": "정상 수집"
     },
     {
       "id": "omae",
       "name": "오매광주 문화행사 캘린더",
-      "ok": true,
-      "count": 5,
-      "message": "정상 수집"
+      "ok": false,
+      "count": 0,
+      "message": "수집 실패 · 지난 자료 2건 유지 (오매광주 캘린더에서 행사를 읽지 못함 (누리집 구조가 바뀌었을 수 있음))"
     },
     {
       "id": "stdevents",
       "name": "공공데이터 표준(축제·공연행사)",
       "ok": true,
-      "count": 4,
-      "message": "정상 수집 (문화축제 3건 (API 1384행) · 공연행사 1건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
+      "count": 2,
+      "message": "정상 수집 (문화축제 2건 (API 1384행) · 공연행사 0건 (전국공연행사정보표준데이터.csv · API 실패 (Remote end closed connection without response)))"
     }
   ],
   "counts": {
-    "total": 73,
-    "auto": 53,
-    "manual": 20
+    "total": 60,
+    "auto": 43,
+    "manual": 17
   },
   "manual_count": 94,
-  "events_count": 73,
+  "events_count": 60,
   "note": "직접 확인한 일정 우선 병합 · 출처별 실패 시 지난 자료 유지",
   "kidscafes": {
     "count": 168,
@@ -120,8 +120,8 @@
     "message": "착한가격업소 1096곳 (전남광주통합특별시 착한가격업소 현황(26.12.기준).xlsx)"
   },
   "shelters": {
-    "count": 21598,
-    "message": "cold: 10578곳 · 좌표 10578 · 시간 2369 (전국 66966줄 · 67쪽 · 항목 REARE_NM,SNDY_OPER_BGNG_HR,MDFCN_HR,RONA_DADDR,LHLDY_OPER_END_HR,DADDR,UTZTN_PSBLTY_TNOP,WKDY_OPER_BGNG_HR,STDY_OPER_END_HR,SNDY_OPER_END_HR,FCLT_TYPE,FCLTY_SCLAS,REARE_FCLT_NO,INPT_HR,LOT,STDY_OPER_BGNG_HR,RMRK,LHLDY_OPER_BGNG_HR,WKDY_OPER_END_HR,YR,LAT) / heat: 11020곳 · 좌표 11020 · 시간 137 (전국 72135줄 · 73쪽 · 항목 DTL_ADRES,XCORD,LO,CHCK_MATTER_WKEND_HDAY_OPN_AT,WKEND_HDAY_OPER_BEGIN_TIME,MODF_TIME,ARCD,WKDAY_OPER_BEGIN_TIME,YEAR,USE_PSBL_NMPR,CHCK_MATTER_NIGHT_OPN_AT,RSTR_NM,WKEND_HDAY_OPER_END_TIME,CHCK_MATTER_STAYNG_PSBL_AT,MNGDPT_CD,COLR_HOLD_ARCNDTN,RN_DTL_ADRES,INPT_TIME,DTL_POSITION,WKDAY_OPER_END_TIME,FCLTY_SCLAS,COLR_HOLD_ELEFN,AR,YCORD)"
+    "count": 0,
+    "message": "쉼터 수집 실패: 자료 줄을 못 찾음 · {\"header\": {\"resultMsg\": \"NORMAL SERVICE\", \"resultCode\": \"00\", \"errorMsg\": null}, \"numOfRows\": 1000, \"pageNo\": 1, \"totalCount\": 0, \"body\": null}"
   },
   "local": {
     "holidays": {
@@ -135,7 +135,7 @@
       "name": "도서관",
       "ok": true,
       "count": 470,
-      "fetched_at": "2026-12-31T15:41:11+09:00",
+      "fetched_at": "2027-01-01T02:26:19+09:00",
       "fields": [
         "bookCo",
         "closeDay",
@@ -170,8 +170,8 @@
     "programs": {
       "name": "평생학습 강좌",
       "ok": true,
-      "count": 244,
-      "fetched_at": "2026-12-31T15:41:11+09:00",
+      "count": 7,
+      "fetched_at": "2027-01-01T02:26:19+09:00",
       "fields": [
         "edcColseTime",
         "edcEndDay",
@@ -204,9 +204,9 @@
     }
   },
   "place_fill": {
-    "checked_at": "2026-12-31T15:41:15+09:00",
-    "tourapi_calls": 8,
-    "osm_lookups": 6,
+    "checked_at": "2027-01-01T02:26:22+09:00",
+    "tourapi_calls": 39,
+    "osm_lookups": 21,
     "wiki_lookups": 0,
     "unfinished": false,
     "lists": {
@@ -256,17 +256,17 @@
           "missed": 0,
           "left_districts": 0,
           "notes": [
-            "여수시: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "여수시: Remote end closed connection without response",
             "북구: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "광산구: Remote end closed connection without response",
+            "광산구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "광양시: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "순천시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "서구: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "서구: Remote end closed connection without response",
             "남구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "목포시: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "동구: Remote end closed connection without response",
+            "동구: 10 INVALID_REQUEST_PARAMETER_ERROR",
             "무안군: 10 INVALID_REQUEST_PARAMETER_ERROR",
-            "나주시: 10 INVALID_REQUEST_PARAMETER_ERROR",
+            "나주시: Remote end closed connection without response",
             "해남군: 10 INVALID_REQUEST_PARAMETER_ERROR"
           ]
         }
@@ -280,6 +280,6 @@
     "count": 1,
     "api_calls": 1,
     "scanned": 69,
-    "checked_at": "2026-12-31T15:41:13+09:00"
+    "checked_at": "2027-01-01T02:26:20+09:00"
   }
 }
