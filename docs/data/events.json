@@ -27,7 +27,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2027-01-01"
+    "verified": "2027-01-02"
   },
   {
     "id": "acc-future-kimyoungeun-2026",
@@ -172,7 +172,7 @@
     "url": "https://gjartmuse.jeonnam-gwangju.go.kr/pj/pjExhibit.php?pageID=artmuse0209000000&action=view&exhiCd=001&exhiTp=N&lang=KOR&eSeq=957",
     "origin": "auto",
     "api": "culture",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "전시",
       "광주"
@@ -204,7 +204,7 @@
     "url": "https://www.yeongam.go.kr/home/haart/display_info/show/2297",
     "origin": "auto",
     "api": "culture",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "전시",
       "전남",
@@ -383,7 +383,7 @@
     "url": "https://www.yeongam.go.kr/home/haart/display_info/show/2298",
     "origin": "auto",
     "api": "culture",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "전시",
       "전남",
@@ -511,7 +511,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2027-01-01"
+    "verified": "2027-01-02"
   },
   {
     "id": "extra-sc-garden-xmas-world-2026",
@@ -567,7 +567,7 @@
     "url": "http://www.deyoungmuseum.co.kr",
     "origin": "auto",
     "api": "culture",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "전시",
       "광주"
@@ -599,7 +599,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010454",
     "origin": "auto",
     "api": "culture",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "전시",
       "광주",
@@ -632,7 +632,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010391",
     "origin": "auto",
     "api": "culture",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "전시",
       "광주",
@@ -667,7 +667,7 @@
     ],
     "origin": "auto",
     "api": "gma",
-    "verified": "2027-01-01"
+    "verified": "2027-01-02"
   },
   {
     "status": "진행중",
@@ -720,7 +720,7 @@
     "url": "https://www.acc.go.kr/main/exhibition.do?PID=0202&action=Read&bnkey=EM_0000010421",
     "origin": "auto",
     "api": "culture",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "전시",
       "광주",
@@ -824,33 +824,6 @@
     ]
   },
   {
-    "id": "extra-mp-new-year-bell-2027",
-    "category": "행사",
-    "subtype": "타종식",
-    "title": "2027 정미년 새해맞이 타종식",
-    "venue": "유달산 시민종각·노적봉 일원",
-    "district": "목포시",
-    "address": "전남 목포시 유달산 노적봉 일원",
-    "date": "12.31~1.1",
-    "start": "2026-12-31",
-    "end": "2027-01-01",
-    "time": "12.31 23:00 ~ 1.1 00:45",
-    "price": "무료",
-    "verify": "카운트다운·33타 타종, 시립예술단 공연, 불꽃 연출, 떡국 나눔",
-    "tags": [
-      "행사",
-      "새해",
-      "타종",
-      "무료",
-      "야외"
-    ],
-    "source": "남도일보 '목포시, 연말연시 축제 풍성' (2026.12.23)",
-    "url": "https://www.namdonews.com/news/articleView.html?idxno=933090",
-    "status": "예정",
-    "verified": "2026-12-28",
-    "origin": "manual"
-  },
-  {
     "detailAt": "2026-12-30",
     "id": "kopis-PF307680",
     "apiId": "PF307680",
@@ -883,96 +856,6 @@
     ]
   },
   {
-    "id": "mp-haenam-sun-2026",
-    "category": "축제",
-    "subtype": "해넘이·해맞이",
-    "title": "해남 땅끝 해넘이해맞이축제",
-    "venue": "땅끝마을",
-    "district": "해남군",
-    "address": "전남 해남군 송지면 땅끝마을길 82",
-    "date": "12.31 — 01.01",
-    "start": "2026-12-31",
-    "end": "2027-01-01",
-    "time": "기간 중 · 시간은 공식 채널 확인",
-    "price": "무료",
-    "discount": "",
-    "group": "",
-    "child": "",
-    "pet": "",
-    "stroller": "",
-    "nursing": "",
-    "parking": "",
-    "accessibility": "",
-    "reservation": "",
-    "contact": "",
-    "status": "예정",
-    "verified": "2026-10-12",
-    "verify": "공식 일정 발표 전 · 예년 기준 예상 날짜예요. 가기 전에 꼭 확인하세요",
-    "source": "공식 일정 미발표 (예년 기준 예상 일정)",
-    "url": "",
-    "tags": [
-      "축제",
-      "무료"
-    ],
-    "origin": "manual",
-    "ticket": {
-      "status": "확인필요",
-      "note": "공식 일정 발표 전",
-      "checked": "2026-10-12"
-    }
-  },
-  {
-    "status": "예정",
-    "verified": "2026-12-07",
-    "source": "남도일보 '전남광주 연말' (2026.12.7)",
-    "url": "https://www.namdonews.com/news/articleView.html?idxno=931431",
-    "id": "extra-ys-hyangiram-sunrise-2027",
-    "category": "축제",
-    "subtype": "해맞이",
-    "title": "향일암 일출제",
-    "venue": "향일암 일원",
-    "district": "여수시",
-    "address": "전남 여수시 돌산읍 향일암로",
-    "date": "12.31~1.1",
-    "start": "2026-12-31",
-    "end": "2027-01-01",
-    "time": "새해 첫 일출 시각 전후",
-    "price": "무료",
-    "verify": "새해 첫 일출 맞이 행사 · 교통 통제 확인",
-    "tags": [
-      "축제",
-      "해맞이"
-    ],
-    "origin": "manual"
-  },
-  {
-    "id": "extra-gh-namyeol-sunrise-2027",
-    "category": "행사",
-    "subtype": "해맞이",
-    "title": "2027 고흥 남열 해맞이 행사",
-    "venue": "남열해돋이해수욕장 일원",
-    "district": "고흥군",
-    "address": "전남 고흥군 영남면 남열리 남열해돋이해수욕장",
-    "date": "1.1",
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "time": "새해 첫날 일출 전후",
-    "price": "무료",
-    "verify": "고흥군 주최 새해 해맞이 · 혼잡 예상, 세부 시간은 고흥군 확인",
-    "tags": [
-      "행사",
-      "해맞이",
-      "새해",
-      "무료",
-      "야외"
-    ],
-    "source": "전남일보 '첫 해 어디서 맞을까…완도·여수·고흥 해맞이 명소 3선' (2026.12.25)",
-    "url": "https://www.jnilbo.com/news/articleView.html?idxno=90000097858",
-    "status": "예정",
-    "verified": "2026-12-28",
-    "origin": "manual"
-  },
-  {
     "detailAt": "2026-12-31",
     "id": "kopis-PF309862",
     "apiId": "PF309862",
@@ -1003,61 +886,6 @@
       "뮤지컬",
       "전남"
     ]
-  },
-  {
-    "id": "extra-gy-seomjin-sky-sunrise-2027",
-    "category": "행사",
-    "subtype": "해맞이",
-    "title": "섬진강별빛스카이 새해 해맞이 특별 운영",
-    "venue": "섬진강별빛스카이 (망덕포구)",
-    "district": "광양시",
-    "address": "전남 광양시 진월면 망덕포구 일원",
-    "date": "1.1",
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "time": "07:00 조기 개장 (일출 약 07:37)",
-    "price": "짚와이어 성인 25,000원 · 청소년 20,000원 · 어린이 10,000원 · 광양시민 50% 할인",
-    "contact": "061-772-8980",
-    "verify": "평소보다 2시간 일찍 열어 짚와이어로 섬진강 위 해맞이 · 배알도 해운정도 일출 명소",
-    "tags": [
-      "행사",
-      "해맞이",
-      "체험",
-      "유료",
-      "야외"
-    ],
-    "source": "서울신문 '광양시, 섬진강별빛스카이에서 해맞이 행사' (2026.12.25)",
-    "url": "https://go.seoul.co.kr/news/newsView.php?id=20261225500093",
-    "status": "예정",
-    "verified": "2026-12-28",
-    "origin": "manual"
-  },
-  {
-    "id": "extra-ys-distributed-sunrise-2027",
-    "category": "행사",
-    "subtype": "해맞이",
-    "title": "여수 새해 분산일출제 (오동도·무술목 등 21곳)",
-    "venue": "오동도·무술목 등 21곳",
-    "district": "여수시",
-    "address": "전남 여수시 오동도·돌산 무술목 등",
-    "date": "1.1",
-    "start": "2027-01-01",
-    "end": "2027-01-01",
-    "time": "일출 전후 (일출 약 07:36)",
-    "price": "무료",
-    "verify": "향일암 인파를 피해 동네 가까이에서 · 떡국·따뜻한 음료 나눔",
-    "tags": [
-      "행사",
-      "해맞이",
-      "새해",
-      "무료",
-      "야외"
-    ],
-    "source": "더팩트 '여수 향일암서 새해맞이 일출제' (2026.12.23)",
-    "url": "https://news.tf.co.kr/read/ogmeta/2404591.htm",
-    "status": "예정",
-    "verified": "2026-12-28",
-    "origin": "manual"
   },
   {
     "id": "extra-gh-haechangman-oyster-2027",
@@ -1146,41 +974,6 @@
       "공연",
       "대중음악",
       "광주"
-    ]
-  },
-  {
-    "regionHint": "gj",
-    "detailAt": "2027-01-01",
-    "id": "culture-413472",
-    "apiId": "413472",
-    "category": "행사",
-    "subtype": "교육·체험",
-    "title": "『뉴욕의 일곱 시선』 출간 기념 북토크",
-    "venue": "",
-    "venueId": null,
-    "district": "",
-    "address": "",
-    "date": "2027-01-06 ~ 2027-01-06",
-    "time": "시간은 공식 원문에서 확인",
-    "price": "가격은 공식 원문에서 확인",
-    "contact": "",
-    "description": "",
-    "status": "예정",
-    "start": "2027-01-06",
-    "end": "2027-01-06",
-    "image": "https://www.culture.go.kr/upload/ucms/oneCltInfo/2026/202612/3ef751b8eb774356883a3762707e26de.png",
-    "lat": null,
-    "lng": null,
-    "source": "한국문화정보원 문화정보",
-    "url": "",
-    "origin": "auto",
-    "api": "culture",
-    "verified": "2027-01-01",
-    "tags": [
-      "행사",
-      "교육·체험",
-      "광주",
-      "체험"
     ]
   },
   {
@@ -1599,7 +1392,7 @@
     "origin": "auto",
     "api": "tourapi",
     "venueId": null,
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "축제",
       "전남"
@@ -1986,44 +1779,6 @@
     "tags": [
       "공연",
       "대중음악",
-      "광주"
-    ]
-  },
-  {
-    "detailAt": "2027-01-01",
-    "id": "tour-2614198",
-    "apiId": "2614198",
-    "category": "축제",
-    "subtype": "관광공사 행사",
-    "title": "2027 ACE Fair",
-    "venue": "김대중컨벤션센터",
-    "district": "서구",
-    "address": "전남광주통합특별시 서구 상무누리로 30",
-    "date": "2027-09-23 ~ 2027-09-26",
-    "time": "10:00~17:00",
-    "price": "[현장등록] - 성인 10,000원 - 청소년 5,000원 - 어린이/경로(65세이상)/장애인/유공자 무료[단체참관]- 사무국 문의",
-    "age": "전 연령",
-    "program": "- 메인 프로그램 : 문화콘텐츠 전시회 - 부대 행사 및 프로그램 : 라이선싱 수출 상담회 / 학술행사 / 크리에이터·아티스트가 참여하는 무대 이벤트 / 일러스트레이션페어 / 쥬씨 페스티벌 / 세모귀 마켓 / 보드게임존 / 버블쇼 등",
-    "booking": "",
-    "parking": "",
-    "spendtime": "",
-    "sponsor": "문화체육관광부, 전남광주통합특별시",
-    "status": "예정",
-    "start": "2027-09-23",
-    "end": "2027-09-26",
-    "image": "https://tong.visitkorea.or.kr/cms/resource/34/4147834_image2_1.jpg",
-    "lat": 35.1468884464,
-    "lng": 126.8405217823,
-    "contact": "062-611-2242",
-    "description": "",
-    "source": "한국관광공사 TourAPI",
-    "url": "",
-    "origin": "auto",
-    "api": "tourapi",
-    "venueId": "kdj",
-    "verified": "2027-01-01",
-    "tags": [
-      "축제",
       "광주"
     ]
   },
