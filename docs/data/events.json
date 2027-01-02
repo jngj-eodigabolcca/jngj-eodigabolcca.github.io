@@ -318,7 +318,7 @@
     "url": "http://www.ticketlink.co.kr/product/66413",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "연극",
@@ -350,7 +350,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1771906",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서커스/마술",
@@ -752,7 +752,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015907",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "연극",
@@ -784,7 +784,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768029",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "연극",
@@ -816,7 +816,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1105823",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -848,7 +848,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/263658",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -880,7 +880,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1807289",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -929,7 +929,7 @@
     "age": "만 7세 이상",
     "cast": "조용필",
     "runtime": "2시간 10분",
-    "status": "공연예정",
+    "status": "공연중",
     "start": "2027-01-02",
     "end": "2027-01-02",
     "image": "https://www.kopis.or.kr/upload/pfmPoster/PF_PF301683_260923_133130.jpg",
@@ -937,7 +937,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1741288",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "대중음악",
@@ -969,7 +969,7 @@
     "url": "http://www.ticketlink.co.kr/product/66809",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "대중음악",
@@ -1001,7 +1001,7 @@
     "url": "http://www.ticketlink.co.kr/product/67640",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "연극",
@@ -1033,7 +1033,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015446",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1065,7 +1065,7 @@
     "url": "https://www.accf.or.kr/main/product/detail/ko/462",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "무용(서양/한국무용)",
@@ -1097,7 +1097,7 @@
     "url": "http://www.ticketlink.co.kr/product/67573",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1105,7 +1105,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-25",
+    "detailAt": "2027-01-02",
     "id": "kopis-PF307754",
     "apiId": "PF307754",
     "category": "공연",
@@ -1129,7 +1129,7 @@
     "url": "http://www.ticketlink.co.kr/product/67379",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1161,7 +1161,7 @@
     "url": "http://www.ticketlink.co.kr/product/67501",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1193,7 +1193,7 @@
     "url": "http://www.ticketlink.co.kr/product/66820",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1225,7 +1225,7 @@
     "url": "http://www.ticketlink.co.kr/product/67094",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1257,7 +1257,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015949",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "대중음악",
@@ -1289,7 +1289,7 @@
     "url": "https://www.accf.or.kr/main/product/detailChildren/ko/463",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "대중음악",
@@ -1321,7 +1321,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014991",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1353,7 +1353,7 @@
     "url": "http://www.ticketlink.co.kr/product/67872",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1423,7 +1423,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1801948",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1431,7 +1431,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-25",
+    "detailAt": "2027-01-02",
     "id": "kopis-PF306002",
     "apiId": "PF306002",
     "category": "공연",
@@ -1455,7 +1455,7 @@
     "url": "http://www.ticketlink.co.kr/product/66837",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1463,7 +1463,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-25",
+    "detailAt": "2027-01-02",
     "id": "kopis-PF308394",
     "apiId": "PF308394",
     "category": "공연",
@@ -1487,7 +1487,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1791980",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1519,7 +1519,7 @@
     "url": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017589",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서양음악(클래식)",
@@ -1551,7 +1551,7 @@
     "url": "http://www.ticketlink.co.kr/product/66634",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1583,7 +1583,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1039392",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "대중무용",
@@ -1615,7 +1615,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1768424",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1647,7 +1647,7 @@
     "url": "http://www.ticketlink.co.kr/product/66838",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1679,7 +1679,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/840121",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "서커스/마술",
@@ -1687,7 +1687,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-25",
+    "detailAt": "2027-01-02",
     "id": "kopis-PF307168",
     "apiId": "PF307168",
     "category": "공연",
@@ -1711,7 +1711,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1770894",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1719,7 +1719,7 @@
     ]
   },
   {
-    "detailAt": "2026-12-25",
+    "detailAt": "2027-01-02",
     "id": "kopis-PF307387",
     "apiId": "PF307387",
     "category": "공연",
@@ -1743,7 +1743,7 @@
     "url": "https://booking.naver.com/booking/12/bizes/1783549",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "뮤지컬",
@@ -1775,7 +1775,7 @@
     "url": "https://www.2tm.co.kr/ticket/11161",
     "origin": "auto",
     "api": "kopis",
-    "verified": "2027-01-01",
+    "verified": "2027-01-02",
     "tags": [
       "공연",
       "대중음악",
